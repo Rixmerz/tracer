@@ -1,5 +1,66 @@
 # Changelog
 
+## Unreleased
+
+- `/tracer:migrate` after a fourth trial: the ignore file's shape is shown, the dead-code list is known to hide spec-linked symbols, the driver may remain the old code's last caller, and coverage is restored by re-tracing the suite at the end of the slice.
+- Third trial findings (a JavaScript command-line tool), in `orient`,
+  `migrate` and the evidence adaptation: migrate always characterises one
+  level above the rule (caller, entry point or driver), runs the negative
+  control at the driver and repeats it through a real entry point after the
+  switch, and accepts `find_dead_code(include_public=True)` or `quick_orient`
+  as proof the old code is unused; orient lists subcommands from where they
+  are registered, treats a function passed to a registration call like a
+  decorated one, says `new X` may read "not seen", requires generated and
+  vendored code out of the index before reading coverage, and names `project`
+  as a name or an absolute path.
+
+- Second trial findings, in `orient`, `migrate` and the evidence adaptation:
+  coverage is `symbols_with_hits_non_test` over `symbols_non_test`;
+  `find_dead_code(path=)` is named, with the fallback for a livespec that
+  lacks it; migrate removes the traces recorded before the switch before it
+  checks that the old code is "not seen" (a `rescued` entry marked
+  `stale_evidence` is that case); a "worse" from `cube_review_changes` on a
+  file that only gained an import or a call is recorded, not fixed; driver
+  scripts are kept with the characterisation files and named in the slice.
+
+## 0.15.0
+
+- Evidence adaptation (`docs/adaptations/evidence.md`): how an agent comes
+  to know existing code and what proves each claim about it. Three kinds of
+  evidence with one reference tool each (livespec for what is written,
+  flowtrace for what ran, delta-cube for the shape it is in), eight rules
+  for spending as little context as possible, and a table of which tool to
+  call at which moment of a slice.
+- New command `/tracer:orient` and template `orientation.md`: the map of an
+  existing repository, written from tool results and read before any tool.
+- Existing code now has four steps before the slice plan: orient,
+  characterise, specify, slice. Unused code is sorted into executed, not
+  seen and no evidence, and nothing is removed on static evidence alone.
+- Slice gates name their tooling: the regression gate compares a
+  characterised flow before and after when a slice changes existing
+  behaviour, and the static-quality gate asks delta-cube whether the touched
+  files are worse. A gate whose tool is missing reports "not measured".
+- Each closed slice records the tool calls made before its first edit.
+- New command `/tracer:migrate`: a rule moves from old code to new in a
+  slice of its own. Its behaviour is recorded as a trace before it is
+  touched, the new code is compared against the recording, and the old code
+  is removed in the same slice. A difference is a regression, a volatile
+  value, or a bug in the old code that the outcome owner decides on.
+- `/tracer:orient` also records the tables the code touches and its largest
+  groups of copied code.
+- First trial of orient and migrate on a Flask app, fixes: orient reads
+  trace coverage (symbols with hits over symbols in non-test code) next to
+  how many events resolved, and names the entry points no trace exercised;
+  counts first, then names with a small `limit`; the three counts are not a
+  partition; a not-seen symbol a framework registers is not a removal
+  candidate. Migrate builds the caller list from static and runtime
+  evidence, may read the one symbol being migrated, characterises state
+  changes through a driver at the boundary, requires a negative control,
+  repeats the comparison through the real callers after the switch, never
+  regenerates characterisation traces, and keeps a rule list in the
+  orientation. Tool parameters are given once. The evidence adaptation adds
+  the trial's measured cost.
+
 ## 0.14.0
 
 - Sponsor and audience are distinct (method 9.7): the contract names the

@@ -53,17 +53,20 @@ non-technical user for a CDN path. TRACER closes that last 10%:
   the templates.
 - [Teams adaptation](docs/adaptations/teams.md): responsibility, capacity,
   cells of three with a relay, progress checks, free margin, speed and balance.
+- [Evidence adaptation](docs/adaptations/evidence.md): existing code, what
+  proves each claim about it, and how an agent knows a repository without
+  spending its context reading it.
 - [Templates](plugin/templates/): expectation contract, audience profile,
   audience test, requirement, empathy review, critical flow, component floors, anti-pattern
   catalog, slice, scope change, design system, client content inventory,
-  decision log, verification request, visual rubric, retrospective, and the
+  decision log, verification request, visual rubric, retrospective, orientation, and the
   [team templates](plugin/templates/team/) (card, responsibility rubric,
   repository profile, person, assignment, balance report).
 
 ## Claude Code plugin
 
 The `plugin/` folder packages TRACER for Claude Code: a `tracer` skill that
-walks the agent through the method step by step, eight commands and a design
+walks the agent through the method step by step, ten commands and a design
 catalog server.
 
 ```
@@ -78,9 +81,17 @@ measures each rendered screen against its design system. layout-inspector
 needs `uv` and Playwright's Chromium (see its README). The method itself
 does not require livespec; the plugin uses it as the reference toolchain.
 
+On existing code the plugin also uses, when they are installed,
+[flowtrace](https://github.com/Rixmerz/flowtrace-debugger) for what really
+runs and [delta-cube](https://github.com/Rixmerz/delta-cube) for the shape
+of the files a slice touches. Neither is installed with the plugin; a gate
+whose tool is missing reports "not measured".
+
 | Command | Phase | Does |
 | ------- | ----- | ---- |
 | `/tracer:contract` | 0-1 | Expectation contract, audience profiles, base round, capability map, ADRs, slice plan |
+| `/tracer:orient` | 0-1 | On existing code: the map of the repository, what really runs, and unused code by tier, written to `docs/tracer/orientation.md` |
+| `/tracer:migrate` | 3 | Moves a rule from old code to new: records the old behaviour as a trace, holds the new code to it, removes the old code once they are proved equal |
 | `/tracer:empathy` | 1 | Empathy round: expectations, improved and new specs, critical flows |
 | `/tracer:design-system` | 1 | Chooses the documented design system the product is built on, its style and the brand overlay |
 | `/tracer:slice` | 3 | One slice: ready check, test-first build, gates, track |
