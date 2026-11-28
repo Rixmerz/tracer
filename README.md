@@ -74,18 +74,18 @@ catalog server.
 /plugin install tracer@rixmerz
 ```
 
-Installing it also installs [livespec](https://github.com/Rixmerz/livespec),
-which keeps the chain from requirements to code and tests, and
+Installing it also installs the tools it calls:
+[livespec](https://github.com/Rixmerz/livespec), which keeps the chain from
+requirements to code and tests;
+[flowtrace](https://github.com/Rixmerz/flowtrace-debugger), which records
+what really runs; [delta-cube](https://github.com/Rixmerz/delta-cube), which
+measures the shape of the files a slice touches; and
 [layout-inspector](https://github.com/Rixmerz/layout-inspector-mcp), which
-measures each rendered screen against its design system. layout-inspector
-needs `uv` and Playwright's Chromium (see its README). The method itself
-does not require livespec; the plugin uses it as the reference toolchain.
-
-On existing code the plugin also uses, when they are installed,
-[flowtrace](https://github.com/Rixmerz/flowtrace-debugger) for what really
-runs and [delta-cube](https://github.com/Rixmerz/delta-cube) for the shape
-of the files a slice touches. Neither is installed with the plugin; a gate
-whose tool is missing reports "not measured".
+measures each rendered screen against its design system. livespec and
+delta-cube need `uv`, flowtrace needs Node, layout-inspector needs `uv` and
+Playwright's Chromium (see each README). The method itself requires none of
+them: they are the reference toolchain, and a gate whose tool does not
+answer reports "not measured".
 
 | Command | Phase | Does |
 | ------- | ----- | ---- |
