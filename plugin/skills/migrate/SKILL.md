@@ -97,7 +97,8 @@ one still serves.
    behaviour at the boundary the rule is called from: the same arguments
    give the same result and the same errors. Calls inside the rule differ
    by design (the renamed inner calls); list them in the ignore list, by
-   name, each with its reason. Before trusting the comparison, run one
+   name, each with its reason. The ignore file is a JSON object, not a list:
+   `{"ignoreMethods": [{"name": "<method>", "reason": "<why>"}]}`. Before trusting the comparison, run one
    negative control at the driver, which executes the new rule: a
    deliberately wrong new rule must come out different. Entry points still
    run the old rule until the switch, so repeat the control through one real
@@ -119,7 +120,7 @@ one still serves.
 1. Point the callers at the new code. Then repeat the comparison through
    each real entry point against its characterisation, before anything is
    removed. Reindex; livespec `who_calls` on the old entry symbol returns
-   nothing.
+   nothing but the characterisation driver, if it still calls the old code.
 2. Traces recorded before the switch still show the old code running. Before
    checking that the old code is "not seen": remove those sources
    (`ingest_traces(remove=True, trace_path=[...])`, naming the pre-switch
@@ -127,10 +128,13 @@ one still serves.
    ingest only the traces run after the switch. Either proof that the old
    code is unused is enough: `find_dead_code(path=<dir>, include_public=True)`
    lists it, or `quick_orient` on it shows no callers and no runtime calls.
-   Some languages protect exported symbols from the dead-code list, so the
-   second proof is the one that always works. If `find_dead_code` lists the
+   The dead-code list leaves out a symbol that is still linked to a spec, as
+   the old code is until step 3, and some languages protect exported symbols,
+   so the second proof is the one that always works. If `find_dead_code` lists the
    old symbol under `rescued` with `stale_evidence`, that is this case. Update the
-   orientation's "Evidence" line to say its traces were replaced.
+   orientation's "Evidence" line to say its traces were replaced; its coverage
+   number falls until the whole suite is traced again, which is the last act
+   of the slice.
 3. Remove the old code in this slice. Its requirement now links only to the
    new code and its tests.
 4. livespec `audit_coverage`: the requirement is implemented and tested, and

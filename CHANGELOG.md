@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `/tracer:migrate` after a fourth trial: the ignore file's shape is shown, the dead-code list is known to hide spec-linked symbols, the driver may remain the old code's last caller, and coverage is restored by re-tracing the suite at the end of the slice.
 - Third trial findings (a JavaScript command-line tool), in `orient`,
   `migrate` and the evidence adaptation: migrate always characterises one
   level above the rule (caller, entry point or driver), runs the negative
