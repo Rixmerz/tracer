@@ -143,7 +143,7 @@ become true statements:
 | Tier | Meaning | What may be done |
 | --- | --- | --- |
 | Executed | The traces contain it | It is in use. Never a removal candidate |
-| Not seen | The traces reached its file and it did not run, and nothing calls it | A removal candidate, in a slice of its own, with a spec change |
+| Not seen | The traces reached its file and it did not run, and nothing calls it | A removal candidate, in a slice of its own, with a spec change. Only as strong as the flows traced: never propose removal of a symbol whose entry point no trace exercised, or that a framework registers by decorator |
 | No evidence | No trace reached its file | Nothing. Get a trace that covers it first |
 
 Keep one trace per critical flow as its characterisation: the recorded
@@ -182,6 +182,14 @@ test and no trace reaches the old.
 When a slice needs more calls than the limit before its first edit, the map
 is what failed. The close of that slice adds what was missing, as the
 learning loop adds a floor when an expectation escapes.
+
+The first full trial of orient and migrate, on a 138-symbol Flask app, took
+25 tool calls to orient and about 110 to migrate one rule. About 75 of those
+were trace runs and comparisons across six inputs, a negative control and a
+mutation control. The agent opened three source files in part and ended with
+every comparison equal and the suite green. It also found eighteen defects in
+the method and tools, which this revision and the tools' next versions
+address. One trial on one small app is not a benchmark.
 
 Each closed slice records, beside its cycle time and rework, the number of
 tool calls before its first edit. It is the one number that says whether

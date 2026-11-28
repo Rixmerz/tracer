@@ -22,8 +22,10 @@ https://github.com/Rixmerz/tracer/blob/main/docs/adaptations/evidence.md
 You are making the map that every later session reads first. Two rules hold
 for the whole command: **read no file whole** (ask the tools, and read one
 symbol when a query points at it), and **write nothing you did not get from
-a tool result or a run**. What you could not find out is written as
-"unknown", with how to find out.
+a tool result or a run**. One exception: a trap or a correction confirmed by
+reading one symbol or by one text search may be written, marked `(read)` or
+`(search)`; some traps are what the tools cannot see. What you could not
+find out is written as "unknown", with how to find out.
 
 Say at the start which of the three tools are available (livespec,
 flowtrace, delta-cube). A missing one does not stop the command: its part
@@ -39,9 +41,10 @@ of the map says "not measured" and why.
 
 ## 2. Structure (delta-cube)
 
-1. `cube_hotspots` for the project. If it says there is no snapshot, run the
+1. `cube_hotspots(project=<name>)`. If it says there is no snapshot, run the
    call it names once, then ask again.
-2. Keep the ten rows. Do not open the files.
+2. Keep the ten rows. Do not open the files. The list leaves out migration
+   and generated directories by default; say so in the map.
 
 ## 3. What runs (flowtrace)
 
@@ -55,18 +58,24 @@ of the map says "not measured" and why.
 3. If the outcome owner can name the critical flows, run each one under
    flowtrace too, one trace per flow, and keep them under
    `docs/tracer/characterisation/`.
-4. livespec `ingest_traces` with `dry_run=True`; read how many events
-   resolved. If few did, say so in the map and do not go on to step 4 with
-   it. Otherwise ingest with `dry_run=False`.
+4. livespec `ingest_traces(trace_path=<file or list>, dry_run=True)`. Read
+   how many events resolved: few means a wrong prefix or root; say so in the
+   map and do not go on to step 4 with it. Otherwise ingest with
+   `dry_run=False`. Then read coverage: symbols with hits over symbols in
+   non-test code, and record it. Low coverage does not stop the command; it
+   means section 4's "not seen" list is weak. Compare `find_endpoints` with
+   the trace and name the entry points no trace exercised.
 
 Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
 `trace_tree` for the one thing you need.
 
 ## 4. Runs, does not run, unknown (livespec)
 
-`find_dead_code(summary_only=True)` gives `not_seen` and `no_evidence` under
-`runtime`; `get_project_overview` gives the symbols that ran
-(`runtime_evidence.symbols_with_hits`). Record the three counts:
+`find_dead_code(path=<dir>, summary_only=True)` gives `not_seen` and
+`no_evidence` under `runtime`; `get_project_overview` gives the symbols that
+ran (`runtime_evidence.symbols_with_hits`). `summary_only=True` returns
+counts only: for the names, call once more without it and with `limit=10`.
+Record the three counts:
 
 - **Executed**: in use, never a candidate.
 - **Not seen**: a trace reached the file and the symbol did not run, and
@@ -74,17 +83,27 @@ Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
 - **No evidence**: no trace reached the file. Not candidates. Name the flows
   that would cover them.
 
+The counts are not a partition: executed counts every symbol that ran, the
+other two count only symbols with no static caller. Say so in the map.
+
+Before listing a not-seen symbol, check it for a registering decorator
+(`@login.user_loader`, a signal handler, a CLI command, a template filter)
+and for a path through a proxy or injection: a framework calls these, so
+they are not candidates. Check each with `get_symbol_source`.
+
 Without traces there is one count, and the map says that no removal may be
 proposed from it.
 
 ## 5. Data and copies (livespec)
 
-1. `find_data_access(summary_only=True)`: the tables the code touches, with
-   how many readers and writers each has. Record the tables with more than
-   one writer; they are where a change surprises.
-2. `find_clone_clusters(summary_only=True)`: how much of the code is copies.
-   Record the largest clusters by their representative, so later sessions
-   read one and not all.
+Counts first with `summary_only=True`, then one call each without it and
+with `limit=10` for the names.
+
+1. `find_data_access`: the tables the code touches, with how many readers
+   and writers each has. Record the tables with more than one writer, with their
+   writers; they are where a change surprises.
+2. `find_clone_clusters`: how much of the code is copies. Record the largest
+   clusters by their representative, so later sessions read one and not all.
 
 ## 6. Capabilities
 
@@ -100,7 +119,7 @@ Copy `${CLAUDE_PLUGIN_ROOT}/templates/orientation.md` to
 `docs/tracer/orientation.md` and fill it. Under 100 lines. Then report:
 
 - What was measured and what was not, per tool.
-- The three counts.
+- The three counts, and the trace coverage.
 - The traps you found: what the graph cannot see here, what the traces do
   not cover.
 - The next step: `/tracer:contract` if there is no contract, or the specs to

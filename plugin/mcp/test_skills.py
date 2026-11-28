@@ -43,6 +43,13 @@ class Skills(unittest.TestCase):
                 self.assertNotRegex(meta["description"], r"[<>]")
                 self.assertLess(path.read_text(encoding="utf-8").count("\n"), 500)
 
+    def test_orientation_template_has_its_sections(self):
+        text = (SKILLS.parent / "templates" / "orientation.md").read_text(encoding="utf-8")
+        for heading in ("## Capabilities", "## Runs, does not run, unknown", "## Traps"):
+            self.assertIn(heading, text)
+        self.assertIn("migrated / not yet", text)
+        self.assertIn("Not a partition", text)
+
 
 if __name__ == "__main__":
     unittest.main()

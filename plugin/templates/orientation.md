@@ -33,14 +33,19 @@ Evidence: index <date> · traces <date, what was run> / none · structure <date>
 
 ## Capabilities
 - <capability>: <main symbols> · specs <where> · characterisation <trace> / none
+  - <rule> → <symbol> · migrated / not yet   (per capability being migrated; filled by /tracer:migrate)
 
 ## Runs, does not run, unknown
+- Trace coverage: <symbols with hits> of <symbols in non-test code> · entry points no trace exercised: <list>
 - Executed: <count>
 - Not seen in a trace that reached its file: <count> · <where the list is>
 - No evidence: <count> · <which flows would cover them>
+- Not a partition: executed counts every symbol that ran; the other two count only symbols with no static caller.
 
 ## Traps
-- <what the static graph cannot see here: dynamic dispatch, injection, generated code>
+- <what the static graph cannot see here: dynamic dispatch, injection, generated code, proxies>
+- <not-seen symbols a framework calls (registering decorator, signal, CLI command, template filter): not removal candidates>
+- <a trap confirmed by one symbol read or one text search is marked (read) or (search)>
 - <what the traces do not cover>
 - <what must not be touched, and why>
 

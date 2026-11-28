@@ -25,6 +25,18 @@
   value, or a bug in the old code that the outcome owner decides on.
 - `/tracer:orient` also records the tables the code touches and its largest
   groups of copied code.
+- First trial of orient and migrate on a Flask app, fixes: orient reads
+  trace coverage (symbols with hits over symbols in non-test code) next to
+  how many events resolved, and names the entry points no trace exercised;
+  counts first, then names with a small `limit`; the three counts are not a
+  partition; a not-seen symbol a framework registers is not a removal
+  candidate. Migrate builds the caller list from static and runtime
+  evidence, may read the one symbol being migrated, characterises state
+  changes through a driver at the boundary, requires a negative control,
+  repeats the comparison through the real callers after the switch, never
+  regenerates characterisation traces, and keeps a rule list in the
+  orientation. Tool parameters are given once. The evidence adaptation adds
+  the trial's measured cost.
 
 ## 0.14.0
 

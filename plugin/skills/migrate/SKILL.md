@@ -19,8 +19,9 @@ https://github.com/Rixmerz/tracer/blob/main/docs/adaptations/evidence.md
 
 A migration is a slice like any other, with one more obligation: what the
 old code did is the specification, whether or not anyone wrote it down. You
-do not read the old code to learn what it does. You run it, record it, and
-hold the new code to the recording.
+do not read the old code to learn what it must do: you run it, record it, and
+hold the new code to the recording. To re-implement it you may read the one
+symbol being migrated (`get_symbol_source`), never its file.
 
 Each rule migrates in its own slice. Never migrate two rules in one, and
 never mix a migration with a change of behaviour: a behaviour the client
@@ -31,12 +32,21 @@ its own after the migration.
 
 - `docs/tracer/orientation.md` exists and you read it. If not, `/tracer:orient`.
 - The rule has a requirement. If the old code has no spec, propose one from
-  the code (livespec `propose_specs_from_codebase`), have the outcome owner
-  accept it, and link the old code to it (`@spec:`).
+  the code (livespec `propose_specs_from_codebase`) and have the outcome
+  owner accept it. Creating it needs `create_spec` and `link_spec_symbol`,
+  visible only when the workspace already has specs or the server runs with
+  `LIVESPEC_PLUGINS=spec`. Link with `link_spec_symbol` (no source edit) or
+  an `@spec:` annotation (a source edit, which belongs to the slice).
 - You know what the old code touches, from queries and not from reading:
-  livespec `analyze_impact` on its entry symbol (who depends on it) and
-  `find_data_access` on it with `include_callees` (which tables it and
-  what it calls read and write). Every caller and every table is named in the slice.
+  `analyze_impact(target_type="symbol", target=<qname>)` (who depends on it)
+  and `find_data_access(qname=<qname>, include_callees=True)` (which tables
+  it and what it calls read and write). Every table is named in the slice.
+  Every caller is named too, and the caller list is the union of
+  `analyze_impact` and the callers seen at runtime after ingesting a trace
+  of each entry point that can reach the rule, plus one text search for the
+  method name when the rule is a method called through attributes (a proxy
+  such as `current_user` hides it from the graph). A list with only tests in
+  it is a warning sign, not a result.
 - You know whether it is one of several copies: livespec
   `find_clone_clusters` on its path. If it is, the slice says which copies
   move with it and which stay.
@@ -48,14 +58,21 @@ its own after the migration.
    owner name. If nobody can name them, stop and ask; do not invent them.
 2. Run each one through the old code under flowtrace and keep the traces in
    `docs/tracer/characterisation/<rule>/`, one file per input, with the
-   command that produced each.
+   command that produced each. `flowtrace run -o <file>` starts a fresh file
+   on each run, so use one file per input per run.
+   A rule that returns nothing and acts by writing state leaves nothing in a
+   trace of itself. Characterise where the effect is visible: trace the
+   caller (the endpoint, or a small driver kept with the characterisation
+   files) that performs the rule and then returns the state it changed. The
+   proof is as strong as the state the driver returns; the slice names what
+   it does not observe.
 3. Run every input twice and compare the two runs with `flowtrace diff`. If
    the same code differs from itself, a value is volatile (a clock, an id, a
    random number): add it to the ignore list, with its reason, until two
    runs of the old code are the same. A characterisation that does not match
    itself proves nothing.
-4. Check coverage: livespec `ingest_traces`, then `find_dead_code` on the
-   old code's path. A symbol of the rule that is "not seen" is a path your
+4. Check coverage: livespec `ingest_traces(trace_path=<file or list>,
+   dry_run=False)`, then `find_dead_code(path=<dir>)` on the old code's path. A symbol of the rule that is "not seen" is a path your
    inputs do not exercise. Add the input, or record in the slice that the
    path is not characterised and why.
 
@@ -68,11 +85,14 @@ one still serves.
 
 ## 4. Prove them equal
 
-1. Run every characterised input through the new code under flowtrace.
+1. Run every characterised input through the new code under flowtrace,
+   through the driver or boundary, with both implementations present.
 2. `flowtrace diff` each new trace against its characterisation, comparing
    behaviour at the boundary the rule is called from: the same arguments
    give the same result and the same errors. Calls inside the rule differ
-   by design; list them in the ignore list, by name, each with its reason.
+   by design (the renamed inner calls); list them in the ignore list, by
+   name, each with its reason. Before trusting the comparison, run one
+   negative control: a deliberately wrong new rule must come out different.
 3. Every difference left is one of three things, and you say which:
    - a **regression**: fix the new code;
    - a **bug in the old code** the new one does not repeat: stop, show it to
@@ -83,8 +103,10 @@ one still serves.
 
 ## 5. Switch and remove
 
-1. Point the callers at the new code. Reindex; livespec `who_calls` on the
-   old entry symbol returns nothing.
+1. Point the callers at the new code. Then repeat the comparison through
+   each real entry point against its characterisation, before anything is
+   removed. Reindex; livespec `who_calls` on the old entry symbol returns
+   nothing.
 2. Run the flows once more under flowtrace and ingest: the old code is
    "not seen" in a trace that reached its file, or its file was not reached
    at all and nothing calls it.
@@ -96,9 +118,14 @@ one still serves.
 ## 6. Close
 
 Record in the slice: the characterisation files, the ignore list with its
-reasons, the differences found and how each was settled. Update
-`docs/tracer/orientation.md`: the capability's symbols changed.
+reasons, the differences found and how each was settled. Never regenerate
+the characterisation traces once edits begin: line numbers shift and the
+old traces stop matching locations. After each edit, reindex and ingest only
+the new traces; `ingest_traces(remove=True)` with specific paths removes only
+those sources. Update `docs/tracer/orientation.md`: the capability's symbols
+changed, and the rule list under the capability (fill it on the first run
+for that capability, then mark each rule `migrated`).
 
 A migration is finished when `audit_coverage` reports every migrated rule
 implemented by new code with a test, and no old code remains that a trace
-reaches. Report that number after each slice: rules migrated, rules left.
+reaches. Report that number after each slice: rules migrated, rules left, counted from the rule list.
