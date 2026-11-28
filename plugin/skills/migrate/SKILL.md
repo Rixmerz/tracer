@@ -35,8 +35,8 @@ its own after the migration.
   accept it, and link the old code to it (`@spec:`).
 - You know what the old code touches, from queries and not from reading:
   livespec `analyze_impact` on its entry symbol (who depends on it) and
-  `find_data_access` on it with its callers included (which tables it reads
-  and writes). Every caller and every table is named in the slice.
+  `find_data_access` on it with `include_callees` (which tables it and
+  what it calls read and write). Every caller and every table is named in the slice.
 - You know whether it is one of several copies: livespec
   `find_clone_clusters` on its path. If it is, the slice says which copies
   move with it and which stay.
