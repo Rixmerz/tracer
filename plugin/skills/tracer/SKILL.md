@@ -113,6 +113,8 @@ https://github.com/Rixmerz/tracer/blob/main/docs/adaptations/evidence.md
   through its tools; the trace file never enters the context.
 - **Counts first.** `summary_only` or a small `limit`, then the list only if
   the count is worth it.
+- **Save turns, not characters.** Every turn re-sends the whole session.
+  Ask independent questions in the same turn.
 - **Reindex after editing** before asking again.
 - **Not measured is said.** A gate whose tool is missing reports that, never
   a pass.

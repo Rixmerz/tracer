@@ -187,6 +187,17 @@ Each closed slice records, beside its cycle time and rework, the number of
 tool calls before its first edit. It is the one number that says whether
 the map is working.
 
+**What was measured, and what it changes.** Two sessions answered the same
+six questions about a 70-file library, one by searching and reading files
+and one through the index. Both were right every time. The second read 31%
+fewer characters and spent 28% fewer input tokens, and nearly all of that
+came from taking 8 turns in place of 11: every turn sends the whole session
+again, which outweighs anything a tool returns. So the unit to save is the
+turn. Ask the questions that do not depend on each other in the same turn,
+and prefer the one query that answers over three that approach it. On a
+small repository whose questions name what they are about, expect a modest
+gain; the measurement says nothing yet about a large one.
+
 ## 8. What is not in the toolchain, and why
 
 - **A separate memory store.** The map, the decisions and the specs are
