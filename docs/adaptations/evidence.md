@@ -195,7 +195,14 @@ there (two by design: the state directory inside the project, now
 git-ignored, and callers through a proxy, which only a trace shows), and six
 new, smaller ones, addressed in this revision. Orient took 43 calls and
 migrate 137, 95 of them trace runs and comparisons over ten inputs, and no
-source file was opened whole. One trial on one small app is not a benchmark.
+source file was opened whole. A third trial, on a JavaScript command-line
+tool, completed both procedures with every comparison equal and both controls
+different; 94-96% of the trace events in the flows resolved to symbols. Orient
+took 34 calls and migrate 169, 120 of them trace runs and comparisons over ten
+inputs. It found that construction with `new` left no edge, that unused exports
+were never listed as dead, and that vendored bundles made up nine tenths of
+the index, all addressed in the tools' next revision. One trial on one small
+app is not a benchmark.
 
 Each closed slice records, beside its cycle time and rework, the number of
 tool calls before its first edit. It is the one number that says whether

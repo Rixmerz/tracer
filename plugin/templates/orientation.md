@@ -36,7 +36,7 @@ Evidence: index <date> · traces <date, what was run> / none · structure <date>
   - <rule> → <symbol> · migrated / not yet   (per capability being migrated; filled by /tracer:migrate)
 
 ## Runs, does not run, unknown
-- Trace coverage: <symbols with hits> of <symbols in non-test code> · entry points no trace exercised: <list>
+- Trace coverage: <symbols with hits> of <symbols in non-test code> · generated files skipped by the index: <count> · entry points no trace exercised: <list>
 - Executed: <count>
 - Not seen in a trace that reached its file: <count> · <where the list is>
 - No evidence: <count> · <which flows would cover them>

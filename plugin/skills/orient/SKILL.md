@@ -36,12 +36,15 @@ of the map says "not measured" and why.
 1. `index_project` on the repository root.
 2. `get_project_overview`: languages, size, the most central symbols.
 3. `find_endpoints`: the entry points. For a repository with none, the
-   commands and jobs from its manifest.
+   commands and jobs from its manifest. For a command-line program with no
+   endpoints, list its subcommands from where they are registered (the
+   argument parser or command framework), not only from the manifest.
 4. `list_specs` with a small limit: whether specs exist at all.
 
 ## 2. Structure (delta-cube)
 
-1. `cube_hotspots(project=<name>)`. If it says there is no snapshot, run the
+1. `cube_hotspots(project=<name or absolute path>)`; `project` is the
+   project's name or its absolute path. If it says there is no snapshot, run the
    call it names once, then ask again.
 2. Keep the ten rows. Do not open the files. The list leaves out migration
    and generated directories by default; say so in the map.
@@ -63,7 +66,9 @@ of the map says "not measured" and why.
    map and do not go on to step 4 with it. Otherwise ingest with
    `dry_run=False`. Then read coverage from `get_project_overview`,
    `runtime_evidence`: `symbols_with_hits_non_test` over `symbols_non_test`.
-   Record it. Low coverage does not stop the command; it
+   Record it. Generated and vendored code must be out of the index before
+   the number means anything; if `index_project` reports skipped generated
+   files, record the count in the map. Low coverage does not stop the command; it
    means section 4's "not seen" list is weak. Compare `find_endpoints` with
    the trace and name the entry points no trace exercised.
 
@@ -90,8 +95,13 @@ other two count only symbols with no static caller. Say so in the map.
 
 Before listing a not-seen symbol, check it for a registering decorator
 (`@login.user_loader`, a signal handler, a CLI command, a template filter)
-and for a path through a proxy or injection: a framework calls these, so
-they are not candidates. Check each with `get_symbol_source`.
+or a registration call that hands it to a framework
+(`program.command(...).action(fn)`, `app.get(path, fn)`,
+`emitter.on(name, fn)`), and for a path through a proxy or injection: a
+framework calls these, so they are not candidates. Check each with
+`get_symbol_source`. A class that is only ever constructed (`new X`) and
+never traced may read "not seen" on tools that do not record construction:
+confirm with one text search.
 
 Without traces there is one count, and the map says that no removal may be
 proposed from it.

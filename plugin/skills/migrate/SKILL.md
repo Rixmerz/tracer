@@ -60,12 +60,14 @@ its own after the migration.
    `docs/tracer/characterisation/<rule>/`, one file per input, with the
    command that produced each. `flowtrace run -o <file>` starts a fresh file
    on each run, so use one file per input per run.
-   A rule that returns nothing and acts by writing state leaves nothing in a
-   trace of itself. Characterise where the effect is visible: trace the
-   caller (the endpoint, or a small driver kept with the characterisation
-   files) that performs the rule and then returns the state it changed. The
-   proof is as strong as the state the driver returns; the slice names what
-   it does not observe. Keep driver scripts with the characterisation files.
+   Always characterise one level above the rule: the caller, the entry point,
+   or a small driver kept with the characterisation files that calls the
+   rule and returns what it returned or changed. A trace whose only content
+   is the rule's own span compares nothing once the renamed span is in the
+   ignore list. A rule that acts by writing state leaves nothing in a trace
+   of itself; the driver returns the state it changed. The proof is as
+   strong as what the driver returns; the slice names what it does not
+   observe. Keep driver scripts with the characterisation files.
    They are indexed like any other code: name their directory in the slice
    and ignore their symbols in dead-code lists (`find_dead_code(path=<code
    dir>)` avoids them).
@@ -90,13 +92,16 @@ one still serves.
 ## 4. Prove them equal
 
 1. Run every characterised input through the new code under flowtrace,
-   through the driver or boundary, with both implementations present.
+   through the same driver or caller, with both implementations present.
 2. `flowtrace diff` each new trace against its characterisation, comparing
    behaviour at the boundary the rule is called from: the same arguments
    give the same result and the same errors. Calls inside the rule differ
    by design (the renamed inner calls); list them in the ignore list, by
    name, each with its reason. Before trusting the comparison, run one
-   negative control: a deliberately wrong new rule must come out different.
+   negative control at the driver, which executes the new rule: a
+   deliberately wrong new rule must come out different. Entry points still
+   run the old rule until the switch, so repeat the control through one real
+   entry point right after step 5.1, then restore the correct rule.
 3. Every difference left is one of three things, and you say which:
    - a **regression**: fix the new code;
    - a **bug in the old code** the new one does not repeat: stop, show it to
@@ -119,10 +124,12 @@ one still serves.
    checking that the old code is "not seen": remove those sources
    (`ingest_traces(remove=True, trace_path=[...])`, naming the pre-switch
    traces, including any whole-suite trace from orientation), reindex, then
-   ingest only the traces run after the switch. Then the old code is "not
-   seen" in a trace that reached its file, or its file was not reached at all
-   and nothing calls it. If `find_dead_code` lists the old symbol under
-   `rescued` with `stale_evidence`, that is this case. Update the
+   ingest only the traces run after the switch. Either proof that the old
+   code is unused is enough: `find_dead_code(path=<dir>, include_public=True)`
+   lists it, or `quick_orient` on it shows no callers and no runtime calls.
+   Some languages protect exported symbols from the dead-code list, so the
+   second proof is the one that always works. If `find_dead_code` lists the
+   old symbol under `rescued` with `stale_evidence`, that is this case. Update the
    orientation's "Evidence" line to say its traces were replaced.
 3. Remove the old code in this slice. Its requirement now links only to the
    new code and its tests.

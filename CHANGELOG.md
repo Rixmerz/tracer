@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- Third trial findings (a JavaScript command-line tool), in `orient`,
+  `migrate` and the evidence adaptation: migrate always characterises one
+  level above the rule (caller, entry point or driver), runs the negative
+  control at the driver and repeats it through a real entry point after the
+  switch, and accepts `find_dead_code(include_public=True)` or `quick_orient`
+  as proof the old code is unused; orient lists subcommands from where they
+  are registered, treats a function passed to a registration call like a
+  decorated one, says `new X` may read "not seen", requires generated and
+  vendored code out of the index before reading coverage, and names `project`
+  as a name or an absolute path.
+
 - Second trial findings, in `orient`, `migrate` and the evidence adaptation:
   coverage is `symbols_with_hits_non_test` over `symbols_non_test`;
   `find_dead_code(path=)` is named, with the fallback for a livespec that
