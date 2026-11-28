@@ -859,6 +859,8 @@ livespec for keeping specs linked to code.
 | Analyse impact | livespec | Call graph and diff impact before each review |
 | Record history | livespec tracks | Per range: which specs and symbols changed, and why |
 | Measure progress | livespec | Per-scenario verified flag, coverage audit |
+| Know what really runs | flowtrace, ingested by livespec | One span per call; run-time calls joined to the graph; unused code sorted by whether a trace reached it |
+| Know the shape of what was touched | delta-cube | Hotspots to look at first; a verdict on whether a slice left its files worse |
 
 ### Decisions and versions
 
@@ -993,7 +995,9 @@ acts as verifier.
 | A slice cannot fit in 3 days (migration, heavy refactor) | Spike for a split. If it is truly atomic, mark it as such and protect it from interruption. |
 | The quality floor is not reached (AI accuracy below threshold) | No release. Improve the approach in more slices, or revisit the contract with the outcome owner. |
 | Stakeholders want a demo before the MEV | Show the deployed slices; they are real. Never build a separate demo. |
-| Work starts on existing code with no specs | Reverse-engineer specs from the code first, curate them, link them, then define the MEV as a delta on top. |
+| Work starts on existing code with no specs | Orient, characterise, then reverse-engineer specs from the code, curate them, link them, and define the MEV as a delta on top ([evidence adaptation](adaptations/evidence.md)). |
+| Code looks unused and someone wants it gone | Static reading is not enough. It is a removal candidate only when a trace reached its file and it did not run; then it leaves in a slice of its own, with a spec change. |
+| The agent spends its context reading files before it writes anything | The orientation file is missing or wrong. Write or correct it; from then on the agent asks by symbol and reads a file only to edit it. |
 | The metric is reached with *Shoulds* still open | Release anyway. Remaining items go through the filter as post-MEV work. |
 | The sponsor and the audience are different people (human resources commissions, learners use it) | Name audience representatives in the contract and run audience tests on sketches and on the mock before code. The sponsor's approval does not validate the audience's experience. |
 | Test users reject a design the sponsor approved, after code exists | Treat it as an escaped expectation: run an audience test on a revised mock first, change the overlay and components, not the logic; record the cost as rework and add an audience test to the gate that let it through. |
@@ -1097,6 +1101,7 @@ method.
 | Agency or team serving several clients | Capacity reserved per client; estimating and quoting in slices; time tracking per slice |
 | Regulated domain | Extra compliance gate; stricter rework threshold; audit trail built from tracks |
 | Institutional site or landing page | See the profile below |
+| Existing or legacy code, and agents with a limited context | [Evidence, existing code and the context budget](adaptations/evidence.md): three kinds of evidence with one tool each, an orientation file read before any tool, which tool at which moment, characterisation by traces before a slice changes behaviour, and unused code sorted into executed, not seen and no evidence |
 | A team of people sharing the slices | [Teams: responsibility, capacity and relay](adaptations/teams.md): complexity and responsibility per card, repository profiles, dynamic expertise, cells of three with a relay, progress checks, a protected free margin and a speed or balance mode |
 
 ### Profile: institutional site or landing page

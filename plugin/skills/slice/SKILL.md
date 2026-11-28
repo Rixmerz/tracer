@@ -27,6 +27,13 @@ Check and report each item. If one fails, stop and say what is missing.
 - The test environment runs: the full suite runs on the base commit, and the
   failures already there are recorded in the slice.
 
+- On existing code, `docs/tracer/orientation.md` exists and you read it
+  before any tool (if it is missing, run `/tracer:orient` first), and livespec
+  `analyze_impact` ran on every symbol the slice will change: each caller
+  outside the slice is named in it. If the slice changes behaviour that
+  already exists, the trace of each critical flow it touches is stored as
+  its characterisation.
+
 - Its base is recorded: the commit or artifact version you read before
   building ("Based on" in the slice).
 - How it will be verified is known: the browser and layout-inspector, or,
@@ -51,6 +58,11 @@ Mark it "in progress" in `docs/tracer/slices.md`.
    interface-driven end-to-end test that asserts its CORRECT lines; run them
    and confirm they fail.
 3. Implement until they pass. Touch only what the slice's requirements need.
+   Work by symbol: livespec `quick_orient` and `get_symbol_source` for the
+   one symbol in hand, `search_similar` before writing a helper, and open a
+   file whole only to edit it. When a test fails and the cause is not on the
+   first read, run it under flowtrace and ask `trace_find_error`; do not
+   follow the call chain by reading.
 4. Link every new or changed symbol and test to its requirement (`@spec:`).
 5. Run layout-inspector's `check_design_system` on each screen (prefixes
    and overlay values from `design-system.md`) and fix every contrast failure
@@ -74,13 +86,16 @@ Run and report each gate with its evidence:
 | ---- | --- |
 | Scenario tests | The slice's tests pass |
 | Critical flows | Run by `/tracer:verify` (not by you): every flow passes end to end through the interface, success and failure paths, CORRECT lines included |
-| Regression | One clean full run after the last change, and all earlier critical flows pass. A red counts as pre-existing only if it is on the base list; never explain it away |
+| Regression | One clean full run after the last change, and all earlier critical flows pass. A red counts as pre-existing only if it is on the base list; never explain it away. If the slice changes existing behaviour: flowtrace `trace_diff` of each characterised flow, and every difference is one the slice's specs ask for |
 | Spec integrity | livespec `audit_coverage`: no untraced changed code, no requirement without a scenario |
 | Impact | livespec `git_diff_impact` on the slice's diff; explain anything unexpected |
 | UI and anti-patterns | Run by `/tracer:verify`: floors, accessibility, rendered text free of ids and paths, the anti-pattern catalog |
-| Static quality | Duplication, complexity, vulnerabilities and secrets within the project's limits |
+| Static quality | delta-cube `cube_review_changes` on the slice's base (`worse` is rework, `unknown` is "not measured"), livespec's duplication baseline, and vulnerabilities and secrets within the project's limits |
 | Quality floor | The contract's thresholds still hold |
 | Human review | Hand the diff and the gate results to the user; wait for approval |
+
+A gate whose tool is missing or could not run is reported **not measured**,
+with the reason; never as passed.
 
 If no gate that needs the render can run here, the slice is **built, not
 verified**: fill `${CLAUDE_PLUGIN_ROOT}/templates/verification-request.md`
@@ -99,5 +114,9 @@ After the user approves and the slice is deployed:
 - Store its visual baseline: screenshots at each width of the profile in
   `docs/tracer/baselines/<slice>/`, and compare the screens of the slices it
   touched against theirs.
-- Record its track: which specs and symbols changed, and why.
+- Record its track: which specs and symbols changed, and why. Reindex
+  (livespec `index_project`).
+- Record the tool calls made before the first edit. If they passed the
+  limit, or the orientation file was wrong, correct
+  `docs/tracer/orientation.md` now.
 - Report MEV coverage, slices remaining and the updated forecast.

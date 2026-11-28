@@ -1,0 +1,98 @@
+---
+name: orient
+description: >-
+  First contact with an existing repository under TRACER: build the map an
+  agent reads instead of the source. Indexes the code, finds the files that
+  matter and the entry points, records what really runs from traces, sorts
+  unused code into executed, not seen and no evidence, and writes
+  docs/tracer/orientation.md. Use when work starts on existing or legacy code,
+  when docs/tracer/orientation.md is missing or older than the code, when the
+  user asks to understand, map, audit or onboard onto a repository, or before
+  planning a migration or a clean-up.
+argument-hint: "[path or capability to orient on; default: the whole repository]"
+---
+
+# /tracer:orient
+
+Build `docs/tracer/orientation.md` for: $ARGUMENTS
+
+The reasons are in the evidence adaptation:
+https://github.com/Rixmerz/tracer/blob/main/docs/adaptations/evidence.md
+
+You are making the map that every later session reads first. Two rules hold
+for the whole command: **read no file whole** (ask the tools, and read one
+symbol when a query points at it), and **write nothing you did not get from
+a tool result or a run**. What you could not find out is written as
+"unknown", with how to find out.
+
+Say at the start which of the three tools are available (livespec,
+flowtrace, delta-cube). A missing one does not stop the command: its part
+of the map says "not measured" and why.
+
+## 1. Index (livespec)
+
+1. `index_project` on the repository root.
+2. `get_project_overview`: languages, size, the most central symbols.
+3. `find_endpoints`: the entry points. For a repository with none, the
+   commands and jobs from its manifest.
+4. `list_specs` with a small limit: whether specs exist at all.
+
+## 2. Structure (delta-cube)
+
+1. `cube_hotspots` for the project. If it says there is no snapshot, run the
+   call it names once, then ask again.
+2. Keep the ten rows. Do not open the files.
+
+## 3. What runs (flowtrace)
+
+1. Find how the project is run and tested: its manifest, its CI file, its
+   README. Run the test suite once without tracing and record how long it
+   takes and what already fails.
+2. Run it again under flowtrace (`flowtrace init`, then `flowtrace run`),
+   with the package prefix set. A trace without a prefix records the
+   frameworks and is useless: check the prefix before anything else if the
+   file is huge or empty.
+3. If the outcome owner can name the critical flows, run each one under
+   flowtrace too, one trace per flow, and keep them under
+   `docs/tracer/characterisation/`.
+4. livespec `ingest_traces` with `dry_run=True`; read how many events
+   resolved. If few did, say so in the map and do not go on to step 4 with
+   it. Otherwise ingest with `dry_run=False`.
+
+Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
+`trace_tree` for the one thing you need.
+
+## 4. Runs, does not run, unknown (livespec)
+
+`find_dead_code(summary_only=True)`. Record the three counts:
+
+- **Executed**: in use, never a candidate.
+- **Not seen**: a trace reached the file and the symbol did not run, and
+  nothing calls it. Candidates, each one for a slice of its own.
+- **No evidence**: no trace reached the file. Not candidates. Name the flows
+  that would cover them.
+
+Without traces there is one count, and the map says that no removal may be
+proposed from it.
+
+## 5. Capabilities
+
+For each capability the user works on (all of them only if they ask):
+`search` for its words, `quick_orient` on the best match, and record its
+main symbols. If the repository has no specs,
+`propose_specs_from_codebase` and hand the proposal to the outcome owner;
+do not accept it yourself.
+
+## 6. Write the map
+
+Copy `${CLAUDE_PLUGIN_ROOT}/templates/orientation.md` to
+`docs/tracer/orientation.md` and fill it. Under 100 lines. Then report:
+
+- What was measured and what was not, per tool.
+- The three counts.
+- The traps you found: what the graph cannot see here, what the traces do
+  not cover.
+- The next step: `/tracer:contract` if there is no contract, or the specs to
+  curate.
+
+Do not propose a refactor, a removal or a plan here. The map is the result.

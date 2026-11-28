@@ -1,0 +1,214 @@
+# Adaptation: evidence, existing code and the context budget
+
+TRACER says what to build and when it is done. It does not say how an agent
+comes to know the code it works on, what proves each claim it makes about
+that code, or what that knowledge costs. On a small new product the gap does
+not show. On existing code it decides everything: an agent that learns a
+repository by reading files spends its context before it writes a line, and
+an agent that reasons from source alone states things the program does not
+do.
+
+This adaptation answers that. It keeps the ten principles and plugs into
+TRACER at the same two points as every adaptation: the unit of work is the
+slice, and the moment to change the rules is the end of a slice.
+
+## 1. The problem
+
+- The agent reads whole files to answer questions a query answers in one
+  line. Its context fills with code it never needed.
+- Each session relearns the repository from zero. What the last session
+  understood is gone.
+- Static reading misses what only happens at run time: dynamic dispatch,
+  dependency injection, reflection, registries. Code is reported dead that
+  runs every day, and code is kept that nothing has run in years.
+- A slice passes its tests and leaves the files it touched in worse shape,
+  and nobody measured it.
+- Having good tools does not help. Without a rule that says which one to
+  call at which moment, the agent calls none, or all of them.
+
+## 2. Three kinds of evidence, one owner each
+
+Every claim about code rests on one of three kinds of evidence. Each kind
+has one tool that owns it. They are not merged, and none of them is asked
+for what another one owns.
+
+| A claim about | Evidence | Reference tool | Typical question |
+| --- | --- | --- | --- |
+| What is written | Static: symbols, calls, specs, links | [livespec](https://github.com/Rixmerz/livespec) | Who calls this? What breaks if it changes? Which requirement does it implement? |
+| What ran | Run time: one span per call, with arguments, results and errors | [flowtrace](https://github.com/Rixmerz/flowtrace-debugger) | Did this run? In what order? Where did it fail? Does it behave as before? |
+| What shape it is in | Structure: centrality, debt, smells, tensions per file | [delta-cube](https://github.com/Rixmerz/delta-cube) | Where do I look first? Did this change make the file worse? |
+
+livespec is the hub: it holds the graph and the chain from requirement to
+code to test. Run-time evidence is poured into that graph
+(`ingest_traces`), so one question to livespec is answered with both. The
+structural verdict stays in delta-cube and is asked for twice per slice, no
+more (section 5).
+
+A team may replace any of the three. What it may not do is make a claim of
+one kind from evidence of another: "this is dead" from static reading
+alone, "this works" from reading the code, "this is clean" from green
+tests.
+
+## 3. The rules
+
+1. **The cheapest evidence that can prove it.** A written note costs
+   nothing, a query costs a line, a trace costs a run, reading a file costs
+   the file. Go up only when the step below cannot answer.
+2. **Ask by symbol, never by file.** Orient on the symbol
+   (`quick_orient`), ask who calls it and what it reaches, and read only
+   that symbol's source (`get_symbol_source`). A file is opened whole only
+   to edit it.
+3. **Run before reasoning.** When behaviour is in doubt (a bug, a call the
+   graph does not show, an order of operations), capture a trace and query
+   it. Following a call chain by reading costs more and proves less.
+4. **Query the trace, never paste it.** A trace is read through its tools
+   (`trace_tree`, `trace_find_error`, `log_aggregate`, `trace_diff`), which
+   return the part that answers. The file itself never enters the context.
+5. **Counts first, lists on demand.** Every query that can return a long
+   list is asked for its summary first (`summary_only`, a small `limit`).
+   A list is fetched only when the count says it is worth it.
+6. **What was learned is written down.** The map of the repository lives
+   in `docs/tracer/orientation.md` and is read before any tool is called.
+   A session that learns something the map lacks adds it before it ends.
+7. **A stale index is a wrong answer.** After editing, reindex what
+   changed before asking again. Run-time evidence for a function that was
+   edited is gone, and that is correct: it described the old body.
+8. **Not measured is said, never hidden.** When a tool is missing or
+   cannot run, the gate it feeds reports "not measured" with the reason.
+   It is never reported as passed. This is rule 12 of the method applied
+   to code evidence.
+
+## 4. The orientation file
+
+`docs/tracer/orientation.md` (template `orientation.md`) is the one place
+an agent reads to know a repository, in under a hundred lines:
+
+- What the system is and how it is run and tested, as exact commands.
+- Its entry points: endpoints, commands, jobs.
+- The ten files that matter most and the state each is in.
+- Where each capability lives: its main symbols, not its files.
+- What is known to be dead, what is known to run, and what nobody has
+  evidence for.
+- The traps: what the static graph cannot see here, what the traces do not
+  cover, what must not be touched and why.
+- The date and the commit it describes.
+
+It is written once by `/tracer:orient` and corrected at the close of any
+slice that found it wrong. It is not documentation for people and it does
+not describe the code line by line: a line that a query answers does not
+belong in it.
+
+## 5. Which tool at which moment
+
+The gates of the method stay as they are. This table fixes their tooling
+and adds the moments before the gates.
+
+| Moment | Call | It answers | Stop when |
+| --- | --- | --- | --- |
+| Start of any session | Read `orientation.md` | Where things are | Always; no tool before it |
+| First contact with a repository | `/tracer:orient` (section 6) | The map | The file is written |
+| Slice ready check | livespec `analyze_impact` on each symbol the slice will change | What else moves | Every caller outside the slice is named in the slice |
+| Before writing a helper | livespec `search_similar` | Whether it already exists | A match: extend it. None: write it |
+| Building | livespec `quick_orient`, `get_symbol_source` | The one symbol in hand | The scenario test passes |
+| A test fails and the cause is not on the first read | Run it under flowtrace, then `trace_find_error` | The failing call, its arguments and its callers | The cause is named |
+| The graph shows no caller for something plainly in use | Run the flow under flowtrace, livespec `ingest_traces` | The dynamic caller | `who_calls` shows it |
+| Gate: regression, on a slice that changes existing behaviour | flowtrace `trace_diff` of the critical flow before and after | What behaves differently | Every difference is one the slice's specs ask for |
+| Gate: spec integrity | livespec `audit_coverage` | Untraced code, requirements without scenarios | None |
+| Gate: impact | livespec `git_diff_impact` | What the diff touches | Anything unexpected is explained |
+| Gate: static quality | delta-cube `cube_review_changes` on the slice's base, and livespec's duplication baseline | Whether the touched files are worse | Verdict `ok`; `worse` is rework; `unknown` is "not measured" |
+| Close | livespec `index_project`, `record_track`; correct `orientation.md` if it was wrong | History and a current map | The map matches what was learned |
+
+Two rules about the order. The impact check comes before the first edit,
+not only at the gate: finding a caller after the code is written is rework.
+And the structural check runs on the slice's whole diff once, at the gate,
+not after each edit.
+
+## 6. Existing code: orient, characterise, specify, slice
+
+The method's answer for work that starts on existing code is to
+reverse-engineer the specs first. This is how, in four steps, each one
+finished before the next.
+
+**Orient** (`/tracer:orient`). Index the repository, take its overview and
+its hotspots, list its entry points, and write the orientation file. No
+source is read in this step beyond what a query returns.
+
+**Characterise.** Run what the system already has that exercises it (its
+test suite, its critical flows by hand or by a driver) under flowtrace, and
+ingest the traces. From here the graph holds what ran, and three things
+become true statements:
+
+| Tier | Meaning | What may be done |
+| --- | --- | --- |
+| Executed | The traces contain it | It is in use. Never a removal candidate |
+| Not seen | The traces reached its file and it did not run, and nothing calls it | A removal candidate, in a slice of its own, with a spec change |
+| No evidence | No trace reached its file | Nothing. Get a trace that covers it first |
+
+Keep one trace per critical flow as its characterisation: the recorded
+behaviour that a later slice must not change by accident.
+
+**Specify.** Propose specs from the code (`propose_specs_from_codebase`),
+curate them with the outcome owner, and link them. Only the capabilities
+the MEV touches are specified in full; the rest keep their proposed specs
+as they are. The MEV is then written as a delta on top.
+
+**Slice.** From here it is TRACER as written. A slice that changes
+existing behaviour compares its critical flows against their
+characterisation at the regression gate. A slice that migrates a rule
+links the old code, the new code and the test to the same requirement, and
+the old code leaves in the slice that proves the new one equal.
+
+## 7. Parameters
+
+| Parameter | Default | Change it when |
+| --- | --- | --- |
+| Orientation file | Under 100 lines | Never longer; split by capability instead |
+| Calls before the first edit of a slice | 12 | A repository whose map is still young |
+| Characterisation | One trace per critical flow | Regulated domains keep one per failure path too |
+| Removal | "Not seen" only | Never on static evidence alone |
+
+When a slice needs more calls than the limit before its first edit, the map
+is what failed. The close of that slice adds what was missing, as the
+learning loop adds a floor when an expectation escapes.
+
+Each closed slice records, beside its cycle time and rework, the number of
+tool calls before its first edit. It is the one number that says whether
+the map is working.
+
+## 8. What is not in the toolchain, and why
+
+- **A separate memory store.** The map, the decisions and the specs are
+  files in the repository: versioned with the code they describe, readable
+  by a person, present in every session with no setup. A database for the
+  same content adds a second copy that can disagree with the first. This
+  is revisited only if evidence has to be shared across repositories that
+  cannot share files.
+- **One tool for all three kinds of evidence.** The three change at
+  different speeds and fail in different ways: a graph is rebuilt on every
+  edit, a trace is true only for the run that made it, a structural score
+  moves slowly. Joined in one index, the slowest sets the freshness of all.
+  They meet in the answers, not in the storage.
+- **Summaries written by a model.** They cost on every change and can be
+  wrong without a test saying so. The orientation file is written from
+  query results and corrected by slices; nothing in it is generated prose
+  about code nobody ran.
+
+## 9. Vocabulary
+
+| Here | In TRACER |
+| --- | --- |
+| Evidence | What a gate accepts as proof |
+| Orientation | The part of phase 1 that existing code adds |
+| Characterisation | A critical flow recorded before the slice that may change it |
+| Tier | The state of a symbol for the scope filter: only "not seen" can be proposed for removal |
+| Not measured | "Built, not verified", for a code gate |
+
+## 10. Without the tools
+
+The rules hold with any toolchain, and with none. An agent with no index
+keeps the orientation file by hand and reads by search before it reads by
+file. With no tracer, behaviour in doubt is settled by running the test and
+printing, and the regression gate says its characterisation was not
+measured. With no structural tool, the static-quality gate reports what the
+linters say and names what it did not check. What is never done is to
+report a gate as passed on evidence that was not taken.

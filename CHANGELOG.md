@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.15.0
+
+- Evidence adaptation (`docs/adaptations/evidence.md`): how an agent comes
+  to know existing code and what proves each claim about it. Three kinds of
+  evidence with one reference tool each (livespec for what is written,
+  flowtrace for what ran, delta-cube for the shape it is in), eight rules
+  for spending as little context as possible, and a table of which tool to
+  call at which moment of a slice.
+- New command `/tracer:orient` and template `orientation.md`: the map of an
+  existing repository, written from tool results and read before any tool.
+- Existing code now has four steps before the slice plan: orient,
+  characterise, specify, slice. Unused code is sorted into executed, not
+  seen and no evidence, and nothing is removed on static evidence alone.
+- Slice gates name their tooling: the regression gate compares a
+  characterised flow before and after when a slice changes existing
+  behaviour, and the static-quality gate asks delta-cube whether the touched
+  files are worse. A gate whose tool is missing reports "not measured".
+- Each closed slice records the tool calls made before its first edit.
+
 ## 0.14.0
 
 - Sponsor and audience are distinct (method 9.7): the contract names the

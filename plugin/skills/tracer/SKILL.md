@@ -45,6 +45,8 @@ Keep TRACER state in the repository, so it survives sessions:
 | `docs/tracer/backlog.md` | Post-MEV backlog |
 | `docs/tracer/baselines/` | Reference screenshots of each closed slice, at each width of the profile |
 | `docs/tracer/retros/` | Retrospectives (`/tracer:retro`) |
+| `docs/tracer/orientation.md` | On existing code: the map of the repository an agent reads instead of the source (`/tracer:orient`) |
+| `docs/tracer/characterisation/` | On existing code: one trace per critical flow, recorded before a slice may change it |
 
 Specs and ADRs live wherever the project's spec tool keeps them (OpenSpec
 `openspec/` by default). If `docs/tracer/` is missing, the project has not
@@ -93,6 +95,30 @@ started TRACER: suggest `/tracer:contract` instead of improvising.
     it and merge.
 14. **Every iteration leaves its reason.** Each slice, publish or version
     gets an entry in `decisions.md`.
+
+## Evidence and the context budget
+
+How you come to know the code, and what proves a claim about it. Full rules:
+https://github.com/Rixmerz/tracer/blob/main/docs/adaptations/evidence.md
+
+- **Three kinds of evidence, one tool each.** What is written: livespec.
+  What ran: flowtrace. What shape it is in: delta-cube. Never claim one kind
+  from another: not "dead" from reading, not "works" from the code, not
+  "clean" from green tests.
+- **Read `docs/tracer/orientation.md` before any tool.** On existing code
+  with no such file, run `/tracer:orient` before anything else.
+- **Ask by symbol, never by file.** `quick_orient`, `who_calls`,
+  `get_symbol_source`. Open a file whole only to edit it.
+- **Run before reasoning.** Behaviour in doubt is settled by a trace, queried
+  through its tools; the trace file never enters the context.
+- **Counts first.** `summary_only` or a small `limit`, then the list only if
+  the count is worth it.
+- **Reindex after editing** before asking again.
+- **Not measured is said.** A gate whose tool is missing reports that, never
+  a pass.
+- **Unused code has three tiers** once traces are ingested: executed (in
+  use), not seen (a candidate, in a slice of its own), no evidence (get a
+  trace first). Nothing is removed on static evidence alone.
 
 ## Size of the project
 
@@ -195,6 +221,15 @@ screens are blocked and ask for a test or a waiver. Never infer one from
 "the client approved the mock", a deadline, or silence, and never write the
 waiver yourself: you draft it, a person signs it.
 
+### Existing code (`/tracer:orient`)
+
+When work starts on code that already exists, four steps come before the
+slice plan, each finished before the next: **orient** (index, hotspots,
+entry points, the orientation file), **characterise** (run the suite and
+the critical flows under flowtrace, ingest the traces, keep one trace per
+flow), **specify** (propose specs from the code, curate them with the
+outcome owner, write the MEV as a delta), then **slice** as below.
+
 ### Phase 2 · Skeleton
 
 One flow end to end on the final architecture: real database, real
@@ -232,9 +267,9 @@ architecture; it fits in 1 to 3 days.
 | Critical flows | Every flow it touches passes end to end through the interface, success and failure paths, CORRECT lines included |
 | Regression | Full suite and all earlier critical flows pass |
 | Spec integrity | livespec `audit_coverage`: no untraced code, no requirement without a scenario |
-| Impact | livespec `git_diff_impact`; explain anything unexpected |
+| Impact | livespec `analyze_impact` before the first edit, `git_diff_impact` on the diff; explain anything unexpected |
 | UI and anti-patterns | Layout and accessibility inspection, component floors, rendered text scanned for ids and paths, walkthrough as the audience |
-| Static quality | Duplication, complexity, vulnerabilities and secrets within limits |
+| Static quality | delta-cube `cube_review_changes`, livespec's duplication baseline, vulnerabilities and secrets within limits |
 | Quality floor | The contract's thresholds still hold |
 | Human review | A person approves, with the gate results in front of them |
 
