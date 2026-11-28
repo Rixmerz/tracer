@@ -196,7 +196,19 @@ again, which outweighs anything a tool returns. So the unit to save is the
 turn. Ask the questions that do not depend on each other in the same turn,
 and prefer the one query that answers over three that approach it. On a
 small repository whose questions name what they are about, expect a modest
-gain; the measurement says nothing yet about a large one.
+gain.
+
+On a large one (Django, 2,898 files, eight questions, two sessions each way)
+the index sessions were right every time in 16 and 17 turns; the file
+sessions took 19 and 35, and one of them named a caller that does not exist.
+But both index sessions had to finish the "who calls this" questions with a
+text search, because the graph missed calls made through `super()` and on
+subclasses. That was fixed afterwards, and one case stays open: a call on a
+value whose class the code does not show is found by name or not at all. So
+a caller list from the graph is a floor, not a total. Before a change that
+depends on having every caller, of a method that is overridden or called
+through attributes, confirm the list with one text search for the method's
+name.
 
 ## 8. What is not in the toolchain, and why
 
