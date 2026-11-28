@@ -71,9 +71,14 @@ its own after the migration.
    They are indexed like any other code: name their directory in the slice
    and ignore their symbols in dead-code lists (`find_dead_code(path=<code
    dir>)` avoids them).
+   In a compiled language the driver is a test in the test tree, built with
+   the project. Check the first trace is not empty: a build tool that forks
+   its test process (Maven surefire, Gradle workers) may leave the tracer
+   behind. Record the working trace command in the slice.
 3. Run every input twice and compare the two runs with `flowtrace diff`. If
    the same code differs from itself, a value is volatile (a clock, an id, a
-   random number): add it to the ignore list, with its reason, until two
+   random number, a generated class name such as a mock's): add it to the
+   ignore list, with its reason, until two
    runs of the old code are the same. A characterisation that does not match
    itself proves nothing.
 4. Check coverage: livespec `ingest_traces(trace_path=<file or list>,
@@ -102,7 +107,11 @@ one still serves.
    negative control at the driver, which executes the new rule: a
    deliberately wrong new rule must come out different. Entry points still
    run the old rule until the switch, so repeat the control through one real
-   entry point right after step 5.1, then restore the correct rule.
+   entry point right after step 5.1, then restore the correct rule. An
+   ignored method hides everything it calls: if the control through the
+   entry point comes out equal, that trace does not observe the rule (a
+   mocked layer, an ignored subtree). Say so in the slice; the proof then
+   rests on the driver alone.
 3. Every difference left is one of three things, and you say which:
    - a **regression**: fix the new code;
    - a **bug in the old code** the new one does not repeat: stop, show it to
@@ -121,6 +130,8 @@ one still serves.
    each real entry point against its characterisation, before anything is
    removed. Reindex; livespec `who_calls` on the old entry symbol returns
    nothing but the characterisation driver, if it still calls the old code.
+   This proves something only if `who_calls` listed the callers before the
+   switch; if it listed none then, repeat the text search of step 1 instead.
 2. Traces recorded before the switch still show the old code running. Before
    checking that the old code is "not seen": remove those sources
    (`ingest_traces(remove=True, trace_path=[...])`, naming the pre-switch
