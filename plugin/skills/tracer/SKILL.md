@@ -1,14 +1,16 @@
 ---
 name: tracer
 description: >-
-  Work under the TRACER development method: a Minimum Expected Value (MEV)
-  seen from the client's side, specified in two rounds (base and empathy),
-  then built in 1-3 day slices on the final architecture, each one verified
-  through critical end-to-end flows, checked for UI/UX anti-patterns, traced
-  to its specs and deployable. Use when the repository has a docs/tracer/
-  folder or an MEV spec, when the user mentions TRACER, MEV, slices, tracer
-  slices, expectation contract, audience profile, empathy round, critical
-  flows or scope filter, or asks to plan, build, verify or review work "the
+  The single entry point to the TRACER development method and its tools
+  (livespec, flowtrace, delta-cube). Routes to the one step the task needs:
+  contract, empathy, design system, slice, verify, scope, team, retro, and on
+  existing code orient (map a repository without reading it) and migrate
+  (move or rewrite code and prove it behaves the same). Use when the
+  repository has a docs/tracer/ folder or an MEV spec, when the user mentions
+  TRACER, MEV, slices, expectation contract, audience profile, empathy round,
+  critical flows or scope filter, when work starts on existing, legacy or
+  unfamiliar code, or when the user asks to migrate, port, rewrite, replace,
+  modernise or remove code, or to plan, build, verify or review work "the
   TRACER way".
 ---
 
@@ -22,6 +24,35 @@ The core idea: agree the value the product must deliver, see it from the side
 of the people who will use it, specify all of it, then build it in thin
 slices that are already final. "Done" means correct for those people, checked
 through the interface they use, never just "the tests are green".
+
+## Which step now
+
+This is the only TRACER skill loaded by default. Each step has its own
+instructions in a sibling file: read the one the situation calls for, when it
+calls for it, at `${CLAUDE_PLUGIN_ROOT}/skills/<step>/SKILL.md` (the
+directory next to this skill's own). Never read them all, and never work a
+step from memory of an earlier session. The user can also start any step
+directly as `/tracer:<step>`.
+
+| Situation | Step |
+| --------- | ---- |
+| No `docs/tracer/` yet, or a new MEV | `contract` (phases 0-1) |
+| Existing code and no `docs/tracer/orientation.md`, or a capability the map does not cover | `orient` |
+| Specs exist but no empathy review or critical flows for a capability | `empathy` |
+| The product has an interface and no `docs/tracer/design-system.md` | `design-system` |
+| Build the next planned slice | `slice` |
+| A slice is built and nobody but its builder checked it | `verify` |
+| A new idea, a correction, a removal candidate, an architecture change | `scope` |
+| Move, port, rewrite or replace code without changing what it does | `migrate` |
+| Several people or agents share the work | `team` |
+| A MEV or a run of slices closed | `retro` |
+
+The tools have their own skills, loaded the same way, only when the step in
+hand calls them: the `livespec` skill (what calls what, what a change breaks,
+what implements a spec), the flowtrace skill (what really ran), and
+delta-cube's `docs/agent.md` (where the debt is, whether a change made a file
+worse). A step names the calls it needs; load a tool's skill only when you
+need more than those.
 
 ## Where things live
 
@@ -365,15 +396,3 @@ If livespec is not available, say so once and keep the chain by hand.
 Report MEV coverage, slices done and remaining, likely and safe forecast
 dates, rework rate, change fail rate, escaped expectations, empathy yield and
 any untraced code.
-
-## Commands
-
-| Command | Phase | Does |
-| ------- | ----- | ---- |
-| `/tracer:contract` | 0-1 | Contract, audience profiles, base round, capability map, ADRs, slice plan |
-| `/tracer:empathy` | 1 | Empathy round on one capability or all: expectations, improved and new specs, critical flows |
-| `/tracer:slice` | 3 | One slice: ready check, test-first build, gates, track |
-| `/tracer:verify` | 3 | Independent verification: critical flows, CORRECT lines, floors and anti-patterns |
-| `/tracer:scope` | 4 | Runs an idea or correction through the scope filter |
-| `/tracer:team` | 3 | Teams adaptation: assignment, checks, relay, speed or balance |
-| `/tracer:retro` | any | Retrospective from the decision log and the history; its lessons become floors and catalog entries |

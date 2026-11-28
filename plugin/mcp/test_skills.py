@@ -43,6 +43,19 @@ class Skills(unittest.TestCase):
                 self.assertNotRegex(meta["description"], r"[<>]")
                 self.assertLess(path.read_text(encoding="utf-8").count("\n"), 500)
 
+    def test_tracer_is_the_only_skill_loaded_by_default_and_routes_to_every_other(self):
+        router = (SKILLS / "tracer" / "SKILL.md").read_text(encoding="utf-8")
+        table = router.split("## Which step now", 1)[1].split("## Where things live", 1)[0]
+        for path in sorted(SKILLS.glob("*/SKILL.md")):
+            name = path.parent.name
+            meta = frontmatter(path.read_text(encoding="utf-8"))
+            with self.subTest(name):
+                if name == "tracer":
+                    self.assertNotIn("disable-model-invocation", meta)
+                else:
+                    self.assertEqual(meta.get("disable-model-invocation"), "true")
+                    self.assertIn(f"`{name}`", table)
+
     def test_orientation_template_has_its_sections(self):
         text = (SKILLS.parent / "templates" / "orientation.md").read_text(encoding="utf-8")
         for heading in ("## Capabilities", "## Runs, does not run, unknown", "## Traps"):
