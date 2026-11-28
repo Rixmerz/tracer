@@ -4,6 +4,13 @@
 
 ## 0.16.0
 
+- One entry point: `tracer` is now the only skill loaded by default. It
+  carries a table from the situation to the step (`contract`, `orient`,
+  `empathy`, `design-system`, `slice`, `verify`, `scope`, `migrate`, `team`,
+  `retro`) and the agent reads that step's file only when the situation calls
+  for it. `orient` and `migrate` no longer load their descriptions into every
+  session; their triggers moved into `tracer`'s. Every step still starts
+  directly as `/tracer:<step>`.
 - Fifth and sixth trials (Django 5.1.4 and a Spring application): `orient`
   maps a large repository one capability at a time (scoped hotspots, a trace
   of that capability's tests only, scoped coverage); `migrate` gains notes
