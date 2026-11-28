@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.16.0
+
+- Fifth and sixth trials (Django 5.1.4 and a Spring application): `orient`
+  maps a large repository one capability at a time (scoped hotspots, a trace
+  of that capability's tests only, scoped coverage); `migrate` gains notes
+  for compiled languages (driver in the test tree, a forked test process, a
+  generated mock class name), for an entry-point control that comes out
+  equal, for callers behind a re-export, a third run when an order differed,
+  and `FLOWTRACE_SAFE_REPR=1` for a test that fails only when traced. The
+  evidence adaptation records both trials and names KernoDB in the decision
+  not to add a memory store.
+
 - `/tracer:migrate` after a fourth trial: the ignore file's shape is shown, the dead-code list is known to hide spec-linked symbols, the driver may remain the old code's last caller, and coverage is restored by re-tracing the suite at the end of the slice.
 - Third trial findings (a JavaScript command-line tool), in `orient`,
   `migrate` and the evidence adaptation: migrate always characterises one
