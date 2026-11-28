@@ -201,8 +201,22 @@ different; 94-96% of the trace events in the flows resolved to symbols. Orient
 took 34 calls and migrate 169, 120 of them trace runs and comparisons over ten
 inputs. It found that construction with `new` left no edge, that unused exports
 were never listed as dead, and that vendored bundles made up nine tenths of
-the index, all addressed in the tools' next revision. One trial on one small
-app is not a benchmark.
+the index, all addressed in the tools' next revision. A fifth trial moved one
+rule inside Django 5.1.4 (2,832 files, 39,763 symbols), oriented on one
+capability. The index took 62 s and reindexing 4 s. Tracing two test labels
+ran 55 times slower than untraced (98 s against 1.8 s) and wrote 1.4 GB; all
+1.7 million calls resolved to symbols in 23 s. Orient took 44 calls and
+migrate 168, no source file was opened whole, eight inputs compared equal and
+both controls came out different. What it changed: on a large repository the
+map is made per capability, the trace is of that capability's tests and never
+of the whole suite, and callers through a re-export need a text search until
+the index follows them. A sixth trial, on a Spring application in Java,
+completed both procedures (orient 28 calls, migrate 71) with 94.7% of trace
+events resolved. It found that a build tool that forks its test process left
+the tracer behind, that calls on a typed receiver were not bound to the
+receiver's class (a method with two callers showed none), and that the
+negative control through the real entry point came out equal, so that proof
+rested on the driver alone. Six trials are not a benchmark.
 
 Each closed slice records, beside its cycle time and rework, the number of
 tool calls before its first edit. It is the one number that says whether

@@ -31,6 +31,15 @@ Say at the start which of the three tools are available (livespec,
 flowtrace, delta-cube). A missing one does not stop the command: its part
 of the map says "not measured" and why.
 
+**A large repository is mapped one capability at a time.** When the index
+has more than about 5,000 symbols, or the test suite takes minutes, name the
+capability and its directory first and scope every step to it: hotspots with
+`path=<dir>`, the trace of that capability's tests only (tracing can run
+fifty times slower and write a gigabyte per minute of tests; never trace the
+whole suite), coverage from `find_dead_code(path=<dir>, summary_only=True)`
+and not the repository-wide number. The map says which capability it covers;
+the next capability adds its own section.
+
 ## 1. Index (livespec)
 
 1. `index_project` on the repository root.

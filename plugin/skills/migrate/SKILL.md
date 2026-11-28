@@ -45,7 +45,9 @@ its own after the migration.
   `analyze_impact` and the callers seen at runtime after ingesting a trace
   of each entry point that can reach the rule, plus one text search for the
   method name when the rule is a method called through attributes (a proxy
-  such as `current_user` hides it from the graph). A list with only tests in
+  such as `current_user` hides it from the graph) or imported through a
+  module that re-exports it. A caller that only a trace shows is the nearest
+  traced ancestor, not always the direct caller. A list with only tests in
   it is a warning sign, not a result.
 - You know whether it is one of several copies: livespec
   `find_clone_clusters` on its path. If it is, the slice says which copies
@@ -80,7 +82,8 @@ its own after the migration.
    random number, a generated class name such as a mock's): add it to the
    ignore list, with its reason, until two
    runs of the old code are the same. A characterisation that does not match
-   itself proves nothing.
+   itself proves nothing. When what differed was an order (of checks, of a
+   set), run a third time: two runs can agree by chance.
 4. Check coverage: livespec `ingest_traces(trace_path=<file or list>,
    dry_run=False)`, then `find_dead_code(path=<dir>)` on the old code's
    path. A symbol of the rule that is "not seen" is a path your
@@ -144,8 +147,9 @@ one still serves.
    so the second proof is the one that always works. If `find_dead_code` lists the
    old symbol under `rescued` with `stale_evidence`, that is this case. Update the
    orientation's "Evidence" line to say its traces were replaced; its coverage
-   number falls until the whole suite is traced again, which is the last act
-   of the slice.
+   number falls until the same tests are traced again (the whole suite, or
+   on a large repository the capability's tests), which is the last act of
+   the slice.
 3. Remove the old code in this slice. Its requirement now links only to the
    new code and its tests.
 4. livespec `audit_coverage`: the requirement is implemented and tested, and
