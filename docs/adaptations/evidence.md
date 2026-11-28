@@ -247,12 +247,14 @@ name.
 
 ## 8. What is not in the toolchain, and why
 
-- **A separate memory store.** The map, the decisions and the specs are
+- **A separate memory store (KernoDB was the candidate).** The map, the decisions and the specs are
   files in the repository: versioned with the code they describe, readable
   by a person, present in every session with no setup. A database for the
   same content adds a second copy that can disagree with the first. This
   is revisited only if evidence has to be shared across repositories that
-  cannot share files.
+  cannot share files. KernoDB's versioned units and integrity checks solve
+  a problem this flow does not have: git already versions these files, and
+  each tool already keeps its own index, which is rebuilt, not preserved.
 - **One tool for all three kinds of evidence.** The three change at
   different speeds and fail in different ways: a graph is rebuilt on every
   edit, a trace is true only for the run that made it, a structural score
