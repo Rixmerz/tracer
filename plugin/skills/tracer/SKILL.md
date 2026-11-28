@@ -49,9 +49,8 @@ directly as `/tracer:<step>`.
 
 The tools have their own skills, loaded the same way, only when the step in
 hand calls them: the `livespec` skill (what calls what, what a change breaks,
-what implements a spec), the flowtrace skill (what really ran), and
-delta-cube's `docs/agent.md` (where the debt is, whether a change made a file
-worse). A step names the calls it needs; load a tool's skill only when you
+what implements a spec), the flowtrace skill (what really ran), and the
+`delta-cube` skill (where the debt is, whether a change made a file worse). A step names the calls it needs; load a tool's skill only when you
 need more than those.
 
 ## Where things live
