@@ -77,6 +77,9 @@ its own after the migration.
    the project. Check the first trace is not empty: a build tool that forks
    its test process (Maven surefire, Gradle workers) may leave the tracer
    behind. Record the working trace command in the slice.
+   A test that passes untraced and fails traced means the tracer ran a
+   `__repr__` with a side effect while recording an argument: in Python, run
+   with `FLOWTRACE_SAFE_REPR=1`, for both the old and the new traces.
 3. Run every input twice and compare the two runs with `flowtrace diff`. If
    the same code differs from itself, a value is volatile (a clock, an id, a
    random number, a generated class name such as a mock's): add it to the
