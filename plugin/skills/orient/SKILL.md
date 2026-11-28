@@ -55,8 +55,8 @@ the next capability adds its own section.
 1. `cube_hotspots(project=<name or absolute path>)`; `project` is the
    project's name or its absolute path. If it says there is no snapshot, run the
    call it names once, then ask again.
-2. Keep the ten rows. Do not open the files. The list leaves out migration
-   and generated directories by default; say so in the map.
+2. Keep the ten rows. Do not open the files. The list leaves out migration,
+   generated and test files by default; say so in the map.
 
 ## 3. What runs (flowtrace)
 
