@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.17.0
+
+- The plugin now depends on `flowtrace` and `delta-cube` as well as
+  `livespec` and `layout-inspector`: installing `tracer` installs the whole
+  reference toolchain. Both must be listed in the same marketplace.
+- The entry skill points at delta-cube's own skill.
+
 ## 0.16.0
 
 - One entry point: `tracer` is now the only skill loaded by default. It
