@@ -216,7 +216,42 @@ gain; the measurement says nothing yet about a large one.
   query results and corrected by slices; nothing in it is generated prose
   about code nobody ran.
 
-## 9. Vocabulary
+## 9. Compatibility with TRACER
+
+The question was whether this needed to be a separate method. It does not.
+TRACER already separates what is fixed (ten principles, nine gates) from
+what a context may add (an adaptation), and everything here is an addition.
+Checked rule by rule, as section 22 of the handbook asks:
+
+| Principle | What this adaptation does to it |
+| --- | --- |
+| 1. Design for the destination | Untouched. Orientation describes what exists; the ADRs still decide where it goes |
+| 2. No throwaway code | Reinforced. The map and the characterisations are kept in the repository and corrected by later slices; nothing is built to be discarded |
+| 3. Spec before code | Reinforced for existing code: specs are proposed from the code and accepted by the outcome owner before the first slice, and a migration treats recorded behaviour as the spec |
+| 4. Every slice is deployable | Untouched |
+| 5. Every slice passes the gates | The nine gates stay. Three get their tooling fixed (regression, impact, static quality). "Not measured" is a new status of a gate, never a tenth gate and never a pass |
+| 6. All code is traced | Extended, not changed: a removal needs run-time evidence, and the old and new code of a migration link to one requirement |
+| 7. Scope is filtered by the expected value | Used as is. A removal candidate and a behaviour the client wants different both go through `/tracer:scope` |
+| 8. See the product from the client's side | Untouched. This adaptation is about code, and adds nothing to the audience profile or the empathy round |
+| 9. Done means correct, not just working | Untouched for the interface. For code it adds that "the same as before" is proved by comparing behaviour, not by reading |
+| 10. Mock first, then straight to the MEV | Untouched. Orientation and characterisation are not a prototype: they produce no product code |
+
+Two places where it presses on the method, stated so nobody finds them
+later:
+
+- **It adds work before the first slice** on existing code: orient,
+  characterise, specify. That time belongs to phase 1 and comes out of its
+  share (10 to 20% of the MEV by default); on a large legacy system raise
+  the share rather than skip a step.
+- **It names tools.** The method says a team chooses its own tools for each
+  gate. The three named here are the reference toolchain, as livespec
+  already was; section 11 says what holds without them.
+
+What would have required a separate method, and was not needed: a different
+unit of work, a different definition of done, or a rule that contradicts a
+principle. None of the rules above does.
+
+## 10. Vocabulary
 
 | Here | In TRACER |
 | --- | --- |
@@ -226,7 +261,7 @@ gain; the measurement says nothing yet about a large one.
 | Tier | The state of a symbol for the scope filter: only "not seen" can be proposed for removal |
 | Not measured | "Built, not verified", for a code gate |
 
-## 10. Without the tools
+## 11. Without the tools
 
 The rules hold with any toolchain, and with none. An agent with no index
 keeps the orientation file by hand and reads by search before it reads by
