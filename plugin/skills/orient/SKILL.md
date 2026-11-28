@@ -64,7 +64,9 @@ Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
 
 ## 4. Runs, does not run, unknown (livespec)
 
-`find_dead_code(summary_only=True)`. Record the three counts:
+`find_dead_code(summary_only=True)` gives `not_seen` and `no_evidence` under
+`runtime`; `get_project_overview` gives the symbols that ran
+(`runtime_evidence.symbols_with_hits`). Record the three counts:
 
 - **Executed**: in use, never a candidate.
 - **Not seen**: a trace reached the file and the symbol did not run, and
