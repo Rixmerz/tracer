@@ -189,7 +189,13 @@ were trace runs and comparisons across six inputs, a negative control and a
 mutation control. The agent opened three source files in part and ended with
 every comparison equal and the suite green. It also found eighteen defects in
 the method and tools, which this revision and the tools' next versions
-address. One trial on one small app is not a benchmark.
+address. A second trial, on the same app with another rule and after that
+revision, found 12 of the 18 earlier defects gone, 2 partly and 4 still
+there (two by design: the state directory inside the project, now
+git-ignored, and callers through a proxy, which only a trace shows), and six
+new, smaller ones, addressed in this revision. Orient took 43 calls and
+migrate 137, 95 of them trace runs and comparisons over ten inputs, and no
+source file was opened whole. One trial on one small app is not a benchmark.
 
 Each closed slice records, beside its cycle time and rework, the number of
 tool calls before its first edit. It is the one number that says whether

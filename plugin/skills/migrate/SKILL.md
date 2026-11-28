@@ -65,14 +65,18 @@ its own after the migration.
    caller (the endpoint, or a small driver kept with the characterisation
    files) that performs the rule and then returns the state it changed. The
    proof is as strong as the state the driver returns; the slice names what
-   it does not observe.
+   it does not observe. Keep driver scripts with the characterisation files.
+   They are indexed like any other code: name their directory in the slice
+   and ignore their symbols in dead-code lists (`find_dead_code(path=<code
+   dir>)` avoids them).
 3. Run every input twice and compare the two runs with `flowtrace diff`. If
    the same code differs from itself, a value is volatile (a clock, an id, a
    random number): add it to the ignore list, with its reason, until two
    runs of the old code are the same. A characterisation that does not match
    itself proves nothing.
 4. Check coverage: livespec `ingest_traces(trace_path=<file or list>,
-   dry_run=False)`, then `find_dead_code(path=<dir>)` on the old code's path. A symbol of the rule that is "not seen" is a path your
+   dry_run=False)`, then `find_dead_code(path=<dir>)` on the old code's
+   path. A symbol of the rule that is "not seen" is a path your
    inputs do not exercise. Add the input, or record in the slice that the
    path is not characterised and why.
 
@@ -100,6 +104,10 @@ one still serves.
      never decide alone that the old behaviour was wrong;
    - **volatile**: add it to the ignore list with its reason.
 4. The slice's gates run as always. The regression gate is this comparison.
+   If delta-cube `cube_review_changes` says "worse" for a file the migration
+   only added an import or a call to, record the finding and its cause in the
+   slice and go on. If it says "worse" for the new code itself, fix it before
+   the switch.
 
 ## 5. Switch and remove
 
@@ -107,9 +115,15 @@ one still serves.
    each real entry point against its characterisation, before anything is
    removed. Reindex; livespec `who_calls` on the old entry symbol returns
    nothing.
-2. Run the flows once more under flowtrace and ingest: the old code is
-   "not seen" in a trace that reached its file, or its file was not reached
-   at all and nothing calls it.
+2. Traces recorded before the switch still show the old code running. Before
+   checking that the old code is "not seen": remove those sources
+   (`ingest_traces(remove=True, trace_path=[...])`, naming the pre-switch
+   traces, including any whole-suite trace from orientation), reindex, then
+   ingest only the traces run after the switch. Then the old code is "not
+   seen" in a trace that reached its file, or its file was not reached at all
+   and nothing calls it. If `find_dead_code` lists the old symbol under
+   `rescued` with `stale_evidence`, that is this case. Update the
+   orientation's "Evidence" line to say its traces were replaced.
 3. Remove the old code in this slice. Its requirement now links only to the
    new code and its tests.
 4. livespec `audit_coverage`: the requirement is implemented and tested, and

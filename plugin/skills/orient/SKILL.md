@@ -61,8 +61,9 @@ of the map says "not measured" and why.
 4. livespec `ingest_traces(trace_path=<file or list>, dry_run=True)`. Read
    how many events resolved: few means a wrong prefix or root; say so in the
    map and do not go on to step 4 with it. Otherwise ingest with
-   `dry_run=False`. Then read coverage: symbols with hits over symbols in
-   non-test code, and record it. Low coverage does not stop the command; it
+   `dry_run=False`. Then read coverage from `get_project_overview`,
+   `runtime_evidence`: `symbols_with_hits_non_test` over `symbols_non_test`.
+   Record it. Low coverage does not stop the command; it
    means section 4's "not seen" list is weak. Compare `find_endpoints` with
    the trace and name the entry points no trace exercised.
 
@@ -72,7 +73,8 @@ Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
 ## 4. Runs, does not run, unknown (livespec)
 
 `find_dead_code(path=<dir>, summary_only=True)` gives `not_seen` and
-`no_evidence` under `runtime`; `get_project_overview` gives the symbols that
+`no_evidence` under `runtime`. A livespec without the `path` parameter
+returns an error naming the valid ones: then use the whole list. `get_project_overview` gives the symbols that
 ran (`runtime_evidence.symbols_with_hits`). `summary_only=True` returns
 counts only: for the names, call once more without it and with `limit=10`.
 Record the three counts:

@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased
+
+- Second trial findings, in `orient`, `migrate` and the evidence adaptation:
+  coverage is `symbols_with_hits_non_test` over `symbols_non_test`;
+  `find_dead_code(path=)` is named, with the fallback for a livespec that
+  lacks it; migrate removes the traces recorded before the switch before it
+  checks that the old code is "not seen" (a `rescued` entry marked
+  `stale_evidence` is that case); a "worse" from `cube_review_changes` on a
+  file that only gained an import or a call is recorded, not fixed; driver
+  scripts are kept with the characterisation files and named in the slice.
+
 ## 0.15.0
 
 - Evidence adaptation (`docs/adaptations/evidence.md`): how an agent comes
