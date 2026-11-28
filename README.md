@@ -66,7 +66,7 @@ non-technical user for a CDN path. TRACER closes that last 10%:
 ## Claude Code plugin
 
 The `plugin/` folder packages TRACER for Claude Code: a `tracer` skill that
-walks the agent through the method step by step, nine commands and a design
+walks the agent through the method step by step, ten commands and a design
 catalog server.
 
 ```
@@ -91,6 +91,7 @@ whose tool is missing reports "not measured".
 | ------- | ----- | ---- |
 | `/tracer:contract` | 0-1 | Expectation contract, audience profiles, base round, capability map, ADRs, slice plan |
 | `/tracer:orient` | 0-1 | On existing code: the map of the repository, what really runs, and unused code by tier, written to `docs/tracer/orientation.md` |
+| `/tracer:migrate` | 3 | Moves a rule from old code to new: records the old behaviour as a trace, holds the new code to it, removes the old code once they are proved equal |
 | `/tracer:empathy` | 1 | Empathy round: expectations, improved and new specs, critical flows |
 | `/tracer:design-system` | 1 | Chooses the documented design system the product is built on, its style and the brand overlay |
 | `/tracer:slice` | 3 | One slice: ready check, test-first build, gates, track |

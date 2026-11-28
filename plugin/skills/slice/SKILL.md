@@ -86,7 +86,7 @@ Run and report each gate with its evidence:
 | ---- | --- |
 | Scenario tests | The slice's tests pass |
 | Critical flows | Run by `/tracer:verify` (not by you): every flow passes end to end through the interface, success and failure paths, CORRECT lines included |
-| Regression | One clean full run after the last change, and all earlier critical flows pass. A red counts as pre-existing only if it is on the base list; never explain it away. If the slice changes existing behaviour: flowtrace `trace_diff` of each characterised flow, and every difference is one the slice's specs ask for |
+| Regression | One clean full run after the last change, and all earlier critical flows pass. A red counts as pre-existing only if it is on the base list; never explain it away. If the slice changes existing behaviour: `flowtrace diff` of each characterised flow against its recording, and every difference is one the slice's specs ask for |
 | Spec integrity | livespec `audit_coverage`: no untraced changed code, no requirement without a scenario |
 | Impact | livespec `git_diff_impact` on the slice's diff; explain anything unexpected |
 | UI and anti-patterns | Run by `/tracer:verify`: floors, accessibility, rendered text free of ids and paths, the anti-pattern catalog |

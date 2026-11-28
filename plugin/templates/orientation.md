@@ -25,6 +25,12 @@ Evidence: index <date> · traces <date, what was run> / none · structure <date>
 | ---- | -------------- | ----- |
 | <path> | <central / changes often / holds the rule> | <grade, worst finding> |
 
+## Data
+- <table>: written by <symbols> · read by <count>
+
+## Copies
+- <representative symbol> · <copies> · <what differs between them>
+
 ## Capabilities
 - <capability>: <main symbols> · specs <where> · characterisation <trace> / none
 

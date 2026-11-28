@@ -62,7 +62,7 @@ tests.
    graph does not show, an order of operations), capture a trace and query
    it. Following a call chain by reading costs more and proves less.
 4. **Query the trace, never paste it.** A trace is read through its tools
-   (`trace_tree`, `trace_find_error`, `log_aggregate`, `trace_diff`), which
+   (`trace_tree`, `trace_find_error`, `log_aggregate`, `flowtrace diff`), which
    return the part that answers. The file itself never enters the context.
 5. **Counts first, lists on demand.** Every query that can return a long
    list is asked for its summary first (`summary_only`, a small `limit`).
@@ -112,7 +112,9 @@ and adds the moments before the gates.
 | Building | livespec `quick_orient`, `get_symbol_source` | The one symbol in hand | The scenario test passes |
 | A test fails and the cause is not on the first read | Run it under flowtrace, then `trace_find_error` | The failing call, its arguments and its callers | The cause is named |
 | The graph shows no caller for something plainly in use | Run the flow under flowtrace, livespec `ingest_traces` | The dynamic caller | `who_calls` shows it |
-| Gate: regression, on a slice that changes existing behaviour | flowtrace `trace_diff` of the critical flow before and after | What behaves differently | Every difference is one the slice's specs ask for |
+| Before changing code that persists data | livespec `find_data_access` on the table or the symbol | Who reads and writes it | Every other writer is named in the slice |
+| A file or a function shows up more than once while orienting | livespec `find_clone_clusters` | Whether it is one of several copies | Read the representative and the differences, not each copy |
+| Gate: regression, on a slice that changes existing behaviour | `flowtrace diff` of each characterised flow, before against after | What behaves differently: calls, arguments, results, errors | Every difference is one the slice's specs ask for |
 | Gate: spec integrity | livespec `audit_coverage` | Untraced code, requirements without scenarios | None |
 | Gate: impact | livespec `git_diff_impact` | What the diff touches | Anything unexpected is explained |
 | Gate: static quality | delta-cube `cube_review_changes` on the slice's base, and livespec's duplication baseline | Whether the touched files are worse | Verdict `ok`; `worse` is rework; `unknown` is "not measured" |
@@ -154,9 +156,19 @@ as they are. The MEV is then written as a delta on top.
 
 **Slice.** From here it is TRACER as written. A slice that changes
 existing behaviour compares its critical flows against their
-characterisation at the regression gate. A slice that migrates a rule
-links the old code, the new code and the test to the same requirement, and
-the old code leaves in the slice that proves the new one equal.
+characterisation at the regression gate.
+
+**Migrating** a rule to new code is a slice with one more obligation
+(`/tracer:migrate`): the old code's recorded behaviour is the
+specification. The rule is traced before it is touched, and two runs of the
+old code must match each other before the recording counts. The new code
+links to the same requirement as the old, is held to the recording at the
+boundary the rule is called from, and the old code leaves in the slice
+that proves the new one equal. A difference is a regression, a volatile
+value with its reason written down, or a bug in the old code that the
+outcome owner decides on; the agent never decides that alone. A migration
+is finished when every migrated rule is implemented by new code with a
+test and no trace reaches the old.
 
 ## 7. Parameters
 

@@ -77,7 +77,16 @@ Never open the trace file. Ask it: `log_open`, then `log_aggregate` or
 Without traces there is one count, and the map says that no removal may be
 proposed from it.
 
-## 5. Capabilities
+## 5. Data and copies (livespec)
+
+1. `find_data_access(summary_only=True)`: the tables the code touches, with
+   how many readers and writers each has. Record the tables with more than
+   one writer; they are where a change surprises.
+2. `find_clone_clusters(summary_only=True)`: how much of the code is copies.
+   Record the largest clusters by their representative, so later sessions
+   read one and not all.
+
+## 6. Capabilities
 
 For each capability the user works on (all of them only if they ask):
 `search` for its words, `quick_orient` on the best match, and record its
@@ -85,7 +94,7 @@ main symbols. If the repository has no specs,
 `propose_specs_from_codebase` and hand the proposal to the outcome owner;
 do not accept it yourself.
 
-## 6. Write the map
+## 7. Write the map
 
 Copy `${CLAUDE_PLUGIN_ROOT}/templates/orientation.md` to
 `docs/tracer/orientation.md` and fill it. Under 100 lines. Then report:

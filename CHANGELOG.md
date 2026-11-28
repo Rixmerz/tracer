@@ -18,6 +18,13 @@
   behaviour, and the static-quality gate asks delta-cube whether the touched
   files are worse. A gate whose tool is missing reports "not measured".
 - Each closed slice records the tool calls made before its first edit.
+- New command `/tracer:migrate`: a rule moves from old code to new in a
+  slice of its own. Its behaviour is recorded as a trace before it is
+  touched, the new code is compared against the recording, and the old code
+  is removed in the same slice. A difference is a regression, a volatile
+  value, or a bug in the old code that the outcome owner decides on.
+- `/tracer:orient` also records the tables the code touches and its largest
+  groups of copied code.
 
 ## 0.14.0
 

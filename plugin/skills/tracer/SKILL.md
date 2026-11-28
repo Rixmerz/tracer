@@ -230,6 +230,10 @@ the critical flows under flowtrace, ingest the traces, keep one trace per
 flow), **specify** (propose specs from the code, curate them with the
 outcome owner, write the MEV as a delta), then **slice** as below.
 
+Moving a rule from old code to new code is `/tracer:migrate`: trace the old
+code first, hold the new code to that recording, and remove the old code in
+the slice that proves them equal.
+
 ### Phase 2 · Skeleton
 
 One flow end to end on the final architecture: real database, real
