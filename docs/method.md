@@ -639,6 +639,11 @@ Each slice takes a few requirements from the plan, turns their scenarios into
 tests, has the agent implement them, passes the gates, links the code to the
 specs and records its track.
 
+Before the human review, a synthetic panel (`/tracer:panel`) runs personas
+built from the audience profiles through the real interface, read-only, and
+reports the obvious problems. It is a pre-filter: its findings are
+hypotheses, and it never replaces the audience tests with real people.
+
 **Exit per slice:** deployed and traced.
 **Exit for the phase:** MEV coverage reaches 100%.
 
@@ -1194,6 +1199,8 @@ Ready-to-copy templates live in [`../plugin/templates`](../plugin/templates):
 - [Decision log](../plugin/templates/decision-log.md)
 - [Verification request](../plugin/templates/verification-request.md)
 - [Visual rubric](../plugin/templates/visual-rubric.md)
+- [Panel persona card](../plugin/templates/panel-persona.md)
+- [Panel report](../plugin/templates/panel-report.md)
 - [Retrospective](../plugin/templates/retrospective.md)
 - [Design system](../plugin/templates/design-system.md)
 - [Team templates](../plugin/templates/team/)

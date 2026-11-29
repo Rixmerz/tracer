@@ -3,12 +3,13 @@ name: tracer
 description: >-
   The single entry point to the TRACER development method and its tools
   (livespec, flowtrace, delta-cube). Routes to the one step the task needs:
-  contract, empathy, design system, slice, verify, scope, team, retro, and on
-  existing code orient (map a repository without reading it) and migrate
-  (move or rewrite code and prove it behaves the same). Use when the
-  repository has a docs/tracer/ folder or an MEV spec, when the user mentions
-  TRACER, MEV, slices, expectation contract, audience profile, empathy round,
-  critical flows or scope filter, when work starts on existing, legacy or
+  contract, empathy, design system, slice, panel (a synthetic user panel
+  before real users), verify, scope, team, retro, and on existing code orient
+  (map a repository without reading it) and migrate (move or rewrite code and
+  prove it behaves the same). Use when the repository has a docs/tracer/
+  folder or an MEV spec, when the user mentions TRACER, MEV, slices, expectation
+  contract, audience profile, empathy round, critical flows, scope filter,
+  synthetic panel, personas or think aloud, when work starts on existing, legacy or
   unfamiliar code, or when the user asks to migrate, port, rewrite, replace,
   modernise or remove code, or to plan, build, verify or review work "the
   TRACER way".
@@ -41,6 +42,7 @@ directly as `/tracer:<step>`.
 | Specs exist but no empathy review or critical flows for a capability | `empathy` |
 | The product has an interface and no `docs/tracer/design-system.md` | `design-system` |
 | Build the next planned slice | `slice` |
+| A mock or a built slice, before its human review: a pre-filter on the real interface | `panel` |
 | A slice is built and nobody but its builder checked it | `verify` |
 | A new idea, a correction, a removal candidate, an architecture change | `scope` |
 | Move, port, rewrite or replace code without changing what it does | `migrate` |
@@ -77,6 +79,7 @@ Keep TRACER state in the repository, so it survives sessions:
 | `docs/tracer/retros/` | Retrospectives (`/tracer:retro`) |
 | `docs/tracer/orientation.md` | On existing code: the map of the repository an agent reads instead of the source (`/tracer:orient`) |
 | `docs/tracer/characterisation/` | On existing code: one trace per critical flow, recorded before a slice may change it |
+| `docs/tracer/panels/<date>-<capability>.md` | Synthetic panel reports (`/tracer:panel`): persona cards, screens reached, findings counted by persona. A pre-filter, never a replacement for real users |
 
 Specs and ADRs live wherever the project's spec tool keeps them (OpenSpec
 `openspec/` by default). If `docs/tracer/` is missing, the project has not

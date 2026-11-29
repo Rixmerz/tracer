@@ -59,7 +59,8 @@ non-technical user for a CDN path. TRACER closes that last 10%:
 - [Templates](plugin/templates/): expectation contract, audience profile,
   audience test, requirement, empathy review, critical flow, component floors, anti-pattern
   catalog, slice, scope change, design system, client content inventory,
-  decision log, verification request, visual rubric, retrospective, orientation, and the
+  decision log, verification request, visual rubric, panel persona, panel report,
+  retrospective, orientation, and the
   [team templates](plugin/templates/team/) (card, responsibility rubric,
   repository profile, person, assignment, balance report).
 
@@ -95,6 +96,7 @@ answer reports "not measured".
 | `/tracer:empathy` | 1 | Empathy round: expectations, improved and new specs, critical flows |
 | `/tracer:design-system` | 1 | Chooses the documented design system the product is built on, its style and the brand overlay |
 | `/tracer:slice` | 3 | One slice: ready check, test-first build, gates, track |
+| `/tracer:panel` | 1, 3 | Synthetic panel: personas from the audience profiles navigate the real interface read-only, think aloud and measure; a pre-filter before real users, never a replacement for them |
 | `/tracer:verify` | 3 | Independent verification: critical flows, CORRECT criteria, floors, anti-patterns |
 | `/tracer:scope` | 4 | Runs an idea or correction through the scope filter |
 | `/tracer:team` | 3 | Teams adaptation: assign cards by expected time within capacity and responsibility, run checks and relays, set the speed or balance mode |

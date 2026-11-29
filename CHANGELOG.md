@@ -2,6 +2,31 @@
 
 ## Unreleased
 
+## 0.20.0
+
+- New command and skill, `/tracer:panel` (phase 3, after a slice's mock or
+  build, before the human review; the verifier may run it first). A synthetic
+  user panel: personas built from `docs/tracer/audiences.md`, four to eight
+  per audience, each with a card (role, age range and its design meaning,
+  digital familiarity, known products, device and context, patience, goal in
+  their own words, common conditions of the niche). One subagent per persona,
+  in parallel; each opens its own Chrome tab on the founder's session, never
+  types a password or code, is read-only on real data, copies no personal
+  data and resizes to its device width (or says it could not).
+- Per screen the persona thinks aloud and answers a fixed question set;
+  measured items (contrast, target size of at least 24 × 24 CSS px, spacing,
+  horizontal scroll, text size) are measured and the number written.
+- The report, `docs/tracer/panels/<date>-<capability>.md`, counts each finding
+  by the personas that hit it, with evidence and a severity; it never takes a
+  vote. A finding stays a hypothesis until a real user or a measurement
+  confirms it, and a basic-expectation finding goes through the learning loop.
+- New templates: `panel-persona.md` and `panel-report.md`. The command is in
+  the tracer router table, the README command table and the handbook.
+- `/tracer:verify` may run the panel before its own flows; the report is never
+  its result.
+- The `tracer-design-catalog` server reports 0.20.0 too, as it did at 0.13.0,
+  so every version string of the repository moves together.
+
 ## 0.19.0
 
 - New gate, the eleventh: **removal**. When a slice removes, renames or
