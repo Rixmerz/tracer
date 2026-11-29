@@ -135,7 +135,24 @@ main symbols. If the repository has no specs,
 `propose_specs_from_codebase` and hand the proposal to the outcome owner;
 do not accept it yourself.
 
-## 7. Write the map
+## 7. Documentation
+
+The documentation gate needs to know which files describe the system and
+which numbers they cite. Find them with a text search (`(search)`), not from
+memory:
+
+1. List the files that describe the system: `README*`, `CHANGELOG*`,
+   `CLAUDE.md`, `AGENTS.md`, and the architecture and handbook files under
+   `docs/`.
+2. For each one, search for the numbers it states (counts of tools, routes,
+   commands, versions, coverage).
+3. For each number, name the exact command that re-measures it. A number with
+   no command is written as "not re-measured", with the reason; never copied
+   into the map as current.
+4. Record the names the docs use for the things the gate checks (commands,
+   routes, env vars, tools, runtimes), so a removed name can be grepped later.
+
+## 8. Write the map
 
 Copy `${CLAUDE_PLUGIN_ROOT}/templates/orientation.md` to
 `docs/tracer/orientation.md` and fill it. Under 100 lines. Then report:

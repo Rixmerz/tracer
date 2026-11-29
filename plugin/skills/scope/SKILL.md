@@ -25,6 +25,10 @@ Follow the `tracer` skill's rules. No code changes in this command.
 | Does not move the metric | Goes to `docs/tracer/backlog.md` |
 | Changes an architecture decision | New ADR first, then livespec impact analysis on built slices before accepting |
 
+A reversal, or a pull-forward, of a decision already in `docs/tracer/decisions.md`
+is not a new entry here: amend that entry's `Amendments` line (date, who, what
+changed, why), and say which entry it amends.
+
 The outcome owner decides, not the agent: present the proposal using the scope
 change template
 `${CLAUDE_PLUGIN_ROOT}/templates/scope-change.md` and

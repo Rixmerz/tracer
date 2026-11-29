@@ -25,6 +25,12 @@ Evidence: index <date> · traces <date, what was run> / none · structure <date>
 | ---- | -------------- | ----- |
 | <path> | <central / changes often / holds the rule> | <grade, worst finding> |
 
+## Documentation
+- <doc path> · cites <number, e.g. "27 tools"> · re-measured by <exact command> · names <commands, routes, env vars, tools, runtimes>
+- <doc path> · no numbers · names <what it describes>
+- Removed or renamed names to grep across the docs: <list, or none yet>
+- Numbers not re-measured here: <list with the reason, or none>
+
 ## Data
 - <table>: written by <symbols> · read by <count>
 

@@ -648,8 +648,19 @@ Runs in parallel with phase 3. See section 15.
 
 ### Phase 5 · MEV release
 
-Release, run the validation window, measure the metric and take the exit
-decision.
+1. **Documentation gate:** the docs that describe the system match the
+   release, the changelog has its entry, and every number the docs cite was
+   re-measured by a command (section 14).
+2. **Migrations:** each one lists its data effects (rows deleted, tokens
+   revoked, users who must reconnect), its rollback and who runs it.
+3. **Release,** then run the validation window, measure the metric and take
+   the exit decision.
+4. **Live check:** the deployed entrypoint, the address the person uses,
+   passes. A passing local run is not enough.
+5. **The person's part:** each step only a person can do (for example,
+   connecting a client from a third-party interface) is named and confirmed
+   by that person in the decision log. Until then the release is "released,
+   not done".
 
 ## 13. Slices
 
@@ -720,11 +731,12 @@ as it lands, so errors never pile up until the end.
 | **Scenario tests** | Every scenario in the slice passes | Unit, integration and end-to-end tests generated from WHEN/THEN |
 | **Critical flows** | Each flow the slice touches passes end to end through the interface, on its success and failure paths, with its *correct* criteria | Browser-driven end-to-end tests against a production-like system |
 | **Regression**     | Earlier slices and their critical flows still pass | Full test suite in CI |
-| **Spec integrity** | No requirement without a scenario; no new code without a linked spec | Spec validator, traceability audit |
+| **Spec integrity** | No requirement without a scenario; no new code without a linked spec; every spec id in an annotation resolves to a spec | Spec validator, traceability audit, a grep of `@spec:` ids against the spec list |
 | **Impact**         | What else the change touches | Call-graph and diff impact analysis |
 | **UI and anti-patterns** | Layout, responsiveness, accessibility, component floors and the anti-pattern catalog | Layout and accessibility inspection, rendered-text scans for internal identifiers, a walkthrough as the audience |
 | **Static quality** | Duplication, complexity, known vulnerabilities and leaked secrets stay within limits | Duplicate detection, cyclomatic complexity, dependency and secret scanners |
 | **Quality floor**  | The MEV's thresholds still hold: accuracy, performance, cost per use | Benchmarks on real samples |
+| **Documentation**  | Before a slice closes and before any release, the docs that describe the system match the change: names added, removed or renamed in README, changelog, agent instructions and architecture docs; every cited number re-measured; removed names grepped with no hit | Grep of the removed names, a command per cited number, a changelog entry |
 | **Human review**   | A person approves the change | Pull request review |
 
 A team chooses its own tools for each gate; the gates themselves are fixed. A
@@ -786,6 +798,7 @@ tests, checked with the gates:
 | Checks that change the person's state | A verification step runs `git diff` and rewrites the person's index |
 | A gate run differently | The local run skips the coverage flag the pipeline uses, so the real failure is missed; the type check never reads the test folder |
 | Trace links that do not resolve | Requirement ids longer than the traceability tool accepts, so most annotations link to nothing |
+| A slug that drifts from its heading | An `@spec:` id that differs from its requirement's slug by one word, so the matcher drops it silently |
 
 The rule behind them: a green run is evidence only when it ran in full, as
 the audience, under the conditions the audience lives in; a failure is only
@@ -809,6 +822,7 @@ over:
 | One-environment architecture | CORS set for localhost, ignoring the per-environment pattern the other apps use |
 | Inputs the contract does not list | An orchestrator invents a task kind because the guide never lists the valid ones |
 | Silent end | A long run ends with no result, and the person has to ask what happened |
+| A number carried over by hand | The root docs still say "256 MCP tools" and "Deno backend" after the backend moved to Node and the surface became 27 tools; nothing re-measured them |
 
 The rule behind them: a report is evidence only when every claim was checked
 first-hand, everything asked is accounted for, and the audience can already
@@ -877,6 +891,10 @@ started from. If someone else changed it, the builder reads it and merges
 before publishing, and says what was merged. A publish that overwrites a
 version nobody read loses work silently.
 
+A reversed or pulled-forward decision is amended in its own entry (the
+`Amendments` line: date, who, what changed, why). The change itself gets a
+new entry that says which one it amends.
+
 A retrospective (`/tracer:retro`) is then assembled from the log and the
 history instead of reconstructed from memory.
 
@@ -887,7 +905,8 @@ history instead of reconstructed from memory.
 - **Phase 3:** link every slice's code and tests to its scenarios, run impact
   analysis before review, record the slice's track.
 - **Phase 4:** every new idea is a spec change before it is anything else.
-- **Phase 5:** MEV coverage comes straight from the verified scenarios.
+- **Phase 5:** MEV coverage comes straight from the verified scenarios; the
+  documentation gate and the migration lines are checked before release.
 
 ### Representing the MEV itself
 
@@ -1091,7 +1110,7 @@ method.
 | Phase 1 share | 10 to 20% of MEV time | High-risk domains need more; well-known domains need less |
 | Validation window | 2 to 4 weeks | The metric needs a longer cycle to show |
 | Rework threshold | 15% | Stricter in regulated domains |
-| Gates | All nine | Never fewer; the tooling per gate is free |
+| Gates | All ten | Never fewer; the tooling per gate is free |
 
 ### Common questions adaptations answer
 
@@ -1118,7 +1137,7 @@ The profile keeps it, lighter:
 | Client content | Inventoried and literal by default: in a professional's site, every claim is theirs to answer for |
 | Slices | One section, or one audience's path, each one verified or declared not verified |
 | Identity | A style from the catalog worn on a documented base, with its palette and type traced to the client's trade |
-| Gates | All nine; static quality and impact are small, never skipped |
+| Gates | All ten; static quality and impact are small, never skipped |
 
 ### Environments without the plugin
 
