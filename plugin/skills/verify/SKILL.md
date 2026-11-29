@@ -14,6 +14,10 @@ profile, the critical flows, `docs/tracer/floors.md`,
 `docs/tracer/identity.md`. Do not read or
 trust the builder's report. Do not fix anything: report what you find.
 
+If the slice has no panel report in `docs/tracer/panels/` yet, you may run
+`/tracer:panel` first: its findings are hypotheses that point where to look,
+never a result. The flows in steps 2 and 3 are still yours to drive.
+
 ## 1. Become the audience
 
 Read the audience profile of the capability. For the rest of this command,
