@@ -16,6 +16,7 @@ Based on: <commit or artifact version read before building>
 Result: <commit or artifact version published>
 Verification: verified (<by whom, how>) / built, not verified (<verification request handed over>)
 Visual baseline: <screenshots at each width of the profile, stored at>
+Evidence: <impact checked before the first edit · characterisation compared · static quality ok / worse / not measured>
 Removal: <concept removed, renamed or retired · every spelling searched · per place: command and its output (empty, or the allowed hits with path and why): repositories, database, deployed build (its commit), production>
 Tool calls before the first edit:
 Decisions: <entries in docs/tracer/decisions.md>

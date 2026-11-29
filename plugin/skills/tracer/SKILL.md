@@ -123,16 +123,16 @@ started TRACER: suggest `/tracer:contract` instead of improvising.
 13. **Never publish over what you did not read.** Before a publish, push or
     save, check the live version is the one you started from; if not, read
     it and merge.
-14. **Removal leaves zero references.** When a slice removes, renames or
-    retires something, the slice is not done until the removal gate's search
-    finds no hit in the code, the database, the deployed build or production.
-    A clean branch proves nothing about what people see: check the build
-    that is served.
 14. **Every iteration leaves its reason.** Each slice, publish or version
     gets an entry in `decisions.md`. A reversed or pulled-forward decision is
     amended in its own entry (the `Amendments` line: date, who, what changed,
     why), never recorded only elsewhere. The slice that builds the change
     gets its own entry, which says "Amends D<n>".
+15. **Removal leaves zero references.** When a slice removes, renames or
+    retires something, the slice is not done until the removal gate's search
+    finds no hit in the code, the database, the deployed build or production.
+    A clean branch proves nothing about what people see: check the build
+    that is served.
 
 ## Evidence and the context budget
 

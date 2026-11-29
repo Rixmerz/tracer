@@ -13,7 +13,7 @@
   record the removal may still match, each listed by path with why. The
   evidence is the command and its empty output per place, written in the
   slice. A place that cannot be reached is "not measured", never passed.
-- Rule 14 of the tracer skill, "Removal leaves zero references": a clean
+- Rule 15 of the tracer skill, "Removal leaves zero references": a clean
   branch proves nothing about what people see. The motivating trap: the code
   was clean, but the deployed frontend was built from an older commit, so the
   removed integration was still visible.
