@@ -8,7 +8,6 @@ description: >-
   replace, modernise or strangle legacy code, to move a module to a new
   framework or language, or to delete code that was replaced.
 argument-hint: "[the rule, endpoint or capability to migrate]"
-disable-model-invocation: true
 ---
 
 # /tracer:migrate

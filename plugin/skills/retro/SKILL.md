@@ -2,7 +2,6 @@
 name: retro
 description: Write a TRACER retrospective from the project's own records - decision log, slice plan, git or artifact history, verification results - marking every statement as fact, inference or hypothesis, and turn its lessons into floors and catalog entries
 argument-hint: "[period, MEV or slice range; defaults to everything since the last retrospective]"
-disable-model-invocation: true
 ---
 
 Write a retrospective of "$ARGUMENTS". Follow the `tracer` skill's rules. No

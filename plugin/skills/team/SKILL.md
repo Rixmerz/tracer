@@ -2,7 +2,6 @@
 name: team
 description: Plan or review a team's sprint under the TRACER teams adaptation - cards with complexity and responsibility, repository profiles, expertise, cells of three with relay, progress checks, free margin and the speed or balance mode
 argument-hint: "[plan, check, reassign or balance; defaults to plan]"
-disable-model-invocation: true
 ---
 
 Work under the teams adaptation of TRACER for "$ARGUMENTS". The rules are in

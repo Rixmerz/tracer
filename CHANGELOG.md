@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## 0.20.1
+
+- Fix: every step skill (orient, design-system, migrate, contract, scope,
+  retro, slice, verify, team, empathy, panel) declared
+  `disable-model-invocation: true`, so the `tracer` skill, which routes to
+  them, could not start any of them. The flag is removed; steps that need the
+  outcome owner's sign-off still stop and ask inside the skill.
+
 ## 0.20.0
 
 - New command and skill, `/tracer:panel` (phase 3, after a slice's mock or
