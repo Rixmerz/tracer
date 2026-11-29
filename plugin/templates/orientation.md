@@ -31,6 +31,9 @@ Evidence: index <date> · traces <date, what was run> / none · structure <date>
 - Removed or renamed names to grep across the docs: <list, or none yet>
 - Numbers not re-measured here: <list with the reason, or none>
 
+## Removal places
+- <repository, database, deployed build or production address> · read by <exact command> · built from <commit, or "not measured" with the reason>
+
 ## Data
 - <table>: written by <symbols> · read by <count>
 

@@ -650,7 +650,9 @@ Runs in parallel with phase 3. See section 15.
 
 1. **Documentation gate:** the docs that describe the system match the
    release, the changelog has its entry, and every number the docs cite was
-   re-measured by a command (section 14).
+   re-measured by a command (section 14). **Removal gate:** every removal in
+   the release has zero hits outside its allowed records, and the deployed
+   build comes from the release commit (section 14).
 2. **Migrations:** each one lists its data effects (rows deleted, tokens
    revoked, users who must reconnect), its rollback and who runs it.
 3. **Release,** then run the validation window, measure the metric and take
@@ -737,11 +739,20 @@ as it lands, so errors never pile up until the end.
 | **Static quality** | Duplication, complexity, known vulnerabilities and leaked secrets stay within limits | Duplicate detection, cyclomatic complexity, dependency and secret scanners |
 | **Quality floor**  | The MEV's thresholds still hold: accuracy, performance, cost per use | Benchmarks on real samples |
 | **Documentation**  | Before a slice closes and before any release, the docs that describe the system match the change: names added, removed or renamed in README, changelog, agent instructions and architecture docs; every cited number re-measured; removed names grepped with no hit | Grep of the removed names, a command per cited number, a changelog entry |
+| **Removal**        | When a slice removes, renames or retires a concept (an integration, a field, a feature, a brand), every spelling of it returns zero hits in every repository the product spans (backend, frontend, workers), the database (schema, enum labels, stored data such as JSON keys, custom field definitions, source/origin columns), the deployed built output and what production serves. Tests, migration archives and changelogs that record the removal are the only allowed hits | A search per spelling and per place, with its empty output in the slice; the build's commit read from the deployed artifact |
 | **Human review**   | A person approves the change | Pull request review |
 
 A team chooses its own tools for each gate; the gates themselves are fixed. A
 slice that fails a gate goes back to implementation, and the failure counts as
 rework.
+
+**Removal leaves zero references.** A removal is not done while any spelling
+of it survives in a place a person or a system can reach. The trap this rule
+exists for: the code was clean, the branch was clean, and the person still saw
+the removed integration, because the deployed frontend was built from an older
+commit. So the removal gate checks what is served (the build's commit, the
+live address), not only what is in the repository. A place the gate cannot
+reach is reported **not measured**, with the reason, and never passed.
 
 **The verifier is not the builder.** The agent that built a slice already
 believes it is right. The critical-flow and anti-pattern gates are run by a
@@ -906,7 +917,8 @@ history instead of reconstructed from memory.
   analysis before review, record the slice's track.
 - **Phase 4:** every new idea is a spec change before it is anything else.
 - **Phase 5:** MEV coverage comes straight from the verified scenarios; the
-  documentation gate and the migration lines are checked before release.
+  documentation and removal gates and the migration lines are checked before
+  release.
 
 ### Representing the MEV itself
 
@@ -1110,7 +1122,7 @@ method.
 | Phase 1 share | 10 to 20% of MEV time | High-risk domains need more; well-known domains need less |
 | Validation window | 2 to 4 weeks | The metric needs a longer cycle to show |
 | Rework threshold | 15% | Stricter in regulated domains |
-| Gates | All ten | Never fewer; the tooling per gate is free |
+| Gates | All eleven | Never fewer; the tooling per gate is free |
 
 ### Common questions adaptations answer
 
@@ -1137,7 +1149,7 @@ The profile keeps it, lighter:
 | Client content | Inventoried and literal by default: in a professional's site, every claim is theirs to answer for |
 | Slices | One section, or one audience's path, each one verified or declared not verified |
 | Identity | A style from the catalog worn on a documented base, with its palette and type traced to the client's trade |
-| Gates | All ten; static quality and impact are small, never skipped |
+| Gates | All eleven; static quality and impact are small, never skipped; the removal gate is a search, never skipped when something is removed |
 
 ### Environments without the plugin
 

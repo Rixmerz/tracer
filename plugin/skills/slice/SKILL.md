@@ -93,7 +93,15 @@ Run and report each gate with its evidence:
 | Static quality | delta-cube `cube_review_changes` on the slice's base (`worse` is rework, `unknown` is "not measured"), livespec's duplication baseline, and vulnerabilities and secrets within the project's limits |
 | Quality floor | The contract's thresholds still hold |
 | Documentation | Before closing and before any release, the docs that describe the system match the diff. README, CHANGELOG, CLAUDE.md/AGENTS.md and architecture docs name what the diff added, removed or renamed (commands, routes, env vars, tools, runtimes). Every number a doc cites is re-measured by a command (tool counts, route counts, versions, coverage); a carried-over number is a failed gate. Every removed name is grepped across the docs; a hit fails the gate. The CHANGELOG has an entry. The docs and the numbers they cite are listed in `docs/tracer/orientation.md` § Documentation |
+| Removal | Only when the slice removes, renames or retires a concept (an integration, a field, a feature, a brand). Search every spelling of it (snake, camel, kebab and upper case; the display label; env var names; brand variants, e.g. `manychat`, `many_chat`, `many-chat`). Each search returns zero hits in every place the product spans: every repository (backend, frontend, workers); the database (schema, enum labels, stored data such as JSON keys, custom field definitions, source/origin columns); the built output that is deployed; and production, meaning the build actually served, not the branch. Tests, migration archives and changelogs that record the removal are the only allowed hits, each listed by path with why. A place that cannot be reached is **not measured**, never passed |
 | Human review | Hand the diff and the gate results to the user; wait for approval |
+
+The removal gate's evidence is written in the slice (field `Removal` in
+`templates/slice.md`): for each place, the exact command and its empty
+output. The documentation gate above covers the docs; the removal gate covers
+everything else, so a clean repository is not enough on its own. The trap it
+exists for: the code was clean, yet the person still saw the removed
+integration, because the deployed frontend was built from an older commit.
 
 A gate whose tool is missing or could not run is reported **not measured**,
 with the reason; never as passed.

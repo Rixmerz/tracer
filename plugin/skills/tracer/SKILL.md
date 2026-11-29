@@ -128,6 +128,11 @@ started TRACER: suggest `/tracer:contract` instead of improvising.
     amended in its own entry (the `Amendments` line: date, who, what changed,
     why), never recorded only elsewhere. The slice that builds the change
     gets its own entry, which says "Amends D<n>".
+15. **Removal leaves zero references.** When a slice removes, renames or
+    retires something, the slice is not done until the removal gate's search
+    finds no hit in the code, the database, the deployed build or production.
+    A clean branch proves nothing about what people see: check the build
+    that is served.
 
 ## Evidence and the context budget
 
@@ -298,7 +303,7 @@ architecture; it fits in 1 to 3 days.
 6. Before publishing, compare the live version with the one you read
    (rule 13), then write the decision-log entry.
 
-**Gates** (all ten, each with evidence):
+**Gates** (all eleven, each with evidence):
 
 | Gate | How |
 | ---- | --- |
@@ -311,6 +316,7 @@ architecture; it fits in 1 to 3 days.
 | Static quality | delta-cube `cube_review_changes`, livespec's duplication baseline, vulnerabilities and secrets within limits |
 | Quality floor | The contract's thresholds still hold |
 | Documentation | Before closing and before any release: README, CHANGELOG, CLAUDE.md/AGENTS.md and architecture docs name what the diff added, removed or renamed (commands, routes, env vars, tools, runtimes). Every cited number is re-measured by a command; a carried-over number fails. Every removed name is grepped across the docs; a hit fails. The CHANGELOG has an entry. The documentation files and their numbers are listed in `docs/tracer/orientation.md` § Documentation |
+| Removal | Only when the slice removes, renames or retires a concept (an integration, a field, a feature, a brand): every spelling of it returns zero hits in every repository the product spans (backend, frontend, workers), the database (schema, enum labels, stored data such as JSON keys, custom field definitions, source/origin columns), the deployed built output and what production serves. Tests, migration archives and changelogs that record the removal are the only allowed hits, each listed by path with why. The evidence is the command and its empty output per place, written in the slice. Unreachable place: "not measured" |
 | Human review | A person approves, with the gate results in front of them |
 
 The critical-flow and anti-pattern gates are run by a **verifier who is not
@@ -332,7 +338,9 @@ metric, sized and decided by the outcome owner.
 ### Phase 5 · Release
 
 1. **Documentation gate** (table in phase 3): the docs match the release, the
-   CHANGELOG has its entry, every number cited was re-measured.
+   CHANGELOG has its entry, every number cited was re-measured. **Removal
+   gate** for every removal in the release: the search finds zero hits, and
+   the deployed build was built from the release commit, not an older one.
 2. **Migrations.** For each migration, write: its data effects (rows deleted,
    tokens revoked, users who must reconnect), its rollback, and who runs it.
    A migration without these lines is not released.
