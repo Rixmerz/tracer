@@ -87,11 +87,12 @@ Run and report each gate with its evidence:
 | Scenario tests | The slice's tests pass |
 | Critical flows | Run by `/tracer:verify` (not by you): every flow passes end to end through the interface, success and failure paths, CORRECT lines included |
 | Regression | One clean full run after the last change, and all earlier critical flows pass. A red counts as pre-existing only if it is on the base list; never explain it away. If the slice changes existing behaviour: `flowtrace diff` of each characterised flow against its recording, and every difference is one the slice's specs ask for |
-| Spec integrity | livespec `audit_coverage`: no untraced changed code, no requirement without a scenario |
+| Spec integrity | livespec `audit_coverage`: no untraced changed code, no requirement without a scenario. Every `@spec:<id>` in the diff resolves to a spec: grep the ids (`grep -rhoE "@spec:[A-Za-z0-9._:/-]+" <source and test dirs> \| sort -u`) and compare with the spec ids from `list_specs`; an unmatched id fails, because the matcher drops it silently. For `xrepo-*` specs the slug is identical in every repository |
 | Impact | livespec `git_diff_impact` on the slice's diff; explain anything unexpected |
 | UI and anti-patterns | Run by `/tracer:verify`: floors, accessibility, rendered text free of ids and paths, the anti-pattern catalog |
 | Static quality | delta-cube `cube_review_changes` on the slice's base (`worse` is rework, `unknown` is "not measured"), livespec's duplication baseline, and vulnerabilities and secrets within the project's limits |
 | Quality floor | The contract's thresholds still hold |
+| Documentation | Before closing and before any release, the docs that describe the system match the diff. README, CHANGELOG, CLAUDE.md/AGENTS.md and architecture docs name what the diff added, removed or renamed (commands, routes, env vars, tools, runtimes). Every number a doc cites is re-measured by a command (tool counts, route counts, versions, coverage); a carried-over number is a failed gate. Every removed name is grepped across the docs; a hit fails the gate. The CHANGELOG has an entry. The docs and the numbers they cite are listed in `docs/tracer/orientation.md` § Documentation |
 | Human review | Hand the diff and the gate results to the user; wait for approval |
 
 A gate whose tool is missing or could not run is reported **not measured**,

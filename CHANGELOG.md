@@ -2,6 +2,27 @@
 
 ## Unreleased
 
+## 0.18.0
+
+- New gate, the tenth: **documentation**. Before a slice closes and before any
+  release, the docs that describe the system name what the diff added,
+  removed or renamed (commands, routes, env vars, tools, runtimes), every
+  number they cite is re-measured by a command, every removed name is
+  grepped across them, and the changelog has an entry. A stale number or a
+  removed name still in the docs fails the gate. It is also a step of Phase 5.
+- Spec integrity resolves every `@spec:<id>` annotation: an id that matches no
+  spec is dropped silently by the matcher, so it now fails the gate. A
+  cross-repository `xrepo-*` spec must have the same slug in every repository.
+- Phase 5 Release: each migration lists its data effects (rows deleted,
+  tokens revoked, users who must reconnect), its rollback and who runs it. A
+  release is done only after a live check at the deployed entrypoint passes,
+  and after the step only a person can do is named and confirmed by them.
+- Decisions: when the outcome owner reverses or pulls forward a recorded
+  decision, its `decisions.md` entry is amended (new `Amendments` line in the
+  template) instead of the change being recorded elsewhere.
+- `orientation.md` has a `## Documentation` section: the repository's docs,
+  the numbers each one cites and the command that re-measures each number.
+
 ## 0.17.0
 
 - The plugin now depends on `flowtrace` and `delta-cube` as well as

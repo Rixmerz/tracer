@@ -53,6 +53,7 @@ Failure paths
 | UI and anti-patterns | `check_design_system`: 0 off-token values; rendered text has no ids |
 | Static quality | Within limits |
 | Quality floor | p95 search 180 ms under the 300 ms floor |
+| Documentation | `grep` of the removed names across `README.md` and `docs/`: no hit; the changelog has its entry |
 | Human review | Approved by the outcome owner |
 
 ## An escaped expectation

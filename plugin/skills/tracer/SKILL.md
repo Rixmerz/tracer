@@ -62,7 +62,7 @@ Keep TRACER state in the repository, so it survives sessions:
 | `docs/tracer/contract.md` | Expectation contract: metric, target, quality floor, audiences, validation window, validator, Must/Should |
 | `docs/tracer/audiences.md` | One audience profile per audience |
 | `docs/tracer/content.md` | The client's content inventory: every text they gave, literal or free, and the open questions |
-| `docs/tracer/decisions.md` | Decision log: one entry per slice, publish or version, with trigger, change, alternative dropped, reason and the version it was based on |
+| `docs/tracer/decisions.md` | Decision log: one entry per slice, publish or version, with trigger, change, alternative dropped, reason, the version it was based on, and `Amendments` when the outcome owner reverses or pulls it forward |
 | `docs/tracer/capabilities.md` | The capability map: what the user can do, each entry linked to its requirements |
 | `docs/tracer/empathy/<capability>.md` | The empathy review of each capability |
 | `docs/tracer/flows/<capability>.md` | Critical flows with success and failure paths and WORKS / CORRECT criteria |
@@ -124,7 +124,10 @@ started TRACER: suggest `/tracer:contract` instead of improvising.
     save, check the live version is the one you started from; if not, read
     it and merge.
 14. **Every iteration leaves its reason.** Each slice, publish or version
-    gets an entry in `decisions.md`.
+    gets an entry in `decisions.md`. A reversed or pulled-forward decision is
+    amended in its own entry (the `Amendments` line: date, who, what changed,
+    why), never recorded only elsewhere. The slice that builds the change
+    gets its own entry, which says "Amends D<n>".
 
 ## Evidence and the context budget
 
@@ -295,18 +298,19 @@ architecture; it fits in 1 to 3 days.
 6. Before publishing, compare the live version with the one you read
    (rule 13), then write the decision-log entry.
 
-**Gates** (all nine, each with evidence):
+**Gates** (all ten, each with evidence):
 
 | Gate | How |
 | ---- | --- |
 | Scenario tests | The slice's tests pass |
 | Critical flows | Every flow it touches passes end to end through the interface, success and failure paths, CORRECT lines included |
 | Regression | Full suite and all earlier critical flows pass |
-| Spec integrity | livespec `audit_coverage`: no untraced code, no requirement without a scenario |
+| Spec integrity | livespec `audit_coverage`: no untraced code, no requirement without a scenario. Every `@spec:<id>` resolves to a spec: grep the ids and compare with the spec ids from `list_specs`; an unmatched id fails, because the matcher drops it silently. For `xrepo-*` specs the slug is identical in every repository |
 | Impact | livespec `analyze_impact` before the first edit, `git_diff_impact` on the diff; explain anything unexpected |
 | UI and anti-patterns | Layout and accessibility inspection, component floors, rendered text scanned for ids and paths, walkthrough as the audience |
 | Static quality | delta-cube `cube_review_changes`, livespec's duplication baseline, vulnerabilities and secrets within limits |
 | Quality floor | The contract's thresholds still hold |
+| Documentation | Before closing and before any release: README, CHANGELOG, CLAUDE.md/AGENTS.md and architecture docs name what the diff added, removed or renamed (commands, routes, env vars, tools, runtimes). Every cited number is re-measured by a command; a carried-over number fails. Every removed name is grepped across the docs; a hit fails. The CHANGELOG has an entry. The documentation files and their numbers are listed in `docs/tracer/orientation.md` § Documentation |
 | Human review | A person approves, with the gate results in front of them |
 
 The critical-flow and anti-pattern gates are run by a **verifier who is not
@@ -327,8 +331,19 @@ metric, sized and decided by the outcome owner.
 
 ### Phase 5 · Release
 
-Release, run the validation window, measure the metric, take the exit
-decision.
+1. **Documentation gate** (table in phase 3): the docs match the release, the
+   CHANGELOG has its entry, every number cited was re-measured.
+2. **Migrations.** For each migration, write: its data effects (rows deleted,
+   tokens revoked, users who must reconnect), its rollback, and who runs it.
+   A migration without these lines is not released.
+3. **Release**, then run the validation window, measure the metric and take
+   the exit decision.
+4. **Live check.** A check at the deployed entrypoint (the address the person
+   uses) passes. A passing local run does not count.
+5. **The person's part.** Name each step only a person can do (for example,
+   connecting a client from a third-party UI), ask them to do it, and record
+   their confirmation in `docs/tracer/decisions.md`. Until it is confirmed the
+   release is "released, not done".
 
 ### Learning loop
 

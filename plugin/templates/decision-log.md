@@ -12,7 +12,11 @@ Change: <what changed, in one or two lines>
 Dropped: <the alternative considered and not taken>
 Reason: <the criterion that decided it: audience, requirement, metric>
 Based on: <the version or commit read before the change> · Verified: yes / no (<how>)
+Amendments: <none, or one line per change: date · who · what changed · why>
 ```
+
+An amendment goes in the entry it reverses or pulls forward, not in a new
+entry elsewhere. A new entry that builds the change says "Amends D<n>".
 
 ## Waiver
 
