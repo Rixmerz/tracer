@@ -268,7 +268,7 @@ name.
 ## 9. Compatibility with TRACER
 
 The question was whether this needed to be a separate method. It does not.
-TRACER already separates what is fixed (ten principles, ten gates) from
+TRACER already separates what is fixed (ten principles, eleven gates) from
 what a context may add (an adaptation), and everything here is an addition.
 Checked rule by rule, as section 22 of the handbook asks:
 
@@ -278,7 +278,7 @@ Checked rule by rule, as section 22 of the handbook asks:
 | 2. No throwaway code | Reinforced. The map and the characterisations are kept in the repository and corrected by later slices; nothing is built to be discarded |
 | 3. Spec before code | Reinforced for existing code: specs are proposed from the code and accepted by the outcome owner before the first slice, and a migration treats recorded behaviour as the spec |
 | 4. Every slice is deployable | Untouched |
-| 5. Every slice passes the gates | The ten gates stay. Three get their tooling fixed (regression, impact, static quality). "Not measured" is a new status of a gate, never an eleventh gate and never a pass |
+| 5. Every slice passes the gates | The gates stay, and the removal gate is added to them (eleven now). Three get their tooling fixed (regression, impact, static quality). "Not measured" is a new status of a gate, never a pass |
 | 6. All code is traced | Extended, not changed: a removal needs run-time evidence, and the old and new code of a migration link to one requirement |
 | 7. Scope is filtered by the expected value | Used as is. A removal candidate and a behaviour the client wants different both go through `/tracer:scope` |
 | 8. See the product from the client's side | Untouched. This adaptation is about code, and adds nothing to the audience profile or the empathy round |

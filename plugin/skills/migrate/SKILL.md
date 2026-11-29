@@ -155,7 +155,11 @@ one still serves.
    on a large repository the capability's tests), which is the last act of
    the slice.
 3. Remove the old code in this slice. Its requirement now links only to the
-   new code and its tests.
+   new code and its tests. Then run the removal gate (`slice` skill, gates
+   table) for the old names: every spelling of the old code returns zero hits
+   in every repository, the database, the deployed build and production,
+   except tests and the record of the removal. Write each command and its
+   empty output in the slice.
 4. livespec `audit_coverage`: the requirement is implemented and tested, and
    no untraced code was left behind.
 

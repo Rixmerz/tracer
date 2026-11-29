@@ -2,6 +2,28 @@
 
 ## Unreleased
 
+## 0.19.0
+
+- New gate, the eleventh: **removal**. When a slice removes, renames or
+  retires a concept (an integration, a field, a feature, a brand), every
+  spelling of it must return zero hits in every repository the product spans,
+  the database (schema, enum labels, stored data such as JSON keys, custom
+  field definitions, source/origin columns), the deployed built output and
+  what production serves. Only tests, migration archives and changelogs that
+  record the removal may still match, each listed by path with why. The
+  evidence is the command and its empty output per place, written in the
+  slice. A place that cannot be reached is "not measured", never passed.
+- Rule 14 of the tracer skill, "Removal leaves zero references": a clean
+  branch proves nothing about what people see. The motivating trap: the code
+  was clean, but the deployed frontend was built from an older commit, so the
+  removed integration was still visible.
+- The release's removal gate checks the deployed build's commit against the
+  release commit. `orientation.md` has a `## Removal places` section: the
+  repositories, the database, the deployed build and the production address,
+  each with the command that reads it.
+- The migrate skill's switch-and-remove step runs the removal gate for the old
+  names before the slice closes.
+
 ## 0.18.0
 
 - New gate, the tenth: **documentation**. Before a slice closes and before any

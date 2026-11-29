@@ -54,6 +54,7 @@ Failure paths
 | Static quality | Within limits |
 | Quality floor | p95 search 180 ms under the 300 ms floor |
 | Documentation | `grep` of the removed names across `README.md` and `docs/`: no hit; the changelog has its entry |
+| Removal | No concept removed in this slice: not applicable |
 | Human review | Approved by the outcome owner |
 
 ## An escaped expectation

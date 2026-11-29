@@ -151,6 +151,11 @@ memory:
    into the map as current.
 4. Record the names the docs use for the things the gate checks (commands,
    routes, env vars, tools, runtimes), so a removed name can be grepped later.
+5. Record where the removal gate must search: each repository the product
+   spans, the database (where the schema and stored data can be read), the
+   deployed build and the address production serves, and the commit each one
+   was built from. A place that cannot be read is written as "not measured",
+   with the reason.
 
 ## 8. Write the map
 
