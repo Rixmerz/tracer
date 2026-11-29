@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.20.2
+
+- The documentation gate now applies before every merge into the main
+  branch, not only when a slice closes or a release is cut: no branch is
+  merged without its README, CHANGELOG and CLAUDE.md/AGENTS.md updates in the
+  same branch. A repository without a CHANGELOG gets one. A branch that
+  changes nothing any doc describes states it in its merge evidence ("docs:
+  none affected, because ...") rather than skipping the gate.
+
 ## 0.20.1
 
 - Fix: every step skill (orient, design-system, migrate, contract, scope,
