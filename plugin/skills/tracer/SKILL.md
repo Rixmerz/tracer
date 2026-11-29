@@ -42,7 +42,7 @@ directly as `/tracer:<step>`.
 | Specs exist but no empathy review or critical flows for a capability | `empathy` |
 | The product has an interface and no `docs/tracer/design-system.md` | `design-system` |
 | Build the next planned slice | `slice` |
-| A mock or a built slice, before its human review: a pre-filter on the real interface | `panel` |
+| A mock or a built slice, before its human review: a pre-filter on the real interface, or on the docs and code of a developer product | `panel` |
 | A slice is built and nobody but its builder checked it | `verify` |
 | A new idea, a correction, a removal candidate, an architecture change | `scope` |
 | Move, port, rewrite or replace code without changing what it does | `migrate` |

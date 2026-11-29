@@ -641,8 +641,11 @@ specs and records its track.
 
 Before the human review, a synthetic panel (`/tracer:panel`) runs personas
 built from the audience profiles through the real interface, read-only, and
-reports the obvious problems. It is a pre-filter: its findings are
-hypotheses, and it never replaces the audience tests with real people.
+reports the obvious problems. For an audience of developers or integrators,
+the panel walks the documentation and the code instead, and measures the
+quickstart, the OpenAPI document and its real responses. It is a pre-filter:
+its findings are hypotheses, and it never replaces the audience tests with
+real people.
 
 **Exit per slice:** deployed and traced.
 **Exit for the phase:** MEV coverage reaches 100%.

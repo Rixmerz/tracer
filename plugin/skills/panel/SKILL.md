@@ -1,6 +1,6 @@
 ---
 name: panel
-description: Run a synthetic user panel on the real interface before real-user testing - personas built from the audience profiles navigate it read-only in Chrome, think aloud, answer a fixed question set and measure, and the report counts each finding by persona - a pre-filter that never replaces real users
+description: Run a synthetic user panel before real-user testing - for a product with screens, personas built from the audience profiles navigate the interface read-only in Chrome; for developers and integrators (an API, SDK, CLI or library), they walk the docs and the code and run the samples. They think aloud, answer a fixed question set and measure, and the report counts each finding by persona - a pre-filter that never replaces real users
 argument-hint: "[capability name or URL; defaults to the slice in progress]"
 disable-model-invocation: true
 ---
@@ -13,6 +13,13 @@ Read first: `docs/tracer/audiences.md`, `docs/tracer/contract.md`,
 `docs/tracer/floors.md`, `docs/tracer/anti-patterns.md` and the capability's
 flows in `docs/tracer/flows/`. If there is no audience profile, stop and run
 the profile step of `/tracer:contract` first.
+
+**Choose the mode from the audience profile.** If the profile's `Surface they
+use` is an API, SDK, CLI or library (the audience is developers or integrators),
+run developer mode (section 7): such a product has no screens, so its interface
+is its documentation and its code. A product with
+both screens and a developer API runs each surface in its own mode. Otherwise,
+sections 1 to 6 apply.
 
 ## What the panel is, and is not
 
@@ -80,7 +87,8 @@ think-aloud is allowed to run. Either way, the card records the reading depth
 
 ## 3. Run the panel
 
-Use the Agent tool: one subagent per persona, all in parallel, each given only
+Screen mode only (developer mode, section 7, runs without Chrome). Use the Agent
+tool: one subagent per persona, all in parallel, each given only
 its own persona card and the list of screens. Each subagent works in Chrome
 (Claude in Chrome) and follows these rules:
 
@@ -165,10 +173,133 @@ many personas raised it.
 - The report is an input to `/tracer:verify`, never its result. The verifier
   still drives the critical flows itself.
 
+## 7. Developer mode
+
+For developers and integrators the interface is the documentation and the code.
+There are no screens to reach, no Chrome tab and no measured items of section 4.
+A persona walks what its developer would read, and runs what they would run.
+Samples run as written, in a scratch directory outside the repository, and the
+panel changes no file in the product.
+
+### Personas
+
+Four to eight, from the developer audience, as in section 1, with the developer
+fields of the card: stack and language, years building or integrating APIs, the
+deadline and patience, the integration goal in their words, and the tools they
+reach for first (curl, an SDK, Postman, an AI agent through MCP or the OpenAPI
+spec). Vary them: a senior backend developer integrating under a deadline; a
+junior developer on a first integration; a frontend developer consuming the API
+from a browser; an AI agent that calls the API from its OpenAPI spec or MCP
+server. Years and stack come from the profile, never from the model.
+
+Model and effort follow section 2. A skimmer reads the README and the first
+endpoint, then stops. A meticulous reader walks every endpoint it is asked to
+check and runs every sample.
+
+### What each persona walks, instead of screens
+
+1. **README:** can it make a first successful call from this alone?
+2. **Quickstart:** does it run as written?
+3. **OpenAPI or Swagger reference:** every endpoint, its schemas, a request and
+   a response example, the error bodies, and the auth.
+4. **CHANGELOG:** the versions, and each breaking change marked as one.
+5. **Error messages:** what happened, and how to fix it.
+6. **SDK or CLI help text:** what `--help` and the public docstrings say.
+7. **Code samples:** whether they run, as written.
+8. **The code:** naming, comments that explain why, consistency between modules.
+
+### The questions
+
+Fixed set. Each answer is a yes or no, or a number, and the place (a file and
+line, or a path in the reference):
+
+1. Can I make my first successful call in under N minutes from the README
+   alone? N is the profile's `Time to first successful call`; the time is
+   measured below, or "not measured".
+2. Does every endpoint have a request and a response example, and is every
+   error code it returns documented?
+3. Is the auth flow explained end to end: how to get a credential, where it
+   goes, when it expires, what a 401 and a 403 mean?
+4. Do the docs match the running API? (the spec against real responses, below)
+5. Is a breaking change discoverable from the CHANGELOG, marked, with the step
+   to migrate?
+6. Does each error message say what happened and how to fix it?
+7. Would I understand this module from its comments?
+8. What is this for me, and would I use it? (the value question)
+
+### Measured, not judged
+
+Each item below is run, its output is recorded, and a number is written. When it
+cannot be run, the report says "not run" and the reason.
+
+- **Quickstart run:** run the quickstart's commands in order against a
+  non-production environment, when one exists. Record each command, its exit
+  code, and the seconds from the first command to the first successful call. No
+  non-production environment: "not run: no non-production environment". Never run
+  the quickstart against production.
+- **OpenAPI validation:** validate the document with a validator. For a YAML or
+  JSON spec, this command (exit 0 is valid; the errors are the findings):
+
+  ```
+  uv run --quiet --with openapi-spec-validator python -c "import sys, yaml; from openapi_spec_validator import validate; validate(yaml.safe_load(open(sys.argv[1]))); print(sys.argv[1], 'valid')" openapi.yaml
+  ```
+
+  Without `uv`, "not run: no validator available".
+- **Spec against real responses:** for each documented GET path, call the
+  non-production base URL with GET only, never POST, PUT, PATCH or DELETE. Compare
+  the status code with the codes the spec documents, and the body's keys with
+  the response schema:
+
+  ```
+  curl -s -o body.json -w '%{http_code}\n' "$BASE/items/1"
+  uv run --quiet --with openapi-spec-validator python -c "import json, sys, yaml; s = yaml.safe_load(open(sys.argv[1]))['paths']['/items/{id}']['get']['responses']['200']['content']['application/json']['schema']; b = json.load(open(sys.argv[2])); print(sys.argv[2], 'keys not in schema:', sorted(set(b) - set(s.get('properties', {}))))" openapi.yaml body.json
+  ```
+
+  The key check reads one path's 200 schema with inline `properties`; a `$ref`
+  is resolved by hand first, or the check is "not measured". A status the spec
+  does not document, or a key the schema does not list, is a finding. A call that needs a credential uses only the test key the founder
+  provides, never a production key, and the key is never written into the
+  report. Without one: "not measured: no test credential".
+- **Link check:** every relative link of each document resolves to a file. Run
+  it from the document's own folder:
+
+  ```
+  grep -oE '\]\([^)#[:space:]]+' README.md | cut -c3- | grep -v '^https\?:' | sort -u | while read -r p; do test -e "$p" || echo "broken: $p"; done
+  ```
+
+  External links need the project's own link checker; without one, they are
+  "not checked".
+
+### Findings in developer mode
+
+The same severities as section 5, read for a developer:
+
+- **blocks:** the persona cannot make a first successful call, or cannot finish
+  the auth.
+- **confuses:** a call works, but the docs or an error message say the wrong
+  thing about what happened: a documented field the response does not return,
+  an error code missing from the reference, an error with no fix.
+- **polish:** naming, comment quality, a sample that runs but reads badly.
+
+The CORRECT line it breaks is the README line, spec path or CHANGELOG entry
+that promises the behaviour.
+
+Section 6 applies unchanged. A basic-expectation finding (the quickstart fails,
+the spec does not validate, a breaking change is not in the CHANGELOG) goes
+through the learning loop.
+
+### Not checked in developer mode
+
+The panel does not integrate with the real stack, does not test rate limits,
+production data or the real deployment, and cannot say whether a developer would
+choose this API over another. A real developer on a real integration answers
+those.
+
 ## Where it fits
 
-After a slice's mock or build, before `/tracer:verify`'s human review. The
-verifier may run the panel first, so the person reviewing gets a screen whose
+After a slice's mock or build, before `/tracer:verify`'s human review. For a
+developer product, the same place: after the API or SDK is built, before review.
+The verifier may run the panel first, so the person reviewing gets a screen whose
 obvious problems are already gone. The panel is a step, not a gate: it adds no
 row to the gate table. Real audience tests (three to five people per audience,
 per rule 10) are still required before any production code.
@@ -176,5 +307,6 @@ per rule 10) are still required before any production code.
 ## Not checked by the panel
 
 Always state, at the end of the report: the screens it did not reach and the
-widths it could not measure; what real users think; whether the screen is worth
+widths it could not measure (or, in developer mode, the endpoints and samples it
+did not walk); what real users think; whether the screen or the API is worth
 building. The panel cannot answer those.

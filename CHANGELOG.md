@@ -26,6 +26,29 @@
   its result.
 - The `tracer-design-catalog` server reports 0.20.0 too, as it did at 0.13.0,
   so every version string of the repository moves together.
+- Developer mode, for an audience of developers or integrators (an API, SDK,
+  CLI or library has no screens; its interface is its documentation and its
+  code). The audience profile chooses the mode; a product with both runs each
+  surface in its own mode. Personas: a senior backend developer under a
+  deadline, a junior on a first integration, a frontend developer consuming the
+  API, an AI agent calling it through MCP or the OpenAPI spec; the card adds
+  stack and language, years, deadline and patience, and the tools they reach
+  for. Model and effort emulate haste or thoroughness, not intelligence.
+- Developer mode walks the README (time to first successful call), the
+  quickstart, the OpenAPI or Swagger reference, the CHANGELOG, the error
+  messages, the SDK or CLI help text, the code samples and the code, and asks
+  a fixed set of questions about them (every endpoint with its examples, every
+  error code documented, the auth flow end to end, a breaking change
+  discoverable, comments that explain why).
+- Developer mode measures instead of judging: the quickstart's commands run
+  against a non-production environment when one exists (otherwise "not run"),
+  the OpenAPI document goes through a validator, each documented GET is
+  compared with its real response (GET only, never a write), and relative
+  links are checked. Samples run in a scratch directory outside the repository.
+- The report gains a `Mode` field, the walked-and-not-walked table and the
+  measured table for developer mode; the persona card gains its developer
+  variant. The audience profile template gains `Surface they use` (it chooses
+  the mode) and `Time to first successful call` (developer audiences only).
 
 ## 0.19.0
 
