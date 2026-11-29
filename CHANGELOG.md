@@ -4,6 +4,12 @@
 
 ## 0.20.2
 
+- Revert 0.20.1. The step skills declare `disable-model-invocation: true`
+  on purpose: `tracer` is the only skill loaded by default, and it hands off
+  by reading the step's `SKILL.md` from its sibling directory, not through
+  the Skill tool (test_skills.py checks this). 0.20.1 removed the flag
+  without running that test. The person can still start any step as
+  `/tracer:<step>`.
 - The documentation gate now applies before every merge into the main
   branch, not only when a slice closes or a release is cut: no branch is
   merged without its README, CHANGELOG and CLAUDE.md/AGENTS.md updates in the
@@ -13,7 +19,7 @@
 
 ## 0.20.1
 
-- Fix: every step skill (orient, design-system, migrate, contract, scope,
+- (Reverted in 0.20.2.) Fix: every step skill (orient, design-system, migrate, contract, scope,
   retro, slice, verify, team, empathy, panel) declared
   `disable-model-invocation: true`, so the `tracer` skill, which routes to
   them, could not start any of them. The flag is removed; steps that need the

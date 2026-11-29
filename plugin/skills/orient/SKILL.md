@@ -10,6 +10,7 @@ description: >-
   user asks to understand, map, audit or onboard onto a repository, or before
   planning a migration or a clean-up.
 argument-hint: "[path or capability to orient on; default: the whole repository]"
+disable-model-invocation: true
 ---
 
 # /tracer:orient

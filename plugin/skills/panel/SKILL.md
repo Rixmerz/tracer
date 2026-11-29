@@ -2,6 +2,7 @@
 name: panel
 description: Run a synthetic user panel before real-user testing - for a product with screens, personas built from the audience profiles navigate the interface read-only in Chrome; for developers and integrators (an API, SDK, CLI or library), they walk the docs and the code and run the samples. They think aloud, answer a fixed question set and measure, and the report counts each finding by persona - a pre-filter that never replaces real users
 argument-hint: "[capability name or URL; defaults to the slice in progress]"
+disable-model-invocation: true
 ---
 
 Run the panel on "$ARGUMENTS" (if empty, the slice marked in progress in
