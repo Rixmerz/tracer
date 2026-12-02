@@ -129,9 +129,11 @@ number, and the place on the screen:
 
 **Measured items are measured, never judged by eye, and the number is written:**
 
-- **Contrast ratio:** layout-inspector `check_contrast`, or the colours from
+- **Contrast ratio:** layout-inspector `check_design_system` (text contrast on
+  the real render), or the design catalog's `check_contrast` on the colours from
   `getComputedStyle`. Thresholds: 4.5:1 for text, 3:1 for large text and controls (WCAG 2.2 AA).
-- **Target size:** `getBoundingClientRect` on each control. Threshold: at least
+- **Target size:** layout-inspector `accessibility_spatial`, or
+  `getBoundingClientRect` on each control. Threshold: at least
   24 × 24 CSS px (WCAG 2.2 AA, 2.5.8).
 - **Spacing:** the gap between neighbouring targets, from `getBoundingClientRect`.
 - **Horizontal scroll:** `document.documentElement.scrollWidth` against

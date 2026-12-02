@@ -66,3 +66,19 @@ class Skills(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+# The tools layout-inspector serves (its server's @mcp.tool functions). A skill that sends a step to
+# a tool it does not have leaves that step unmeasured: panel once sent contrast to `check_contrast`.
+LAYOUT_INSPECTOR_TOOLS = {"check_environment", "inspect_layout", "detect_issues", "element_context",
+                          "compare_viewports", "accessibility_spatial", "check_design_system"}
+
+
+class LayoutInspectorTools(unittest.TestCase):
+    def test_every_tool_named_as_layout_inspectors_is_one(self):
+        texts = [*SKILLS.glob("*/SKILL.md"), *(SKILLS.parent / "templates").glob("*.md")]
+        for path in texts:
+            text = path.read_text(encoding="utf-8")
+            for named in re.findall(r"layout-inspector(?:'s)?\s+`([a-z_]+)`", text):
+                with self.subTest(path.name, tool=named):
+                    self.assertIn(named, LAYOUT_INSPECTOR_TOOLS)
