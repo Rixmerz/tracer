@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- panel: contrast was sent to layout-inspector's `check_contrast`, a tool it
+  does not have (`check_contrast` is the design catalog's). It now names
+  `check_design_system` for contrast on the render and `accessibility_spatial`
+  for target size, the two layout-inspector tools that measure them.
+
 ## 0.20.2
 
 - Revert 0.20.1. The step skills declare `disable-model-invocation: true`
