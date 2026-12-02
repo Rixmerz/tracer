@@ -190,6 +190,11 @@ class Genericity(unittest.TestCase):
         out = cs.check_genericity(page)
         self.assertTrue(out["ok"], out["findings"])
 
+    def test_rejects_input_that_is_not_markup(self):
+        for bad in ("", "see file", "   "):
+            with self.assertRaises(ValueError):
+                cs.check_genericity(bad)
+
     def test_title_dots_do_not_count(self):
         self.assertEqual(cs.check_genericity("<title>A · B · C</title><p>Text</p>")["counts"]["middle-dot metadata"], 0)
 

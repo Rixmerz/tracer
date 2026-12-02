@@ -235,6 +235,9 @@ someone can name.
 | Arrows glued to buttons: "→" appended to button text as decoration | Search button labels for arrows; an arrow marks navigation to another place, as an icon, not text |
 | Template palette: off-white with a display serif and one warm accent, or near-black with one neon accent, chosen with no reason from the client's world | `identity.md` names where the palette and type come from (the client's trade, materials, documents); "elegant" or "modern" is not a reason |
 | Same card everywhere: every block is a card with the same radius, border and shadow | Count components that share one radius and shadow; a section that is not a card is not drawn as one |
+| Origin-less colour or type: a colour or typeface that nobody can trace to the client's world (logo, office, photo, trade) or to the base system | `identity.md` names the source of every colour and typeface; one without a source is removed |
+| Hidden face on a personal service: the site sells one person's closeness or judgement, but their photo is small, cropped, below the fold or absent | On a personal-service site, the person's portrait is in the first screen at every width of the profile |
+| Inherited theme: the page follows the viewer's dark or light mode without `identity.md` choosing it | Search the styles for `prefers-color-scheme` and `light-dark(`; each one is backed by the theme line in `identity.md` |
 | Ornament that does not fit its medium: a decorative shape sized apart from the photo or block it frames, so it overflows or falls short at some widths | Render at every width of the profile; decoration derives its size from what it decorates (a shadow or border on the element itself) |
 ```
 

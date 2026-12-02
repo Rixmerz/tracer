@@ -64,7 +64,9 @@ Then call `check_contrast` for any pair it cannot read. Fix every problem before
 without a base rule is an invented rule, a row that weakens focus, contrast,
 target size, labels, motion or errors is refused, and a pair under AA is
 changed. Record the choice in `identity.md` with a link to
-`design-system.md`.
+`design-system.md`. `identity.md` also states the theme (light, dark or both,
+and why, from the client's world); a page never inherits the viewer's theme
+unless that line says so.
 
 ## 6. Hand over
 

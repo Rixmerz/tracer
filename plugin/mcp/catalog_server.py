@@ -300,6 +300,8 @@ def check_genericity(html: str, css: str = "") -> dict:
     finding names the catalog entry and asks for the reason from the client's
     world. Styles inside <style> elements of the html are read too.
     """
+    if "<" not in html and "{" not in css:
+        raise ValueError("check_genericity needs the page's real HTML (and CSS): the input is empty or not markup. Pass the source, not a pointer to it.")
     styles = css + "\n" + "\n".join(re.findall(r"<style[^>]*>(.*?)</style>", html, re.S | re.I))
     blocks = _blocks(styles)
     body = re.sub(r"<(script|style|title)[^>]*>.*?</\1>", "", html, flags=re.S | re.I)

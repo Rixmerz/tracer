@@ -174,6 +174,30 @@ documents, never the order: audience profiles and the empathy round come
 before the first mock, the client's content is inventoried before any
 design, and every slice is verified or declared not verified.
 
+## Before the first mock is shown (blocking)
+
+No mock, sketch or page is shown to anyone until all of this holds:
+
+1. **Docs gate.** `contract.md`, `audiences.md`, `content.md`,
+   `empathy/<capability>.md` and `design-system.md` exist for the screens of
+   the mock. If one is missing, write it first; never show a mock "to see
+   how it looks" before them.
+2. **Delegation removes questions, never steps.** "Make all the decisions",
+   "you choose" or a deadline makes you the acting outcome owner: you answer
+   the questions yourself and record each answer in `decisions.md`, but every
+   step above still runs in its order.
+3. **Look at it.** Take a screenshot at each width of the profile and judge
+   it against the style's rubric and the audience profile, in writing.
+   layout-inspector proves there are no defects; it never proves the page is
+   good to look at.
+4. **Panel first.** Run `/tracer:panel` on the mock and fix every **blocks**
+   finding before the person sees it. The panel reads a URL it can open
+   directly (a local server, a preview deploy), never a page inside a
+   cross-origin iframe such as a claude.ai artifact.
+5. **Theme is chosen.** Light, dark or both is an identity decision written
+   in `identity.md`. Never let the page inherit the viewer's theme
+   (`prefers-color-scheme`, `light-dark()`) unless `identity.md` says so.
+
 ## How to follow the method
 
 ### Phase 0 · Expectation contract (`/tracer:contract`)

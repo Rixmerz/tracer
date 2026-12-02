@@ -105,6 +105,10 @@ its own persona card and the list of screens. Each subagent works in Chrome
 5. **Resizes to its device width** (phone about 390 px, tablet about 768 px,
    desktop about 1440 px). If resizing has no effect, it writes "width not
    measured" and does not claim the screen was checked at that width.
+6. **Opens a directly readable URL.** A page inside a cross-origin iframe
+   (a claude.ai artifact, an embed) cannot be read or measured. Serve the
+   mock locally (`python3 -m http.server`) or from a preview deploy, and give
+   the persona that URL.
 
 ## 4. Per screen: think aloud, then the questions
 

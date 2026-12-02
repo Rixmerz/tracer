@@ -2,6 +2,23 @@
 
 ## Unreleased
 
+- New blocking section in the `tracer` skill, "Before the first mock is
+  shown": the contract, audiences, content, empathy and design-system docs
+  must exist first; delegating decisions ("you choose") removes questions,
+  never steps, and makes the builder the acting outcome owner; the builder
+  looks at a screenshot at every width and judges it against the style's
+  rubric (layout-inspector proves no defects, not beauty); the panel runs
+  and its blocks findings are fixed before anyone sees the mock; and the
+  theme is chosen, never inherited from the viewer.
+- `panel`: personas open a directly readable URL (local server or preview
+  deploy), never a page inside a cross-origin iframe such as a claude.ai
+  artifact, which they cannot read.
+- `design-system`: `identity.md` states the theme and why.
+- Anti-pattern catalog, family 14: origin-less colour or type, hidden face
+  on a personal service, inherited theme.
+- `check_genericity` refuses input that is not markup (for example an empty
+  string or "see file") instead of reporting ok.
+
 - panel: contrast was sent to layout-inspector's `check_contrast`, a tool it
   does not have (`check_contrast` is the design catalog's). It now names
   `check_design_system` for contrast on the render and `accessibility_spatial`
