@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 0.22.0
+
+- New blocking section in the `tracer` skill, "Before publishing": a
+  checklist per product profile (public site, platform behind login) for
+  favicon, manifest, share image, sitemap, robots, llms.txt, structured
+  data, canonical URL, `noindex` on previews, and the builder credit.
+- Expectation contract: new fields `Built by`, `Builder credit` and
+  `Product profile`. The builder asks once about the footer credit when
+  working for a studio on someone else's product.
+- Anti-pattern catalog, delivery: published without the basics, private
+  pages made public, builder credit forgotten or imposed.
+
 ## 0.21.0
 
 - New blocking section in the `tracer` skill, "Before the first mock is

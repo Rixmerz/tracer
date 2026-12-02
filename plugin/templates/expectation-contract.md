@@ -8,6 +8,9 @@ Current value:
 Target:
 Quality floor:
 Sponsor: <who commissions; may differ from the audience>
+Built by: <the studio or company doing the work, when it is not the client itself>
+Builder credit: <none | footer line and link, e.g. "Made by <studio>"; optional, the client may refuse it>
+Product profile: <public site | platform behind login | both>
 Audience profiles:
 Audience representatives: <per audience: 3-5 real users, first test date> <one line per audience, details in audience-profile.md>
 Validation window:

@@ -198,6 +198,30 @@ No mock, sketch or page is shown to anyone until all of this holds:
    in `identity.md`. Never let the page inherit the viewer's theme
    (`prefers-color-scheme`, `light-dark()`) unless `identity.md` says so.
 
+## Before publishing (blocking)
+
+A publish, deploy or hand-over link is not sent until the checklist of the
+contract's product profile holds. Each item is checked on the served URL,
+not in the source.
+
+| Item | Public site | Platform behind login |
+| ---- | ----------- | --------------------- |
+| Favicon (`.ico` and `.svg`), apple-touch-icon, `theme-color`, `<title>`, meta description | Yes | Yes |
+| Web manifest with 192 and 512 px icons | Yes | Yes |
+| Share image (`og:*`, 1200x630, absolute URL) and `twitter:card` | Yes | Entry and public pages only |
+| `sitemap.xml` and an open `robots.txt` | Yes | No: private routes are `Disallow` and `noindex` |
+| `llms.txt` and structured data (schema.org) with only facts the client gave | Yes | Public part only, if any |
+| Canonical URL on the final domain | Yes | Yes |
+| Preview and staging deploys carry `noindex` and `Disallow: /` | Yes | Yes |
+| Builder credit in the footer, as the contract says | When agreed | When agreed |
+
+**Builder credit.** When you work for a studio or company on someone
+else's product (the repository, the request or the person names the
+studio, or the client is not the person you work with), ask once, in the
+contract, whether the footer carries the builder's credit and with which
+line and link. Record it as `Built by` and `Builder credit`. Never add it
+without that line, and never leave it out when the contract has it.
+
 ## How to follow the method
 
 ### Phase 0 · Expectation contract (`/tracer:contract`)
