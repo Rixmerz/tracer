@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+## 0.23.0
+
+- Brand assets (favicon, app icon, share image) go through the identity
+  variants and the panel like the screens; the before-publishing checklist
+  checks they were chosen that way, not only that they exist.
+- `panel`: new asset mode (real sizes, light and dark tab, home screen,
+  link preview, 16 px enlarged, contrast against both tabs).
+- `panel`: a safety or discretion finding blocks even when one persona
+  raises it; personas are counted for preference, never for safety.
+- Audience profile: new `Discretion` field, always asked for violence,
+  health, debt, legal and similar products; it governs the icon, the saved
+  name, notifications and page titles.
+
 ## 0.22.0
 
 - New blocking section in the `tracer` skill, "Before publishing": a

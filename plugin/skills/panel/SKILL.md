@@ -179,6 +179,25 @@ many personas raised it.
 - The report is an input to `/tracer:verify`, never its result. The verifier
   still drives the critical flows itself.
 
+## 6b. Severity is not voted
+
+A finding about **safety or discretion** (the product could expose the
+person, put them at risk, or reveal their situation to someone else) is
+**blocks**, even when one persona of the panel raises it and the others
+prefer the risky option. Count personas for preference, never for safety.
+
+## 6c. Asset mode
+
+Icons, the share image and the app icon are tested like screens, with the
+same personas. Render each variant at its real size and in its real
+context, side by side: 16, 32 and 64 px; a light and a dark browser tab; a
+phone home screen among other app icons; the link preview of the channel
+the audience shares on (WhatsApp, email). Add a 16 px view enlarged with
+nearest-neighbour so blur shows. Each persona answers: can I find it again
+among ten others, do I know whose it is, can I read it in both tabs, what
+does it make me feel, and could it expose me (the profile's `Discretion`).
+Check each icon's contrast against both tab colours with `check_contrast`.
+
 ## 7. Developer mode
 
 For developers and integrators the interface is the documentation and the code.

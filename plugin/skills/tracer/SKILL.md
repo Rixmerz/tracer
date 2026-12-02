@@ -214,6 +214,7 @@ not in the source.
 | Canonical URL on the final domain | Yes | Yes |
 | Preview and staging deploys carry `noindex` and `Disallow: /` | Yes | Yes |
 | Builder credit in the footer, as the contract says | When agreed | When agreed |
+| Favicon, app icon and share image chosen from variants in the panel's asset mode, and true to the profile's `Discretion` | Yes | Yes |
 
 **Builder credit.** When you work for a studio or company on someone
 else's product (the repository, the request or the person names the
@@ -282,7 +283,8 @@ without that line, and never leave it out when the contract has it.
 8. **Design system and identity.** Choose the base with
    `/tracer:design-system`: a documented design system from the design
    catalog (or the company's own documented one), never one invented for the
-   project. For the screens that define the product, produce two or three
+   project. For the screens that define the product, and for the brand
+   assets (favicon, app icon, share image), produce two or three
    variants as brand overlays of that base, test them as sketches with each
    audience's representatives (template `audience-test.md`), let the
    outcome owner choose among those the audience could use, and
