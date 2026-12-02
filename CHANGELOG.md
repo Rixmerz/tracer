@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+## 0.24.0
+
+- Panel: phone personas really run at 390 x 844 through a same-origin iframe
+  wrapper (`m.html`), since resizing Chrome changes nothing; every public page
+  panel has a phone persona; new first-screen measure (sticky chrome over 25%
+  of the height or a hero image over 40% is a finding).
+
 ## 0.23.0
 
 - Brand assets (favicon, app icon, share image) go through the identity

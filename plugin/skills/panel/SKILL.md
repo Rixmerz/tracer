@@ -102,9 +102,18 @@ its own persona card and the list of screens. Each subagent works in Chrome
    destructive-action question is judged from the control's label, placement
    and attributes, never by activating it.
 4. **Copies no personal data.** It may say that a field exists, never what it holds.
-5. **Resizes to its device width** (phone about 390 px, tablet about 768 px,
-   desktop about 1440 px). If resizing has no effect, it writes "width not
-   measured" and does not claim the screen was checked at that width.
+5. **Runs at its device width** (phone 390 x 844, tablet 768 x 1024,
+   desktop 1440 x 900). Every panel on a public page has at least one phone
+   persona, and phone is the width of every urgent flow. Chrome window
+   resizing usually changes nothing, so do not rely on it: serve, next to the
+   page and from the same origin, a wrapper `m.html` holding
+   `<iframe src="index.html" style="width:390px;height:844px;border:0">`,
+   open the wrapper, and read and measure through
+   `document.querySelector('iframe').contentWindow` (check its `innerWidth`
+   is 390 before anything else). A screenshot is a zoom on the iframe's
+   region. If no method gives the width, write "width not measured" and do
+   not claim the screen was checked at that width: a phone panel that never
+   reached 390 is not a phone panel.
 6. **Opens a directly readable URL.** A page inside a cross-origin iframe
    (a claude.ai artifact, an embed) cannot be read or measured. Serve the
    mock locally (`python3 -m http.server`) or from a preview deploy, and give
@@ -143,6 +152,11 @@ number, and the place on the screen:
 - **Horizontal scroll:** `document.documentElement.scrollWidth` against
   `clientWidth`. Any excess is a finding.
 - **Text size:** the computed `font-size` from `getComputedStyle`.
+- **First screen on the phone (390 x 844):** the top and height of the
+  header, any banner and the hero image, and whether the headline and the
+  main action are inside the first 844 px. Sticky or fixed elements together
+  taking more than 25% of the height, or a hero image taller than 40% of it,
+  are findings: the persona sees chrome and a photo, not the page.
 
 The javascript_tool only reads the page. A script that changes it is not a measurement.
 
