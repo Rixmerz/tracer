@@ -57,7 +57,7 @@ non-technical user for a CDN path. TRACER closes that last 10%:
   proves each claim about it, and how an agent knows a repository without
   spending its context reading it.
 - [Templates](plugin/templates/): expectation contract, audience profile,
-  audience test, requirement, empathy review, critical flow, component floors, anti-pattern
+  audience test, requirement, architecture decision record, empathy review, critical flow, component floors, anti-pattern
   catalog, slice, scope change, design system, client content inventory,
   decision log, verification request, visual rubric, panel persona, panel report,
   retrospective, orientation, and the

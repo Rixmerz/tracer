@@ -67,7 +67,11 @@ per field. Light mode never skips the profiles or the content inventory.
    defining screens through two or three variants of its brand overlay,
    chosen by the user.
 4. Record architecture decisions for the destination as ADRs: data model,
-   persistence, integrations, deployment.
+   persistence, integrations, deployment, each from the template
+   `${CLAUDE_PLUGIN_ROOT}/templates/adr.md`. A design that uses a metered
+   service (a key-value store, a queue, email, a third-party API, database
+   connections) fills its **Limits and quotas** section, with the arithmetic
+   written.
 5. Validate strictly: no requirement without a scenario, no scenario without
    an observable outcome, no capability without a critical flow, no CORRECT
    line that cannot be checked. With livespec available, `sync_openspec` then

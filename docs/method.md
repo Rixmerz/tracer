@@ -611,7 +611,11 @@ filled (for example, no representatives yet) carries a signed waiver.
    reference the slices are verified against; it is not grown into the
    product.
 7. Record the architecture decisions as ADRs for the destination: data model,
-   persistence, integrations, deployment.
+   persistence, integrations, deployment. A design that uses a metered service
+   (a key-value store, a queue, email, a third-party API, database
+   connections) writes its limits and quotas: each metered resource, its plan
+   limit, the computed usage per period with the formula, and the margin; over
+   50% of a limit, what happens at the limit.
 8. Validate the spec set strictly: no requirement without a scenario, no
    scenario without an observable outcome, no capability without a critical
    flow, no *correct* criterion that cannot be checked.
@@ -745,7 +749,7 @@ as it lands, so errors never pile up until the end.
 | **Impact**         | What else the change touches | Call-graph and diff impact analysis |
 | **UI and anti-patterns** | Layout, responsiveness, accessibility, component floors and the anti-pattern catalog | Layout and accessibility inspection, rendered-text scans for internal identifiers, a walkthrough as the audience |
 | **Static quality** | Duplication, complexity, known vulnerabilities and leaked secrets stay within limits | Duplicate detection, cyclomatic complexity, dependency and secret scanners |
-| **Quality floor**  | The MEV's thresholds still hold: accuracy, performance, cost per use | Benchmarks on real samples |
+| **Quality floor**  | The MEV's thresholds still hold: accuracy, performance, cost per use. A design that uses a metered service has its limits and quotas written in its ADR, and the arithmetic still matches | Benchmarks on real samples; calls per period against the plan's limits |
 | **Documentation**  | Before a slice closes and before any release, the docs that describe the system match the change: names added, removed or renamed in README, changelog, agent instructions and architecture docs; every cited number re-measured; removed names grepped with no hit | Grep of the removed names, a command per cited number, a changelog entry |
 | **Removal**        | When a slice removes, renames or retires a concept (an integration, a field, a feature, a brand), every spelling of it returns zero hits in every repository the product spans (backend, frontend, workers), the database (schema, enum labels, stored data such as JSON keys, custom field definitions, source/origin columns), the deployed built output and what production serves. Tests, migration archives and changelogs that record the removal are the only allowed hits | A search per spelling and per place, with its empty output in the slice; the build's commit read from the deployed artifact |
 | **Human review**   | A person approves the change | Pull request review |
@@ -839,6 +843,7 @@ over:
 | Context copied, not checked | A new card is filed under the previous card's epic instead of its own |
 | Irreversible write with unchecked fields | A card is created without labels with a tool that cannot edit or delete it afterwards |
 | One-environment architecture | CORS set for localhost, ignoring the per-environment pattern the other apps use |
+| Unmetered loop against a quota | A scheduled worker writes a key-value store on every run: 6 targets x 288 runs = 1,728 writes a day, over a free plan's 1,000 |
 | Inputs the contract does not list | An orchestrator invents a task kind because the guide never lists the valid ones |
 | Silent end | A long run ends with no result, and the person has to ask what happened |
 | A number carried over by hand | The root docs still say "256 MCP tools" and "Deno backend" after the backend moved to Node and the surface became 27 tools; nothing re-measured them |
@@ -1190,6 +1195,7 @@ Ready-to-copy templates live in [`../plugin/templates`](../plugin/templates):
 
 - [Expectation contract](../plugin/templates/expectation-contract.md)
 - [Requirement with scenarios](../plugin/templates/requirement.md)
+- [Architecture decision record](../plugin/templates/adr.md)
 - [Slice](../plugin/templates/slice.md)
 - [Scope change](../plugin/templates/scope-change.md)
 - [Audience profile](../plugin/templates/audience-profile.md)
