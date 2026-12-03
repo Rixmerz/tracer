@@ -79,7 +79,7 @@ Keep TRACER state in the repository, so it survives sessions:
 | `docs/tracer/retros/` | Retrospectives (`/tracer:retro`) |
 | `docs/tracer/orientation.md` | On existing code: the map of the repository an agent reads instead of the source (`/tracer:orient`) |
 | `docs/tracer/characterisation/` | On existing code: one trace per critical flow, recorded before a slice may change it |
-| `docs/tracer/panels/<date>-<capability>.md` | Synthetic panel reports (`/tracer:panel`): persona cards, screens reached, findings counted by persona. A pre-filter, never a replacement for real users |
+| `docs/tracer/panels/<date>-<capability>.md` | Synthetic panel reports (`/tracer:panel`): persona cards, screens reached, the visual identity review and what is missing, findings counted by persona. A pre-filter, never a replacement for real users |
 
 Specs and ADRs live wherever the project's spec tool keeps them (OpenSpec
 `openspec/` by default). If `docs/tracer/` is missing, the project has not
@@ -191,12 +191,17 @@ No mock, sketch or page is shown to anyone until all of this holds:
    layout-inspector proves there are no defects; it never proves the page is
    good to look at.
 4. **Panel first.** Run `/tracer:panel` on the mock and fix every **blocks**
-   finding before the person sees it. The panel reads a URL it can open
+   finding before the person sees it. Its visual identity review (theme,
+   palette, navigation, icons, favicon, shapes) and its missing-options review
+   run with it. The panel reads a URL it can open
    directly (a local server, a preview deploy), never a page inside a
    cross-origin iframe such as a claude.ai artifact.
 5. **Theme is chosen.** Light, dark or both is an identity decision written
    in `identity.md`. Never let the page inherit the viewer's theme
    (`prefers-color-scheme`, `light-dark()`) unless `identity.md` says so.
+   Every theme the audience expects is offered (the `Themes` table of
+   `design-system.md`); a dark-only or light-only product carries a reason
+   signed by the outcome owner there.
 
 ## Before publishing (blocking)
 

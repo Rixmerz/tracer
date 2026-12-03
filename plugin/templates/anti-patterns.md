@@ -238,6 +238,7 @@ someone can name.
 | Origin-less colour or type: a colour or typeface that nobody can trace to the client's world (logo, office, photo, trade) or to the base system | `identity.md` names the source of every colour and typeface; one without a source is removed |
 | Hidden face on a personal service: the site sells one person's closeness or judgement, but their photo is small, cropped, below the fold or absent | On a personal-service site, the person's portrait is in the first screen at every width of the profile |
 | Inherited theme: the page follows the viewer's dark or light mode without `identity.md` choosing it | Search the styles for `prefers-color-scheme` and `light-dark(`; each one is backed by the theme line in `identity.md` |
+| One theme by habit: the product ships only dark (or only light) although an audience expects the other, with no reason signed by the outcome owner | `design-system.md` `Themes` table lists every theme offered and its source; a single theme has the signed reason |
 | Ornament that does not fit its medium: a decorative shape sized apart from the photo or block it frames, so it overflows or falls short at some widths | Render at every width of the profile; decoration derives its size from what it decorates (a shadow or border on the element itself) |
 ```
 

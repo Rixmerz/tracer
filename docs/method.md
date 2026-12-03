@@ -399,7 +399,10 @@ family, each with its accessibility risks and the systems that carry it. Its
 MCP server ranks systems and styles for a context, writes the starting
 `docs/tracer/design-system.md` and checks an overlay against its base,
 including the contrast of every color pair it sets. The outcome owner
-chooses; the catalog only proposes with reasons.
+chooses; the catalog only proposes with reasons. The theme is recorded per
+audience: each theme the product offers, against the theme each audience
+expects and the source of that expectation. A product with one theme carries
+the reason for it, signed by the outcome owner.
 
 ### 9.7 Audience tests before code
 
@@ -647,9 +650,12 @@ Before the human review, a synthetic panel (`/tracer:panel`) runs personas
 built from the audience profiles through the real interface, read-only, and
 reports the obvious problems. For an audience of developers or integrators,
 the panel walks the documentation and the code instead, and measures the
-quickstart, the OpenAPI document and its real responses. It is a pre-filter:
-its findings are hypotheses, and it never replaces the audience tests with
-real people.
+quickstart, the OpenAPI document and its real responses. For a product with
+screens, it also judges the visual identity apart from contrast (every theme
+offered against each persona's context, palette, navigation, icons, favicon,
+shapes) and asks what the audience would expect that the product does not
+offer. It is a pre-filter: its findings are hypotheses, and it never replaces
+the audience tests with real people.
 
 **Exit per slice:** deployed and traced.
 **Exit for the phase:** MEV coverage reaches 100%.

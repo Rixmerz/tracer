@@ -22,6 +22,24 @@ base and its documentation, never from memory.
 Risks to check in every slice:
 - <from the catalog>
 
+## Themes
+
+Every theme the product offers, against what each audience expects (the
+`Expected themes` line of its profile, with that line's source). A page never
+inherits the viewer's theme unless this table says so.
+
+| Theme | Offered (yes / no) | Expected by (audience, source) | Where it is set |
+| --- | --- | --- | --- |
+| Light | | | |
+| Dark | | | |
+
+A product with one theme only (dark only, or light only) needs the reason
+written here, signed by the outcome owner. Without it, the panel's identity
+review raises a finding.
+
+Outcome owner: <name> · Date: <YYYY-MM-DD> · Reason for one theme only:
+<or "not applicable: both offered">
+
 ## Brand overlay
 
 Only the changes. Each row names the base token or rule it changes. Nothing

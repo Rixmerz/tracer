@@ -16,6 +16,23 @@ Built, not verified? <yes / no; the panel is never the verification>
 | Screen path | Width reached (px, or "not measured") | Not reached, and why |
 | --- | --- | --- |
 
+## Visual identity (screen mode, section 4b)
+Every item is a finding or "reviewed, no finding". One theme row per theme the design system offers.
+| Item | Finding, or "reviewed, no finding" | Personas (count: who) | Evidence (screenshot path, measure, quote) | Severity |
+| --- | --- | --- | --- | --- |
+| Theme luminosity: <light / dark / both, one row each> | | | | |
+| Themes expected by the audience | | | | |
+| Palette | | | | |
+| Navigation pattern | | | | |
+| Icons | | | | |
+| Favicon, app icon, share image (section 6c) | | | | |
+| Shapes | | | | |
+
+## What is missing (section 4c)
+| Expected option | Source (the persona's product, or the profile) | Personas (count: who) | Offered by the product? | Severity |
+| --- | --- | --- | --- | --- |
+| | | | | |
+
 ## Walked and not walked (developer mode)
 | Artifact | Where it was walked (path or URL), or "not walked" | Not walked, and why |
 | --- | --- | --- |

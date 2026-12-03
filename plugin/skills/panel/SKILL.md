@@ -49,8 +49,10 @@ Each card (template `${CLAUDE_PLUGIN_ROOT}/templates/panel-persona.md`) has ever
 field:
 
 - **Role** in the audience's work (partner, associate, the assistant who runs it daily).
-- **Age range and how it relates to design.** Presbyopia after about 45 means
-  larger text and more contrast; the card says what it means for this product.
+- **Age range, with its source, and how it relates to design.** The range comes
+  from the audience profile's `Age and its source` field; a card with no source
+  states no age. Presbyopia is common from about 45 (a general fact, not a claim
+  about this audience): the card says what it means for this product.
 - **Digital familiarity**, in concrete terms (uses banking apps daily; uses
   email only on the phone).
 - **Products they already use**, and the expectations those teach them.
@@ -160,6 +162,50 @@ number, and the place on the screen:
 
 The javascript_tool only reads the page. A script that changes it is not a measurement.
 
+## 4b. Visual identity, apart from contrast
+
+Contrast (section 4) says nothing about the theme, the palette, the navigation
+or the shapes: a screen can pass every contrast ratio and still be the wrong
+look for its audience. So, on every screen mode run, each persona answers
+these items from its own card (its age, device and context), each with a
+finding or the words "reviewed, no finding":
+
+1. **Theme luminosity, per theme offered.** For each theme the design system
+   offers (light, dark, both, from `design-system.md`), does this persona read
+   it comfortably in its context? Name the theme, the measured text contrast,
+   and whether the persona's age, device or light (a phone in the sun, a
+   shared screen, reading glasses) makes it the wrong choice.
+2. **Themes expected.** Does the audience's genre and context expect a theme
+   the product does not offer? Compare with the profile's `Expected themes`
+   and its source. A product with one theme (dark only, or light only) gets a
+   finding unless `design-system.md` carries the reason for it, signed by the
+   outcome owner.
+3. **Palette.** Does it fit the client's world and the genre the audience
+   brings, or does it look like a template?
+4. **Navigation pattern.** Where the navigation lives, and what it takes at the
+   persona's width: a horizontal bar that runs off the edge or wraps into
+   several rows, a menu with no way to collapse, a sidebar that could be
+   hidden and is not.
+5. **Icons.** One library, one size and stroke, each icon readable by this
+   persona, and its meaning clear without its label.
+6. **Favicon, app icon and share image.** Tested in section 6c; the item is
+   answered there, and the report points to that result.
+7. **Shapes.** Radii, borders and shadows: one system, applied where it means
+   something, not one card style everywhere.
+
+A finding here follows section 5's severities and count rules, and its evidence
+is a screenshot path, a measure or a quote.
+
+## 4c. What is missing
+
+Each persona also lists what it expected to find and the product does not
+offer: an option, a theme, a shortcut, a collapsible sidebar, a help path, a
+way to change the text size. Every item needs a source: the product the persona
+already uses (named in its card), or the audience profile. An expectation with
+no source is listed as "hypothesis, no source" and never counted as a finding.
+Items are counted by persona like any finding (section 5), and go to the same
+rework or next-round list (section 6).
+
 ## 5. Report
 
 Write `docs/tracer/panels/<date>-<capability>.md` (template
@@ -167,6 +213,9 @@ Write `docs/tracer/panels/<date>-<capability>.md` (template
 
 - The persona cards, as run.
 - Each screen reached, at which width, and each screen not reached, with why.
+- The visual identity table (section 4b): every item, each with its finding or
+  "reviewed, no finding", and the theme rows one per theme offered.
+- The missing-options table (section 4c), or "none raised".
 - One merged findings table: finding, screen path, personas who hit it (the
   count and which), evidence (a measure, or a quote from the think-aloud),
   severity, and the CORRECT line it breaks, if any.

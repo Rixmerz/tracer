@@ -10,7 +10,7 @@ Screen mode (the audience uses screens):
 Persona: <an invented first name, for the report>
 Audience:
 Role in the audience's work:
-Age range, and what it means for design: <for example: about 58, presbyopia, needs larger text and more contrast>
+Age range, its source, and what it means for design: <for example: about 58 (source: audience profile, Age and its source), presbyopia, needs larger text and more contrast; no source, no age>
 Digital familiarity: <concrete: uses banking apps daily, email only on the phone>
 Products they already use, and the expectations they bring: <names or categories>
 Device and context: <desk, phone on the move, shared screen; width used: <px>>

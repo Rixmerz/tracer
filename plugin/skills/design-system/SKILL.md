@@ -66,7 +66,10 @@ target size, labels, motion or errors is refused, and a pair under AA is
 changed. Record the choice in `identity.md` with a link to
 `design-system.md`. `identity.md` also states the theme (light, dark or both,
 and why, from the client's world); a page never inherits the viewer's theme
-unless that line says so.
+unless that line says so. Record every theme the product offers in the
+`Themes` table of `design-system.md`, each against the audiences' `Expected
+themes` lines. A single theme needs the reason written there, signed by the
+outcome owner (name and date); without it the panel raises a finding.
 
 ## 6. Hand over
 
