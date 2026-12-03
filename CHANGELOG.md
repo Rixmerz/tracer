@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+## 0.25.0
+
+- New template `adr.md` with a **Limits and quotas** section: each metered
+  resource, its plan limit, the computed usage per period with the formula and
+  the margin; over 50% of a limit, what happens at the limit.
+- `contract` and the `tracer` skill's ADR step require that section for any
+  design using a metered service (key-value store, queue, email, third-party
+  API, database connections); the Quality floor gate (`tracer` and `slice`)
+  fails when it is missing or outdated.
+- Anti-pattern catalog, delivery: unmetered loop against a quota.
+
 ## 0.24.0
 
 - Panel: phone personas really run at 390 x 844 through a same-origin iframe
