@@ -2,6 +2,25 @@
 
 ## Unreleased
 
+## 0.26.0
+
+- `panel`: a visual identity review apart from contrast, on every screen mode
+  run (section 4b): each theme offered against each persona's age, device and
+  context, the expected themes, palette, navigation pattern, icons, favicon and
+  shapes; every item is a finding or "reviewed, no finding". The report has a
+  table for it.
+- `panel`: new missing-options review (section 4c): what the audience would
+  expect and the product does not offer, each with its source; no source, no
+  finding.
+- `panel`: the persona's age must carry its source, and the presbyopia
+  example is labelled as a general fact.
+- Audience profile: new `Age and its source`, `Expected themes` and
+  `Expected navigation and options` fields; no source, no claim.
+- Design system: new `Themes` table (every theme offered, its expected
+  audience and source). A single theme needs a reason signed by the outcome
+  owner, or the panel raises a finding.
+- Anti-pattern catalog, family 14: one theme by habit.
+
 ## 0.25.0
 
 - New template `adr.md` with a **Limits and quotas** section: each metered

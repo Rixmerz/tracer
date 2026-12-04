@@ -27,8 +27,10 @@ Ask the user, one question at a time, until each field has a concrete answer:
    `${CLAUDE_PLUGIN_ROOT}/templates/audience-profile.md`:
    who they are, what they are trying to get done, what they know and do not
    know, their words, context, accessibility needs (default WCAG 2.2 AA),
-   what they must never see, and the product genre. If nobody can describe
-   an audience, stop until someone who knows them can.
+   what they must never see, and the product genre. Also record `Age and its
+   source` and `Expected themes`, each with its source: no source, no claim
+   about age or preference. If nobody can describe an audience, stop until
+   someone who knows them can.
 6. The client's content. Inventory every text the client gave in
    `docs/tracer/content.md` (template
    `${CLAUDE_PLUGIN_ROOT}/templates/client-content.md`): literal (shown as
