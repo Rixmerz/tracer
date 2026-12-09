@@ -33,6 +33,9 @@
   `templates/agents/agent-run.md`.
 - Adoption adaptation: mapping to Scrum, Kanban and SAFe, a pilot MEV, and
   spreading team by team.
+- Handbook: a release waits until the requirements it turns on are settled
+  (stable before release), so production never iterates on a moving
+  requirement.
 - Handbook: security and privacy in the spec (section 10.4: permission
   failure paths, abuse scenarios, data classification, threat review) and in
   the Definition of Ready; partial releases in steps in phase 5; spec churn

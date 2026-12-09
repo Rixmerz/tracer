@@ -723,6 +723,13 @@ dark behind a flag. The MEV does not have to reach users all at once:
 - **Widen on evidence:** the next step widens the group only when the
   objectives of its critical flows hold ([operations adaptation](adaptations/operations.md),
   section 5).
+- **Stable before release.** A step, or the MEV, is released only when the
+  requirements of what it turns on are settled: no pending spec change
+  touches them, and the outcome owner confirms in the decision log that the
+  version to release is the one wanted. A change announced or pending holds
+  the release dark until the change is built, so production gets one
+  version, not a series of attempts. Releasing to find out what is wanted
+  is an experiment, not a release (section 5).
 - **The MEV closes once:** coverage at 100 %, the whole audience on, the
   exit decision taken on the full window.
 
@@ -1138,6 +1145,7 @@ acts as verifier.
 | Another team owns a piece the slice must change, or several teams compete for the same environment or release | Apply the [shared pieces adaptation](adaptations/shared-pieces.md): a piece change request, work behind a flag in the piece's trunk, contract tests at each boundary, a booked environment and the piece's release lane. |
 | Many teams' MEVs depend on each other, compete for the same team or slip because another team slipped | Apply the [portfolio adaptation](adaptations/portfolio.md): dependency cards with dates, chained forecasts, one portfolio order and the escalation ladder. |
 | Requirements change every week and the MEV keeps moving | Measure spec churn; above the threshold, reopen the expectation contract instead of absorbing changes slice by slice (section 15). |
+| A release is ready but its requirement is about to change | Hold it dark; build the change first and release the settled version once. Never release to iterate in production (phase 5, stable before release). |
 | Part of the MEV is ready and the business wants it in production now | Release in steps to a group of users, with every critical flow of the released capabilities complete (phase 5, partial releases). |
 | An incident, a bug or a security patch interrupts the MEV | Apply the [operations adaptation](adaptations/operations.md): a run stream with its own capacity, incidents preempt, fixes are short slices with a spec change and a failing test. |
 | Several agents work on the same repository at once | Apply the [agents adaptation](adaptations/agents.md): one claimed slice per agent, isolated copies, budgets and a permission table. |
