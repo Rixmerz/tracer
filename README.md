@@ -72,7 +72,7 @@ them.
 - [The method](docs/method.md): the full handbook, from problem to templates.
 - [Examples book](docs/examples/): a one-page site, a product slice, a team
   sprint, a retrospective, a scope change, the audience gate, a shared
-  piece and a portfolio of teams, worked with the templates.
+  piece, a portfolio of teams and releases in steps with an incident, worked with the templates.
 - [Teams adaptation](docs/adaptations/teams.md): responsibility, capacity,
   cells of three with a relay, progress checks, free margin, speed and balance.
 - [Shared pieces adaptation](docs/adaptations/shared-pieces.md): several teams
@@ -81,6 +81,15 @@ them.
 - [Portfolio adaptation](docs/adaptations/portfolio.md): many teams whose MEVs
   depend on each other: dependency cards, chained forecasts, one portfolio
   order, joint planning, the escalation ladder and platform capacity.
+- [Operations adaptation](docs/adaptations/operations.md): incidents, bugs,
+  support, debt and retirements next to the MEVs, and releases that can be
+  operated.
+- [Evidence adaptation](docs/adaptations/evidence.md): starting on existing
+  code with evidence instead of guesses, within an agent's context budget.
+- [Agents adaptation](docs/adaptations/agents.md): several agents at once,
+  with claims, isolation, budgets and permissions.
+- [Adoption adaptation](docs/adaptations/adoption.md): bringing TRACER into a
+  team that uses Scrum, Kanban or SAFe, starting with a pilot.
 - [Templates](templates/): expectation contract, audience profile,
   audience test, requirement, architecture decision record, empathy review,
   critical flow, component floors, anti-pattern catalog, slice, scope change,
@@ -91,7 +100,10 @@ them.
   [shared pieces templates](templates/shared/) (piece contract, piece change
   request, release lane, cross-piece flow, environment booking, validated
   inventory) and the [portfolio templates](templates/portfolio/) (dependency
-  card, dependency map, portfolio order, escalation record).
+  card, dependency map, portfolio order, escalation record), the [operations templates](templates/operations/) (run
+  card, service signals, incident review, deprecation notice), the
+  [agent run](templates/agents/agent-run.md) and the
+  [threat review](templates/threat-review.md).
 
 ## License
 

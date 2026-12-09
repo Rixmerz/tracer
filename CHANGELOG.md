@@ -18,7 +18,27 @@
   rules and portfolio metrics.
 - Four templates under `templates/portfolio/` and example 8, a portfolio of
   teams.
-- The handbook links both adaptations from section 20 (edge cases), section
+- Operations adaptation: a run stream with reserved capacity next to the
+  MEVs, run classes, operable releases (signals, objectives, recorded
+  metric, runbook, rollback), incidents that preempt slices, fix slices and
+  hotfixes through the trunk, technical debt paid by measured cost,
+  retirement, security patches and upgrades. Four templates under
+  `templates/operations/`.
+- Evidence adaptation: the existing-code adaptation the handbook already
+  cited but did not ship, without naming tools: three kinds of evidence, the
+  orientation file, characterisation before change, specs from code and the
+  MEV as a delta, unused code in three groups, the context budget.
+- Agents adaptation: claimed slices, isolation, builder, verifier and
+  coordinator, budgets, a permission table and handoffs. Template
+  `templates/agents/agent-run.md`.
+- Adoption adaptation: mapping to Scrum, Kanban and SAFe, a pilot MEV, and
+  spreading team by team.
+- Handbook: security and privacy in the spec (section 10.4: permission
+  failure paths, abuse scenarios, data classification, threat review) and in
+  the Definition of Ready; partial releases in steps in phase 5; spec churn
+  and reopening the contract when the MEV itself moves (section 15). Template
+  `templates/threat-review.md` and example 9.
+- The handbook links every adaptation from section 20 (edge cases), section
   22 and section 23.
 
 ## 1.0.0 (2026-12-06)

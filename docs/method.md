@@ -111,6 +111,9 @@ Do not use it when:
   to throw it away.
 - The work is pure research with no definable outcome.
 
+To bring TRACER into a team that already uses another framework, start with
+one MEV as a pilot ([adoption adaptation](adaptations/adoption.md)).
+
 ## 6. Principles
 
 Ten rules that cannot be negotiated away. Drop any of them and it is no
@@ -525,6 +528,31 @@ care, line by line, because it is the half agents and orchestrators skip and
 the half the verifier enforces. A *correct* criterion that cannot be checked
 is badly written and goes back to the empathy round.
 
+### 10.4 Security and privacy
+
+Agents write code that works for the person who should use it and forget the
+person who should not. Each capability's spec carries, from phase 1:
+
+- **Who may do it.** Roles and the data each role may see or change. Every
+  critical flow has at least one failure path for a person *without*
+  permission, tested end to end like the others (section 10.2).
+- **Abuse cases.** For each input that crosses a trust boundary (a form, an
+  upload, an API call, a webhook): what a hostile caller could send, and what
+  must happen. Written as scenarios, tested like scenarios.
+- **Data classification.** Each stored field is marked public, internal,
+  personal or secret. Personal data states its purpose, who sees it, how long
+  it is kept and how it is deleted; secret data is never logged or shown, and
+  is read from the environment's secret store.
+- **Threat review.** For each new boundary, dependency or kind of data, a
+  short review of what could go wrong and which scenario or control covers
+  it, recorded as an ADR when it changes the architecture.
+
+The static quality gate catches known vulnerabilities and leaked secrets;
+these scenarios catch what scanners cannot: a missing permission check, a
+field another tenant can read, a log that keeps a password. The human review
+of a slice that touches permissions, personal data or secrets is done by a
+second person.
+
 ## 11. UI/UX anti-patterns
 
 Validations check what must happen. Anti-patterns catch what must not exist,
@@ -682,6 +710,26 @@ Runs in parallel with phase 3. See section 15.
    by that person in the decision log. Until then the release is "released,
    not done".
 
+**Partial releases.** Slices reach production as they close (principle 4),
+dark behind a flag. The MEV does not have to reach users all at once:
+
+- **Release in steps** when part of the MEV already moves the metric for some
+  users: a group of users, a market, a percentage of traffic, or a subset of
+  capabilities whose critical flows are complete. Each step is a release with
+  its own live check and rollback; a capability is never released with its
+  critical flows half done.
+- **Measure each step:** the metric is read per group, so the validation
+  window can start for the first group while later slices are still built.
+- **Widen on evidence:** the next step widens the group only when the
+  objectives of its critical flows hold ([operations adaptation](adaptations/operations.md),
+  section 5).
+- **The MEV closes once:** coverage at 100 %, the whole audience on, the
+  exit decision taken on the full window.
+
+Code that sits deployed but released to nobody is tracked in the validated
+inventory with an age limit ([shared pieces](adaptations/shared-pieces.md),
+section 10).
+
 ## 13. Slices
 
 A slice is the unit of execution: small enough that an agent never works
@@ -708,6 +756,8 @@ all-or-nothing, real enough that nothing gets rebuilt later.
 - It builds on the skeleton or on earlier slices. No new architecture appears
   inside a slice.
 - Its validation gates are known.
+- Its permission and abuse scenarios and the classification of the data it
+  stores are written (section 10.4).
 - **The audience gate is open** for every audience whose screens it touches:
   an audience test of the current mock marked *met*, or a signed waiver in
   the decision log (section 9.7). Otherwise the slice is blocked.
@@ -883,6 +933,29 @@ Some changes are not new ideas but corrections: a scenario was wrong, a
 constraint appeared. These go straight in as spec changes, since they keep the
 spec true, but they still update the forecast and are recorded in the track.
 
+### When changes never stop
+
+The filter decides *whether* a change enters; the freeze point
+([shared pieces](adaptations/shared-pieces.md), section 9) decides *when* it
+may touch work in flight: never a slice after its Definition of Ready.
+Constant change is absorbed by keeping slices short (a one-day slice is
+rarely hit) and by spending changes on the mock, where they cost minutes.
+
+Changes are measured as **spec churn**: requirements added, modified or
+removed per week, against the MEV's size. When churn stays above a third of
+the remaining scope for two weeks, or a change touches the metric or the
+audience, the MEV itself is moving, not its details. Then:
+
+1. Stop starting new slices; finish or cancel those in flight.
+2. Reopen the expectation contract with the outcome owner: metric, target,
+   cut and audience.
+3. Keep the validated slices that still serve the new contract; the rest
+   goes to the validated inventory or is removed.
+4. Re-forecast from the new slice plan.
+
+A contract reopened twice in one MEV says the demand is uncertain: run an
+experiment first (section 5).
+
 ## 16. Traceability
 
 TRACER needs one unbroken chain:
@@ -1046,7 +1119,7 @@ acts as verifier.
 | A slice cannot fit in 3 days (migration, heavy refactor) | Spike for a split. If it is truly atomic, mark it as such and protect it from interruption. |
 | The quality floor is not reached (AI accuracy below threshold) | No release. Improve the approach in more slices, or revisit the contract with the outcome owner. |
 | Stakeholders want a demo before the MEV | Show the deployed slices; they are real. Never build a separate demo. |
-| Work starts on existing code with no specs | Orient, characterise, then reverse-engineer specs from the code, curate them, link them, and define the MEV as a delta on top (the evidence adaptation). |
+| Work starts on existing code with no specs | Orient, characterise, then reverse-engineer specs from the code, curate them, link them, and define the MEV as a delta on top ([evidence adaptation](adaptations/evidence.md)). |
 | Code looks unused and someone wants it gone | Static reading is not enough. It is a removal candidate only when a trace reached its file and it did not run; then it leaves in a slice of its own, with a spec change. |
 | The agent spends its context reading files before it writes anything | The orientation file is missing or wrong. Write or correct it; from then on the agent asks by symbol and reads a file only to edit it. |
 | The metric is reached with *Shoulds* still open | Release anyway. Remaining items go through the filter as post-MEV work. |
@@ -1064,6 +1137,10 @@ acts as verifier.
 | An orchestrator marks tasks done on tests alone | Give it the critical flows, *correct* criteria and catalogs as its acceptance criteria, and run the verification gates with a separate verifier. |
 | Another team owns a piece the slice must change, or several teams compete for the same environment or release | Apply the [shared pieces adaptation](adaptations/shared-pieces.md): a piece change request, work behind a flag in the piece's trunk, contract tests at each boundary, a booked environment and the piece's release lane. |
 | Many teams' MEVs depend on each other, compete for the same team or slip because another team slipped | Apply the [portfolio adaptation](adaptations/portfolio.md): dependency cards with dates, chained forecasts, one portfolio order and the escalation ladder. |
+| Requirements change every week and the MEV keeps moving | Measure spec churn; above the threshold, reopen the expectation contract instead of absorbing changes slice by slice (section 15). |
+| Part of the MEV is ready and the business wants it in production now | Release in steps to a group of users, with every critical flow of the released capabilities complete (phase 5, partial releases). |
+| An incident, a bug or a security patch interrupts the MEV | Apply the [operations adaptation](adaptations/operations.md): a run stream with its own capacity, incidents preempt, fixes are short slices with a spec change and a failing test. |
+| Several agents work on the same repository at once | Apply the [agents adaptation](adaptations/agents.md): one claimed slice per agent, isolated copies, budgets and a permission table. |
 | Validated work waits for a release decision that does not come | Put it in the validated inventory with an age limit: release it, keep it dark once with a date, or remove it ([shared pieces](adaptations/shared-pieces.md), section 10). |
 
 ## 21. FAQ
@@ -1155,9 +1232,12 @@ method.
 | Agency or team serving several clients | Capacity reserved per client; estimating and quoting in slices; time tracking per slice |
 | Regulated domain | Extra compliance gate; stricter rework threshold; audit trail built from tracks |
 | Institutional site or landing page | See the profile below |
-| Existing or legacy code, and agents with a limited context | Evidence, existing code and the context budget: three kinds of evidence with one tool each, an orientation file read before any tool, which tool at which moment, characterisation by traces before a slice changes behaviour, and unused code sorted into executed, not seen and no evidence |
+| Existing or legacy code, and agents with a limited context | [Evidence, existing code and the context budget](adaptations/evidence.md): three kinds of evidence with one tool each, an orientation file read before any tool, which tool at which moment, characterisation by traces before a slice changes behaviour, and unused code sorted into executed, not seen and no evidence |
 | A team of people sharing the slices | [Teams: responsibility, capacity and relay](adaptations/teams.md): complexity and responsibility per card, repository profiles, dynamic expertise, cells of three with a relay, progress checks, a protected free margin and a speed or balance mode |
 | Several teams changing the same pieces, environments and releases | [Shared pieces across teams](adaptations/shared-pieces.md): one owner per piece with a contract, change requests, trunk and feature flags, one release lane per piece, contract tests across boundaries, booked environments and integration windows, a freeze point for mutating requirements, a validated inventory with an expiry, and UX, front end and back end working in parallel against the mock and the API contract |
+| Incidents, bugs, support, debt and retirements next to the MEVs | [Operations and continuous work](adaptations/operations.md): a run stream with reserved capacity, run classes, operable releases with signals and objectives, incidents, fix slices and hotfixes, debt paid by cost, retirement |
+| Several AI agents working at the same time | [Several agents at once](adaptations/agents.md): claiming slices, isolation, builder and verifier roles, budgets, a permission table and handoffs |
+| A team or organization that already uses Scrum, Kanban or SAFe | [Adopting TRACER](adaptations/adoption.md): mapping, a pilot MEV and spreading team by team |
 | Many teams with MEVs that depend on each other | [A portfolio of teams](adaptations/portfolio.md): dependency cards and map, chained forecasts, one portfolio order with a WIP limit, joint planning, an escalation ladder, reserved platform capacity, notification rules and portfolio metrics |
 
 ### Profile: institutional site or landing page
@@ -1227,5 +1307,8 @@ Ready-to-copy templates live in [`../templates`](../templates):
 - [Team templates](../templates/team/)
 - [Shared pieces templates](../templates/shared/)
 - [Portfolio templates](../templates/portfolio/)
+- [Operations templates](../templates/operations/)
+- [Agent run](../templates/agents/agent-run.md)
+- [Threat review](../templates/threat-review.md)
 
 Worked examples of every step are in the [examples book](examples/).

@@ -13,6 +13,7 @@ can be copied. Names and data are invented.
 | [6. The audience gate](06-audience-gate.md) | Sponsor vs audience, audience tests on sketches and mock, a slice blocked by the gate, a signed waiver | The client who approves is not the person who uses the product |
 | [7. A shared piece](07-shared-piece.md) | Shared pieces adaptation: a piece change request into an active area, a contract session, contract tests, the freeze point, an integration window, a dark release and an inventory decision | Several teams change the same service, environment or release |
 | [8. A portfolio of teams](08-portfolio.md) | Portfolio adaptation: portfolio order, dependencies removed before managed, a dependency card, chained forecasts, a moved date, an escalation to step 3 and the platform review | Many teams' MEVs depend on each other |
+| [9. Steps, incidents and a moving MEV](09-operations.md) | Partial releases, operations adaptation and spec churn: a release to one group, signals, an incident and its fix slice, a threat review, a reopened contract | Part of the MEV must go live early, production breaks, or requirements never stop |
 
 Each example lists, at its end, the anti-patterns it avoided and where in
 the [handbook](../method.md) each step comes from.
