@@ -1058,6 +1058,7 @@ itself a signal: it measures how much the spec missed.
 | Untraced code | Changed code with no linked spec | Zero at release |
 | Drift | Specs whose linked code changed without a spec change | Resolved within the slice |
 | Spec growth | Slices at release ÷ slices planned in phase 1 | Under 1.3 |
+| Spec churn | Requirements added, modified or removed per week ÷ remaining scope | Under a third; above it for two weeks, the contract is reopened (section 15) |
 | Throwaway | Code deleted because it was built for a temporary shape | Zero |
 | Change fail rate | Deployed slices that caused a failure in production | Low and falling |
 | Deployment rework rate | Deployed work that had to be redone because it was wrong for its users, broken down by expectation level | Under 10%, near zero for basic expectations |
@@ -1230,6 +1231,7 @@ method.
 | Phase 1 share | 10 to 20% of MEV time | High-risk domains need more; well-known domains need less |
 | Validation window | 2 to 4 weeks | The metric needs a longer cycle to show |
 | Rework threshold | 15% | Stricter in regulated domains |
+| Spec churn threshold | A third of the remaining scope per week, two weeks running | Products in discovery-heavy markets may tolerate more, with smaller slices |
 | Gates | All eleven | Never fewer; the tooling per gate is free |
 
 ### Common questions adaptations answer
