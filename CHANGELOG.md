@@ -41,6 +41,18 @@
   the Definition of Ready; partial releases in steps in phase 5; spec churn
   and reopening the contract when the MEV itself moves (section 15). Template
   `templates/threat-review.md` and example 9.
+- AI features adaptation (evaluation set as spec, evaluation gate, model and
+  prompt changes as releases, quality in production; template
+  `templates/eval-set.md`), clients you cannot update (remote flags, support
+  window, forced update, release train), regulated domains (control map,
+  compliance gate, separation of duties, audit package) and agency (quoting
+  in slices, capacity per client, priced scope changes, handover).
+- Handbook: fixed dates and budgets in forecasting, with a cut order and a
+  last decision point; the expectation contract carries them. Edge cases
+  for experiments that become an MEV and for several markets.
+- Operations: backups with tested restores, and people ready before a
+  release (support, help, internal users, a note to users).
+- Examples 10 (existing code with several agents) and 11 (a pilot).
 - The handbook links every adaptation from section 20 (edge cases), section
   22 and section 23.
 

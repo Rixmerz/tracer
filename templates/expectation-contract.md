@@ -14,6 +14,10 @@ Product profile: <public site | platform behind login | both>
 Audience profiles:
 Audience representatives: <per audience: 3-5 real users, first test date> <one line per audience, details in audience-profile.md>
 Validation window:
+Fixed date: <none | date, why it cannot move, what happens if missed>
+Budget: <none | ceiling, what happens if exceeded>
+Cut order (first to leave): <Should, Should, ...>
+Last decision point: <date or % spent>
 Validated by:
 Must (moves the metric):
 Should (moves the metric):

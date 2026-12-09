@@ -72,7 +72,8 @@ them.
 - [The method](docs/method.md): the full handbook, from problem to templates.
 - [Examples book](docs/examples/): a one-page site, a product slice, a team
   sprint, a retrospective, a scope change, the audience gate, a shared
-  piece, a portfolio of teams and releases in steps with an incident, worked with the templates.
+  piece, a portfolio of teams, releases in steps with an incident,
+  existing code with several agents and a pilot, worked with the templates.
 - [Teams adaptation](docs/adaptations/teams.md): responsibility, capacity,
   cells of three with a relay, progress checks, free margin, speed and balance.
 - [Shared pieces adaptation](docs/adaptations/shared-pieces.md): several teams
@@ -90,6 +91,10 @@ them.
   with claims, isolation, budgets and permissions.
 - [Adoption adaptation](docs/adaptations/adoption.md): bringing TRACER into a
   team that uses Scrum, Kanban or SAFe, starting with a pilot.
+- [AI features](docs/adaptations/ai-features.md),
+  [clients you cannot update](docs/adaptations/clients.md),
+  [regulated domains](docs/adaptations/regulated.md) and
+  [agencies](docs/adaptations/agency.md).
 - [Templates](templates/): expectation contract, audience profile,
   audience test, requirement, architecture decision record, empathy review,
   critical flow, component floors, anti-pattern catalog, slice, scope change,
@@ -103,7 +108,7 @@ them.
   card, dependency map, portfolio order, escalation record), the [operations templates](templates/operations/) (run
   card, service signals, incident review, deprecation notice), the
   [agent run](templates/agents/agent-run.md) and the
-  [threat review](templates/threat-review.md).
+  [threat review](templates/threat-review.md) and the [evaluation set](templates/eval-set.md).
 
 ## License
 

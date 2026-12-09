@@ -83,6 +83,15 @@ critical flow, and to the MEV release:
   back or turn the flag off, and who to call.
 - **Rollback.** Every release states how it is undone: flag off, previous
   version, or migration rollback (method, phase 5).
+- **Backups that restore.** Data the release creates or changes is backed
+  up, and a restore was tested on a copy, with its time measured, before
+  the first release and again on a schedule (default: every quarter). The
+  objectives for data lost and time to recover are written with the
+  service objectives.
+- **People ready.** Before a release reaches users, support knows what
+  changed and how to answer, help content is updated, internal users who
+  operate it were shown, and users get a note in their words when the
+  change affects what they do.
 
 ## 6. Incidents
 
@@ -183,6 +192,7 @@ its value. Retirement is a small MEV of its own:
 | An incident needs a person who is in a protected atomic slice | The incident wins; the slice records its state |
 | Nobody owns an alert | The alert is removed or given an owner in the signal review; an alert without owner is noise |
 | Support asks for a change for one customer | A run card only if it fits a spec; otherwise a scope request |
+| A restore was never tested | It is an expedite run card; until it passes, the objective for data lost is unknown and published as such |
 | The platform has no monitoring yet | The first MEV includes building the signals of its critical flows; until then, a synthetic check of each flow |
 
 ## 14. Templates

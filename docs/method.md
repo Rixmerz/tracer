@@ -1048,6 +1048,28 @@ times in 100). Recompute every week and after every accepted scope change.
 The gap between the slice count planned in phase 1 and the count at release is
 itself a signal: it measures how much the spec missed.
 
+### Fixed dates and budgets
+
+Some MEVs have a date the business cannot move (a sales event, a regulation,
+a campaign) or a budget it cannot exceed. Both are written in the
+expectation contract, with what happens if they are missed.
+
+- **Plan to the safe date.** The *Musts* must fit before the fixed date at
+  the safe forecast (85 in 100), with the integration and release time
+  included. If they do not fit, the contract is renegotiated in phase 1,
+  not in the last week.
+- **The cut order is written in advance.** The outcome owner orders the
+  *Shoulds* by what leaves first. When the weekly forecast moves past the
+  date or the budget, the next item in that order leaves the same week, with
+  no meeting needed.
+- **A last decision point** is set (default: when 70 % of the time or budget
+  is spent): continue as forecast, cut a *Must* with the outcome owner and
+  sponsor, or stop.
+- **The quality floor is never the cut.** Gates are not skipped to meet a
+  date; scope is.
+- **Budget is forecast like time:** remaining slices times the measured cost
+  per slice, likely and safe.
+
 ## 18. Metrics
 
 | Metric | What it measures | Healthy signal |
@@ -1145,6 +1167,11 @@ acts as verifier.
 | An orchestrator marks tasks done on tests alone | Give it the critical flows, *correct* criteria and catalogs as its acceptance criteria, and run the verification gates with a separate verifier. |
 | Another team owns a piece the slice must change, or several teams compete for the same environment or release | Apply the [shared pieces adaptation](adaptations/shared-pieces.md): a piece change request, work behind a flag in the piece's trunk, contract tests at each boundary, a booked environment and the piece's release lane. |
 | Many teams' MEVs depend on each other, compete for the same team or slip because another team slipped | Apply the [portfolio adaptation](adaptations/portfolio.md): dependency cards with dates, chained forecasts, one portfolio order and the escalation ladder. |
+| The business sets a date or budget the forecast does not meet | Cut by the order written in the contract, never the quality floor; at the last decision point, continue, cut a *Must* or stop (section 17, fixed dates and budgets). |
+| The demand was uncertain and an experiment ran first | Its result feeds the contract: the measured baseline becomes the metric's current value, the audience learned becomes the profile; its code is not kept (principle 2). |
+| The MEV serves several markets (currencies, languages, time zones, laws) | Each market is an audience profile with its own basic expectations; release in steps by market (phase 5); laws per market are controls ([regulated adaptation](adaptations/regulated.md)). |
+| A feature calls an AI model | Apply the [AI features adaptation](adaptations/ai-features.md): an evaluation set as the spec, a model or prompt change is a release, measured in production. |
+| The client runs on the user's device (mobile, desktop, SDK) | Apply the [clients adaptation](adaptations/clients.md): remote flags, supported versions, a release train and staged rollout. |
 | Requirements change every week and the MEV keeps moving | Measure spec churn; above the threshold, reopen the expectation contract instead of absorbing changes slice by slice (section 15). |
 | A release is ready but its requirement is about to change | Hold it dark; build the change first and release the settled version once. Never release to iterate in production (phase 5, stable before release). |
 | Part of the MEV is ready and the business wants it in production now | Release in steps to a group of users, with every critical flow of the released capabilities complete (phase 5, partial releases). |
@@ -1238,9 +1265,11 @@ method.
 
 | Context | Typical additions |
 | ------- | ----------------- |
-| In-house team with shifting priorities | Priority scoring between MEVs; switching only at a slice boundary, never mid-slice; notification rules for internal stakeholders |
-| Agency or team serving several clients | Capacity reserved per client; estimating and quoting in slices; time tracking per slice |
-| Regulated domain | Extra compliance gate; stricter rework threshold; audit trail built from tracks |
+| In-house team with shifting priorities | [Portfolio of teams](adaptations/portfolio.md): one portfolio order between MEVs; switching only at a slice boundary, never mid-slice; notification rules |
+| Agency or team serving several clients | [Agency](adaptations/agency.md): quoting in slices, capacity reserved per client, priced scope changes, handover |
+| Regulated domain | [Regulated domains](adaptations/regulated.md): a control map, a compliance gate, separation of duties, a stricter rework threshold and an audit package built from tracks |
+| Features that call an AI model | [AI features](adaptations/ai-features.md): evaluation set as spec, evaluation gate, model and prompt changes as releases, quality measured in production |
+| Clients the team cannot update (mobile, desktop, SDKs) | [Clients you cannot update](adaptations/clients.md): remote flags, a support window, forced update, a release train and staged rollout |
 | Institutional site or landing page | See the profile below |
 | Existing or legacy code, and agents with a limited context | [Evidence, existing code and the context budget](adaptations/evidence.md): three kinds of evidence with one tool each, an orientation file read before any tool, which tool at which moment, characterisation by traces before a slice changes behaviour, and unused code sorted into executed, not seen and no evidence |
 | A team of people sharing the slices | [Teams: responsibility, capacity and relay](adaptations/teams.md): complexity and responsibility per card, repository profiles, dynamic expertise, cells of three with a relay, progress checks, a protected free margin and a speed or balance mode |
@@ -1320,5 +1349,6 @@ Ready-to-copy templates live in [`../templates`](../templates):
 - [Operations templates](../templates/operations/)
 - [Agent run](../templates/agents/agent-run.md)
 - [Threat review](../templates/threat-review.md)
+- [Evaluation set](../templates/eval-set.md)
 
 Worked examples of every step are in the [examples book](examples/).
