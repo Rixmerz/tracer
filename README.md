@@ -71,13 +71,16 @@ them.
 
 - [The method](docs/method.md): the full handbook, from problem to templates.
 - [Examples book](docs/examples/): a one-page site, a product slice, a team
-  sprint, a retrospective, a scope change, the audience gate and a shared
-  piece, worked with the templates.
+  sprint, a retrospective, a scope change, the audience gate, a shared
+  piece and a portfolio of teams, worked with the templates.
 - [Teams adaptation](docs/adaptations/teams.md): responsibility, capacity,
   cells of three with a relay, progress checks, free margin, speed and balance.
 - [Shared pieces adaptation](docs/adaptations/shared-pieces.md): several teams
   changing the same pieces: piece contracts, trunk and flags, release lanes,
   contract tests, environments, the freeze point and the validated inventory.
+- [Portfolio adaptation](docs/adaptations/portfolio.md): many teams whose MEVs
+  depend on each other: dependency cards, chained forecasts, one portfolio
+  order, joint planning, the escalation ladder and platform capacity.
 - [Templates](templates/): expectation contract, audience profile,
   audience test, requirement, architecture decision record, empathy review,
   critical flow, component floors, anti-pattern catalog, slice, scope change,
@@ -87,7 +90,8 @@ them.
   repository profile, person, assignment, balance report) and the
   [shared pieces templates](templates/shared/) (piece contract, piece change
   request, release lane, cross-piece flow, environment booking, validated
-  inventory).
+  inventory) and the [portfolio templates](templates/portfolio/) (dependency
+  card, dependency map, portfolio order, escalation record).
 
 ## License
 

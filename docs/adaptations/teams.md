@@ -252,6 +252,10 @@ product's team:
   team answers for the integrity of its product. The two reviewers share the
   approval, so neither carries a wrong step alone.
 
+When several teams change the same piece, see the [shared pieces
+adaptation](shared-pieces.md); when many teams' MEVs depend on each other,
+see the [portfolio adaptation](portfolio.md).
+
 ## 13. Speed and balance
 
 Keeping people on the repositories they know maximizes speed; rotating them

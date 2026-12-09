@@ -10,7 +10,15 @@
   inventory with an expiry, and UX, front end and back end working in
   parallel against the mock and the API contract.
 - Six templates under `templates/shared/` and example 7, a shared piece.
-- The handbook links the adaptation from section 20 (two edge cases), section
+- Portfolio adaptation: how many teams whose MEVs depend on each other plan
+  and deliver. Dependency cards and a dependency map with critical paths,
+  removing dependencies before managing them, chained forecasts, one
+  portfolio order with a WIP limit, joint portfolio planning, a four-step
+  escalation ladder, reserved capacity for platform teams, notification
+  rules and portfolio metrics.
+- Four templates under `templates/portfolio/` and example 8, a portfolio of
+  teams.
+- The handbook links both adaptations from section 20 (edge cases), section
   22 and section 23.
 
 ## 1.0.0 (2026-12-06)
