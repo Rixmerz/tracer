@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.1.0 (2026-12-09)
+
+- Shared pieces adaptation: how several teams change, test and release the
+  same pieces. One owner team and a contract per piece, piece change
+  requests, trunk integration behind feature flags, one release lane per
+  piece, contract tests across boundaries, booked environments and
+  integration windows, a freeze point for mutating requirements, a validated
+  inventory with an expiry, and UX, front end and back end working in
+  parallel against the mock and the API contract.
+- Six templates under `templates/shared/` and example 7, a shared piece.
+- The handbook links the adaptation from section 20 (two edge cases), section
+  22 and section 23.
+
 ## 1.0.0 (2026-12-06)
 
 - First tool-agnostic release of the method. TRACER is now the method alone:

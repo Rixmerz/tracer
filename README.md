@@ -71,17 +71,23 @@ them.
 
 - [The method](docs/method.md): the full handbook, from problem to templates.
 - [Examples book](docs/examples/): a one-page site, a product slice, a team
-  sprint, a retrospective, a scope change and the audience gate, worked with
-  the templates.
+  sprint, a retrospective, a scope change, the audience gate and a shared
+  piece, worked with the templates.
 - [Teams adaptation](docs/adaptations/teams.md): responsibility, capacity,
   cells of three with a relay, progress checks, free margin, speed and balance.
+- [Shared pieces adaptation](docs/adaptations/shared-pieces.md): several teams
+  changing the same pieces: piece contracts, trunk and flags, release lanes,
+  contract tests, environments, the freeze point and the validated inventory.
 - [Templates](templates/): expectation contract, audience profile,
   audience test, requirement, architecture decision record, empathy review,
   critical flow, component floors, anti-pattern catalog, slice, scope change,
   design system, client content inventory, decision log, verification request,
-  visual rubric, panel persona, panel report, retrospective, orientation, and
-  the [team templates](templates/team/) (card, responsibility rubric,
-  repository profile, person, assignment, balance report).
+  visual rubric, panel persona, panel report, retrospective, orientation, the
+  [team templates](templates/team/) (card, responsibility rubric,
+  repository profile, person, assignment, balance report) and the
+  [shared pieces templates](templates/shared/) (piece contract, piece change
+  request, release lane, cross-piece flow, environment booking, validated
+  inventory).
 
 ## License
 

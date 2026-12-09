@@ -11,6 +11,7 @@ can be copied. Names and data are invented.
 | [4. A retrospective](04-retrospective.md) | The retrospective: facts, inferences and hypotheses, the missing gate behind a pattern of errors, lessons turned into catalog entries | A project ended, or went wrong |
 | [5. Scope control](05-scope-change.md) | An idea mid-MEV run through the filter | Someone asks for "one more thing" |
 | [6. The audience gate](06-audience-gate.md) | Sponsor vs audience, audience tests on sketches and mock, a slice blocked by the gate, a signed waiver | The client who approves is not the person who uses the product |
+| [7. A shared piece](07-shared-piece.md) | Shared pieces adaptation: a piece change request into an active area, a contract session, contract tests, the freeze point, an integration window, a dark release and an inventory decision | Several teams change the same service, environment or release |
 
 Each example lists, at its end, the anti-patterns it avoided and where in
 the [handbook](../method.md) each step comes from.

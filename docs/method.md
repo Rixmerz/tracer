@@ -1062,6 +1062,8 @@ acts as verifier.
 | The live version changed since the builder read it | Read it, merge, publish, and record what was merged in the decision log. |
 | The client asks for a "less generic" or "more human" tone | Remove template traits (catalog family 14) and change hierarchy and order; keep the client's words and facts. |
 | An orchestrator marks tasks done on tests alone | Give it the critical flows, *correct* criteria and catalogs as its acceptance criteria, and run the verification gates with a separate verifier. |
+| Another team owns a piece the slice must change, or several teams compete for the same environment or release | Apply the [shared pieces adaptation](adaptations/shared-pieces.md): a piece change request, work behind a flag in the piece's trunk, contract tests at each boundary, a booked environment and the piece's release lane. |
+| Validated work waits for a release decision that does not come | Put it in the validated inventory with an age limit: release it, keep it dark once with a date, or remove it ([shared pieces](adaptations/shared-pieces.md), section 10). |
 
 ## 21. FAQ
 
@@ -1154,6 +1156,7 @@ method.
 | Institutional site or landing page | See the profile below |
 | Existing or legacy code, and agents with a limited context | Evidence, existing code and the context budget: three kinds of evidence with one tool each, an orientation file read before any tool, which tool at which moment, characterisation by traces before a slice changes behaviour, and unused code sorted into executed, not seen and no evidence |
 | A team of people sharing the slices | [Teams: responsibility, capacity and relay](adaptations/teams.md): complexity and responsibility per card, repository profiles, dynamic expertise, cells of three with a relay, progress checks, a protected free margin and a speed or balance mode |
+| Several teams changing the same pieces, environments and releases | [Shared pieces across teams](adaptations/shared-pieces.md): one owner per piece with a contract, change requests, trunk and feature flags, one release lane per piece, contract tests across boundaries, booked environments and integration windows, a freeze point for mutating requirements, a validated inventory with an expiry, and UX, front end and back end working in parallel against the mock and the API contract |
 
 ### Profile: institutional site or landing page
 
@@ -1220,5 +1223,6 @@ Ready-to-copy templates live in [`../templates`](../templates):
 - [Retrospective](../templates/retrospective.md)
 - [Design system](../templates/design-system.md)
 - [Team templates](../templates/team/)
+- [Shared pieces templates](../templates/shared/)
 
 Worked examples of every step are in the [examples book](examples/).
