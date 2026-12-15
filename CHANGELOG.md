@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.2.0 (2026-12-15)
+
+- Anti-pattern catalog: new family 15, "Information is not interaction".
+  What informs is read, not operated; overloading a component with
+  information adds visual noise, and making it interactive as well adds
+  friction on top. Five entries with how to detect them, and its row in the
+  handbook (section 11).
+- Component floors: a floor for informative components, not interactive by
+  default. Keyboard operation and focus are now required only of interactive
+  components, so informative ones add no keyboard stops.
+- Visual rubric: two lines, one question per component and only operable
+  things look operable.
+
 ## 1.1.0 (2026-12-09)
 
 - Shared pieces adaptation: how several teams change, test and release the

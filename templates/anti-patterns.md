@@ -240,6 +240,21 @@ someone can name.
 | Inherited theme: the page follows the viewer's dark or light mode without `identity.md` choosing it | Search the styles for `prefers-color-scheme` and `light-dark(`; each one is backed by the theme line in `identity.md` |
 | One theme by habit: the product ships only dark (or only light) although an audience expects the other, with no reason signed by the outcome owner | `design-system.md` `Themes` table lists every theme offered and its source; a single theme has the signed reason |
 | Ornament that does not fit its medium: a decorative shape sized apart from the photo or block it frames, so it overflows or falls short at some widths | Render at every width of the profile; decoration derives its size from what it decorates (a shadow or border on the element itself) |
+
+## 15. Information is not interaction
+
+Principle: what informs is read, not operated. A component shows only the
+information its reader needs there, and it is interactive only when the
+person has something to do with it. Information load and interaction add up:
+the denser a component is, the less it can ask the person to operate.
+
+| Anti-pattern | How to detect |
+| --- | --- |
+| Information made interactive: a figure, status, summary or notice that only informs is clickable, expandable, draggable or focusable, with no task behind it | List every interactive element and name the audience task it serves; one without a task becomes plain content |
+| Overloaded component: one card, row, tile or panel carries more facts, badges, icons and lines than its reader uses there, so the visual noise hides the one that matters | For each component, write the question it answers and mark the facts that answer it; the rest is removed or moved to the detail |
+| Dense and interactive at once: a component already full of information also carries its own controls, menus, tabs, tooltips or hover effects | Count the facts and the controls of each component; where both are many, first cut the facts, then leave one clear action or none |
+| Noise hidden behind interaction: too much information is "solved" with accordions, tabs, carousels or tooltips instead of being cut, so the person has to operate the screen to read it | Read each screen without clicking or hovering; what the main task needs is already visible, and what nobody opens is removed |
+| Looks operable and is not: informative content styled like a control (button shape, pointer cursor, link color, hover lift) | Ask the audience what they would click on a still screenshot; compare with what responds |
 ```
 
 ## Testing anti-patterns

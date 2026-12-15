@@ -6,7 +6,7 @@ Add an entry whenever an expectation escapes.
 
 ```markdown
 ## Every component
-- Keyboard operable, visible focus, accessible name
+- Keyboard operable, visible focus and accessible name when it is interactive
 - Contrast at WCAG 2.2 AA, touch targets at least 24×24 px
 - Loading, empty, error and success states
 - Labels in the audience's words
@@ -18,6 +18,14 @@ Add an entry whenever an expectation escapes.
   with a tooltip and an accessible name
 - One icon, one meaning across the whole product
 - Status shown with icon or shape plus text, never color alone
+
+## Informative component (figure, status, summary, notice, read-only card)
+- Answers one question; only the facts that answer it
+- Not interactive by default: no click, hover effect, pointer cursor or
+  keyboard stop unless a named audience task needs it
+- Readable in full without opening, expanding or hovering
+- If it leads to a detail, one visible link or action does it, not the whole
+  component plus inner controls
 
 ## Navigation bar
 - Icons with text labels

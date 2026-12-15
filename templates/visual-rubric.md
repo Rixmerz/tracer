@@ -16,6 +16,8 @@ Screen: <name> · Width: <px> · Version: <id> · Judged by: <not the builder>
 | Space follows the task: no column mostly empty, nothing squeezed | | |
 | No orphans: no grid leaves one item alone on a row | | |
 | Asymmetry is chosen: uneven columns repeat a ratio, not chance | | |
+| Each component answers one question: no card, row or panel is crowded with facts | | |
+| Information looks like information: only what can be operated looks operable | | |
 | Decoration is attached: frames, shadows and shapes fit what they frame | | |
 | The main action is in reach: visible without scrolling on a phone | | |
 | Nothing from the "Identity, not template" family of the catalog | | |

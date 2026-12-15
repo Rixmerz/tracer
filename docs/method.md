@@ -581,6 +581,7 @@ as a whole.
 | Perceived speed | The person keeps working while the system works, and waits only for what they asked for | A whole-screen loader to save one field; nothing shown until every part has loaded |
 | Composition and space | The screen gives space in proportion to the work, and nothing important is squeezed, cut or orphaned | The document being read in a narrow column; the last card alone on its own row |
 | Identity, not template | The look comes from the client's world and the audience's task, not from a generator's defaults; every ornament has a reason | Upper-case labels over every title; every section fading in on scroll; a cream, serif and terracotta palette chosen for nobody |
+| Information is not interaction | What informs is read, not operated: a component shows only what its reader needs there, and is interactive only when the person has something to do with it | A summary card with ten facts, three badges and a menu; a figure that opens a dialog nobody needs; text hidden in accordions to make room |
 
 The full catalog, with every entry and how to detect it, is the
 [anti-pattern catalog template](../templates/anti-patterns.md).
